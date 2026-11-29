@@ -99,12 +99,10 @@ def _latest_statuses(repository: str, head_sha: str, token: str, pr_number: int)
     """Capture one newest commit status per context; GitHub returns newest first."""
     raw_statuses = api_pages(f"/repos/{repository}/commits/{head_sha}/statuses", token)
     latest_by_context: dict[str, dict[str, Any]] = {}
+    # The commit SHA is bound by the exact /commits/{head_sha}/statuses request path;
+    # GitHub's combined status objects do not repeat it in each returned item.
+    _require_sha(head_sha, f"PR #{pr_number} queried commit-status SHA")
     for raw in raw_statuses:
-        status_sha = _require_sha(raw.get("sha"), f"PR #{pr_number} commit-status SHA")
-        if status_sha != head_sha:
-            raise CaptureError(
-                f"PR #{pr_number} received commit status for {status_sha}, not exact head {head_sha}"
-            )
         context = raw.get("context")
         state = raw.get("state")
         if not isinstance(context, str) or not context.strip() or state not in COMMIT_STATES:
@@ -112,7 +110,7 @@ def _latest_statuses(repository: str, head_sha: str, token: str, pr_number: int)
         latest_by_context.setdefault(context, {
             "context": context,
             "state": state,
-            "sha": status_sha,
+            "queried_sha": head_sha,
             "target_url": raw.get("target_url"),
             "description": raw.get("description"),
             "updated_at": raw.get("updated_at"),
