@@ -69,10 +69,10 @@ A completed success is the only success state. Queued and in-progress checks rem
 
 ## Re-capture
 
-Use a read-only GitHub token with permissions to read repository metadata, pull requests, Checks, and commit statuses:
+Use a read-only GitHub App installation token scoped to `waelhe/app-java-v3`, with repository permissions **Contents: read**, **Pull requests: read**, **Checks: read**, and **Commit statuses: read**. Do not grant source write permissions.
 
 ```bash
-GITHUB_TOKEN=... python tools/capture_w3_pr_checks.py
+EGM_SOURCE_GITHUB_TOKEN=... python tools/capture_w3_pr_checks.py --token-env EGM_SOURCE_GITHUB_TOKEN
 ```
 
-The command defaults to stdout. Use `--write` only after reviewing the captured JSON, and `--check` to detect stale evidence. The capture fails closed if `main`, the W3 queue, or any PR base/head ref changes during the evidence collection.
+The command defaults to stdout. Use `--write` only after reviewing the captured JSON, and `--check` to detect stale evidence. The capture fails closed if `main`, the W3 queue, or any PR base/head/draft ref changes during collection. The current cross-repository GitHub App workflow does not yet request Checks or Commit statuses permissions; its owner must grant and install those read permissions before a scheduled collector can use the same App.
