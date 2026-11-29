@@ -218,3 +218,32 @@ def test_w3_check_capture_marks_reviews_on_old_commits_as_not_current():
     by_number = {item["pr_number"]: item for item in snapshot["records"]}
     assert by_number[816]["reviews"][0]["is_current_head"] is False
     assert by_number[816]["check_summary"]["current_head_review_count"] == 0
+
+
+def test_commit_status_capture_records_the_sha_from_the_exact_query_path(monkeypatch):
+    from tools import capture_w3_pr_checks
+
+    queried_paths = []
+
+    def fake_api_pages(path, token):
+        queried_paths.append(path)
+        # GitHub status objects contain context/state/target_url, not a repeated SHA.
+        return [{
+            "context": "continuous-integration",
+            "state": "success",
+            "target_url": "https://example.invalid/build/42",
+            "description": "Passed",
+            "updated_at": "2026-11-29T08:01:00Z",
+            "creator": {"login": "ci"},
+        }]
+
+    monkeypatch.setattr(capture_w3_pr_checks, "api_pages", fake_api_pages)
+    captured = capture_w3_pr_checks._latest_statuses(
+        "waelhe/app-java-v3", HEAD_ONE, "read-only-token", 816
+    )
+
+    assert queried_paths == [
+        f"/repos/waelhe/app-java-v3/commits/{HEAD_ONE}/statuses"
+    ]
+    assert captured[0]["queried_sha"] == HEAD_ONE
+    assert "sha" not in captured[0]
