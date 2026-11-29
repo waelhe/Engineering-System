@@ -334,7 +334,9 @@ def test_w3_capture_preserves_governed_queue_and_quarantines_new_prs():
     assert snapshot["open_pr_count"] == 9
     assert by_number[787]["merge_policy"] == "single_full_commerce_candidate"
     assert by_number[787]["base_relation"] == "base_matches_current_main"
-    assert by_number[806]["base_relation"] == "base_sha_differs_from_current_main"
+    assert by_number[806]["base_relation"] == "base_behind_current_main"
+    assert by_number[806]["base_comparison"]["ahead_by"] == 1
+    assert by_number[806]["base_comparison"]["behind_by"] == 0
     assert all(by_number[number]["merge_policy"] == "tracking_only_do_not_merge" for number in range(806, 812))
     assert by_number[837]["base_relation"] == "stacked_base_behind_candidate"
     assert snapshot["special_rules"]["stacked_prs"][0]["candidate_head_sha"] == candidate_sha
