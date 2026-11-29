@@ -202,17 +202,19 @@ def test_w3_check_capture_requires_one_to_one_coverage_of_queue():
         )
 
 
-def test_w3_check_capture_fails_if_review_current_head_flag_is_ambiguous():
+def test_w3_check_capture_marks_reviews_on_old_commits_as_not_current():
     queue = _queue()
-    with pytest.raises(CaptureError, match="not bound to exact head_sha"):
-        build_snapshot(
-            "waelhe/app-java-v3",
-            queue,
-            [_pull(816, HEAD_ONE), _pull(820, HEAD_TWO)],
-            {816: [], 820: []},
-            {816: [], 820: []},
-            {
-                816: [_review(1, "e" * 40, "Old review")],
-                820: [],
-            },
-        )
+    snapshot = build_snapshot(
+        "waelhe/app-java-v3",
+        queue,
+        [_pull(816, HEAD_ONE), _pull(820, HEAD_TWO)],
+        {816: [], 820: []},
+        {816: [], 820: []},
+        {
+            816: [_review(1, "e" * 40, "Old review")],
+            820: [],
+        },
+    )
+    by_number = {item["pr_number"]: item for item in snapshot["records"]}
+    assert by_number[816]["reviews"][0]["is_current_head"] is False
+    assert by_number[816]["check_summary"]["current_head_review_count"] == 0
