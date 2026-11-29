@@ -268,6 +268,119 @@ def validate_w3_base_comparisons(w3: dict[str, Any]) -> list[str]:
     return errors
 
 
+def validate_w3_check_evidence(snapshot: dict[str, Any], queue: dict[str, Any]) -> list[str]:
+    """Bind every recorded check, status and review to the exact W3 PR head."""
+    errors: list[str] = []
+    queue_source = next(
+        (item for item in queue.get("sources", []) if item.get("repository") == "waelhe/app-java-v3"),
+        {},
+    )
+    evidence_source = next(
+        (item for item in snapshot.get("sources", []) if item.get("repository") == "waelhe/app-java-v3"),
+        {},
+    )
+    current_main_sha = queue_source.get("commit_sha")
+    if (
+        evidence_source.get("ref") != "main"
+        or evidence_source.get("commit_sha") != current_main_sha
+    ):
+        errors.append("W3 check evidence must use the same captured app-java-v3/main SHA as the W3 queue")
+
+    queue_records = {
+        item.get("pr_number"): item
+        for item in queue.get("records", [])
+        if isinstance(item.get("pr_number"), int)
+    }
+    evidence_list = snapshot.get("records", [])
+    evidence_numbers = [item.get("pr_number") for item in evidence_list]
+    evidence_by_number = {
+        item.get("pr_number"): item
+        for item in evidence_list
+        if isinstance(item.get("pr_number"), int)
+    }
+    if snapshot.get("open_pr_count") != queue.get("open_pr_count"):
+        errors.append("W3 check evidence open_pr_count must equal the W3 queue")
+    if len(evidence_numbers) != len(set(evidence_numbers)):
+        errors.append("W3 check evidence PR numbers must be unique")
+    if set(evidence_by_number) != set(queue_records):
+        errors.append("W3 check evidence must cover exactly the current W3 open-PR inventory")
+
+    for number, queued in queue_records.items():
+        evidence = evidence_by_number.get(number)
+        if evidence is None:
+            continue
+        label = f"W3 check evidence PR #{number}"
+        exact_head = queued.get("head_sha")
+        if (
+            evidence.get("state") != "open"
+            or evidence.get("base_sha") != queued.get("base_sha")
+            or evidence.get("head_sha") != exact_head
+            or evidence.get("draft") != queued.get("draft")
+        ):
+            errors.append(f"{label}: refs/state/draft do not match the W3 queue snapshot")
+
+        check_runs = evidence.get("check_runs", [])
+        check_ids = [item.get("id") for item in check_runs]
+        if len(check_ids) != len(set(check_ids)):
+            errors.append(f"{label}: check-run IDs must be unique")
+        for check in check_runs:
+            if (
+                not SHA_RE.fullmatch(str(check.get("head_sha", "")))
+                or check.get("head_sha") != exact_head
+            ):
+                errors.append(f"{label}: check run {check.get('name')!r} is not bound to exact head_sha")
+            status = check.get("status")
+            conclusion = check.get("conclusion")
+            if status not in {"queued", "in_progress", "completed"}:
+                errors.append(f"{label}: unknown check-run status {status!r}")
+            if (status == "completed" and not isinstance(conclusion, str)) or (
+                status != "completed" and conclusion is not None
+            ):
+                errors.append(f"{label}: check-run status/conclusion combination is inconsistent")
+
+        contexts = [item.get("context") for item in evidence.get("commit_statuses", [])]
+        if len(contexts) != len(set(contexts)):
+            errors.append(f"{label}: latest commit statuses must be unique per context")
+        for status in evidence.get("commit_statuses", []):
+            if status.get("sha") != exact_head:
+                errors.append(f"{label}: commit status {status.get('context')!r} is not bound to exact head_sha")
+            if status.get("state") not in {"pending", "error", "failure", "success"}:
+                errors.append(f"{label}: unknown commit status state {status.get('state')!r}")
+
+        reviews = evidence.get("reviews", [])
+        for review in reviews:
+            commit_id = review.get("commit_id")
+            if commit_id is not None and not SHA_RE.fullmatch(str(commit_id)):
+                errors.append(f"{label}: review {review.get('id')} has a malformed commit_id")
+            if review.get("is_current_head") is not (commit_id == exact_head):
+                errors.append(f"{label}: review {review.get('id')} current-head flag does not match commit_id")
+            if review.get("has_processed_file_declaration") and not isinstance(
+                review.get("processed_file_count"), int
+            ):
+                errors.append(f"{label}: review {review.get('id')} file declaration lacks its processed-file count")
+
+        summary = evidence.get("check_summary", {})
+        if summary.get("check_run_count") != len(check_runs):
+            errors.append(f"{label}: check_run_count summary is inconsistent")
+        if summary.get("pending_check_run_count") != sum(
+            item.get("status") != "completed" for item in check_runs
+        ):
+            errors.append(f"{label}: pending_check_run_count summary is inconsistent")
+        if summary.get("commit_status_count") != len(evidence.get("commit_statuses", [])):
+            errors.append(f"{label}: commit_status_count summary is inconsistent")
+        current_reviews = [item for item in reviews if item.get("is_current_head") is True]
+        current_coderabbit = [
+            item for item in current_reviews
+            if str(item.get("author", "")).lower() in {"coderabbitai", "coderabbitai[bot]"}
+        ]
+        if summary.get("current_head_review_count") != len(current_reviews):
+            errors.append(f"{label}: current_head_review_count summary is inconsistent")
+        if summary.get("current_head_coderabbit_review_count") != len(current_coderabbit):
+            errors.append(f"{label}: current-head CodeRabbit review summary is inconsistent")
+
+    return errors
+
+
 def validate_registry(root: Path = ROOT) -> list[str]:
     errors: list[str] = validate_auxiliary_registries(root)
     errors.extend(validate_w8_recovery_gates(root))
@@ -577,6 +690,7 @@ def validate_registry(root: Path = ROOT) -> list[str]:
 
     current_snapshots = [
         ("w3_pr_queue_snapshot", "app-java-v3.w3-pr-queue.json"),
+        ("w3_pr_check_snapshot", "app-java-v3.w3-pr-checks.json"),
         ("w5_backend_commerce_snapshot", "app-java-v3.w5-backend-commerce.json"),
         ("w6_client_delivery_snapshot", "clients.w6-current.json"),
         ("w7_operations_snapshot", "operations.w7-current.json"),
@@ -654,6 +768,9 @@ def validate_registry(root: Path = ROOT) -> list[str]:
         or (stacked_relation == "stacked_base_matches_candidate" and stacked_ahead != 0)
     ):
         errors.append("W3 PR #837 must retain an exact Compare API proof against the current #787 head")
+
+    w3_check_evidence = current_payloads.get("w3_pr_check_snapshot", {})
+    errors.extend(validate_w3_check_evidence(w3_check_evidence, w3))
 
     w5 = current_payloads.get("w5_backend_commerce_snapshot", {})
     w5_source = next(
