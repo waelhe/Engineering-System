@@ -224,6 +224,12 @@ def test_w5_w6_w7_snapshots_are_schema_valid_and_keep_unknowns_explicit():
     assert w3_by_number[832]["base_comparison"]["ahead_by"] == 1
     assert w3_by_number[832]["base_comparison"]["behind_by"] == 0
     assert w3["special_rules"]["stacked_prs"][0]["ahead_by"] == 7
+    stack_proof = w3["special_rules"]["stacked_prs"][0]
+    assert stack_proof["behind_by"] == 0
+    assert stack_proof["compare_url"].endswith(f"/compare/{stack_proof['base_sha']}...{stack_proof['candidate_head_sha']}")
+    assert sum(item["base_relation"] == "base_behind_current_main" for item in w3["records"]) == 16
+    assert w3_by_number[850]["category"] == "unclassified"
+    assert w3_by_number[850]["merge_policy"] == "not_authorized_pending_adjudication"
 
     w5 = {item["pr_number"]: item for item in payloads["w5_backend_commerce_snapshot"]["records"]}
     assert w5[787]["state"] == "open"

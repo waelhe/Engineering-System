@@ -710,7 +710,8 @@
         "comparison_status": "ahead",
         "ahead_by": 7,
         "behind_by": 0,
-        "merge_base_sha": "a3996d53d877fcf24ff4cfcb22bb068c9e53d321"
+        "merge_base_sha": "a3996d53d877fcf24ff4cfcb22bb068c9e53d321",
+        "compare_url": "https://github.com/waelhe/app-java-v3/compare/a3996d53d877fcf24ff4cfcb22bb068c9e53d321...a57a5d238f314e036096aeceafc9ce3fdd2e9cbd"
       }
     ]
   },
