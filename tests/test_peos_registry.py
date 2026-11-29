@@ -558,7 +558,7 @@ def test_w3_base_comparison_validator_rejects_incorrect_relation_label():
     root = Path(__file__).resolve().parents[1]
     payload = json.loads((root / "registry/peos/app-java-v3.w3-pr-queue.json").read_text(encoding="utf-8"))
     stale = next(item for item in payload["records"] if item["pr_number"] == 787)
-    stale["base_relation"] = "base_matches_current_main"
+    stale["base_relation"] = "base_behind_current_main"
     errors = validate_w3_base_comparisons(payload)
     assert any("does not match Compare API result" in error for error in errors)
 
