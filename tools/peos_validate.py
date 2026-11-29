@@ -328,7 +328,7 @@ def validate_w3_check_evidence(snapshot: dict[str, Any], queue: dict[str, Any]) 
                 not SHA_RE.fullmatch(str(check.get("head_sha", "")))
                 or check.get("head_sha") != exact_head
             ):
-                errors.append(f"{label}: check run {check.get('name')!r} is not bound to exact head_sha")
+                errors.append(f"{label}: check run {check.get('name')!r} is not bound to queried exact head_sha")
             status = check.get("status")
             conclusion = check.get("conclusion")
             if status not in {"queued", "in_progress", "completed"}:
@@ -342,7 +342,7 @@ def validate_w3_check_evidence(snapshot: dict[str, Any], queue: dict[str, Any]) 
         if len(contexts) != len(set(contexts)):
             errors.append(f"{label}: latest commit statuses must be unique per context")
         for status in evidence.get("commit_statuses", []):
-            if status.get("sha") != exact_head:
+            if status.get("queried_sha") != exact_head:
                 errors.append(f"{label}: commit status {status.get('context')!r} is not bound to exact head_sha")
             if status.get("state") not in {"pending", "error", "failure", "success"}:
                 errors.append(f"{label}: unknown commit status state {status.get('state')!r}")
