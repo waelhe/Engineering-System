@@ -31,3 +31,20 @@ def test_governance_audit_has_separate_sink_and_read_only_source_tokens():
     assert "permission-pull-requests: read" in workflow
     assert "permission-issues: read" in workflow
     assert "permission-administration: write" not in workflow
+
+
+def test_w3_exact_head_evidence_workflow_uses_read_only_source_permissions():
+    workflow = (ROOT / ".github" / "workflows" / "w3-pr-check-evidence.yml").read_text(encoding="utf-8")
+    assert "schedule:" in workflow
+    assert "workflow_dispatch:" in workflow
+    assert "repositories: |" in workflow
+    assert "app-java-v3" in workflow
+    assert "permission-contents: read" in workflow
+    assert "permission-pull-requests: read" in workflow
+    assert "permission-checks: read" in workflow
+    assert "permission-commit-statuses: read" in workflow
+    assert "permission-contents: write" not in workflow
+    assert "persist-credentials: false" in workflow
+    assert "actions/upload-artifact@" in workflow
+    assert "retention-days: 14" in workflow
+    assert "python tools/capture_w3_pr_checks.py" in workflow
