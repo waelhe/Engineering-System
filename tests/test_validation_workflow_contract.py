@@ -48,3 +48,6 @@ def test_w3_exact_head_evidence_workflow_uses_read_only_source_permissions():
     assert "actions/upload-artifact@" in workflow
     assert "retention-days: 14" in workflow
     assert "python tools/capture_w3_pr_checks.py" in workflow
+    assert "python tools/capture_w3_pr_queue.py --token-env GITHUB_TOKEN --write" in workflow
+    assert "registry/peos/app-java-v3.w3-pr-queue.json" in workflow
+    assert "registry/peos/app-java-v3.w3-pr-checks.json" in workflow
