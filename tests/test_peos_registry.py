@@ -3,7 +3,7 @@ import json
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from tools.peos_validate import validate_registry, validate_w3_base_comparisons
+from tools.peos_validate import validate_registry, validate_w3_base_comparisons, validate_w3_check_evidence
 
 
 def test_w0_inventory_is_consistent():
@@ -579,3 +579,27 @@ def test_w3_base_comparison_validator_rejects_mismatched_comparison_url():
     stale["base_comparison"]["compare_url"] = "https://github.com/owner/repo/compare/wrong...sha"
     errors = validate_w3_base_comparisons(payload)
     assert any("URL does not match the exact base/main SHA pair" in error for error in errors)
+
+
+
+def test_w3_exact_head_check_evidence_is_complete_and_matches_queue():
+    root = Path(__file__).resolve().parents[1]
+    queue = json.loads(
+        (root / "registry/peos/app-java-v3.w3-pr-queue.json").read_text(encoding="utf-8")
+    )
+    evidence = json.loads(
+        (root / "registry/peos/app-java-v3.w3-pr-checks.json").read_text(encoding="utf-8")
+    )
+    assert validate_w3_check_evidence(evidence, queue) == []
+
+    stale = json.loads(json.dumps(evidence))
+    stale_record = next(item for item in stale["records"] if item["pr_number"] == 820)
+    stale_record["head_sha"] = "0" * 40
+    errors = validate_w3_check_evidence(stale, queue)
+    assert any("refs/state/draft do not match" in item for item in errors)
+
+    stale = json.loads(json.dumps(evidence))
+    status_record = next(item for item in stale["records"] if item["pr_number"] == 820)
+    status_record["commit_statuses"][0]["queried_sha"] = "0" * 40
+    errors = validate_w3_check_evidence(stale, queue)
+    assert any("commit status" in item and "queried exact head_sha" in item for item in errors)
