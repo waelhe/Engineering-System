@@ -67,6 +67,10 @@ A completed success is the only success state. Queued and in-progress checks rem
 - PR #837 remains stacked; do not retarget it to `main` without resolving its dependency on #787.
 - No record in this snapshot grants merge authorization. Passing checks alone do not prove architectural acceptance, exact-head review, migration safety, or production readiness.
 
+## Post-capture invalidation
+
+After this snapshot was captured, backend PR #816 received documentation-only corrections to the B4/G7 registration rule and adversarial finding counts. Its new head is `9da02b88d2c81a6695f22b70b553ab30e8f1a448`; GitHub shows its new check runs queued at the time of this note. Therefore the #816 record in this 07:56Z snapshot is historical and must not be used as evidence for the new head. The PR queue and check evidence must be recaptured together before any current-state or merge decision.
+
 ## Re-capture
 
 Use a read-only GitHub App installation token scoped to `waelhe/app-java-v3`, with repository permissions **Contents: read**, **Pull requests: read**, **Checks: read**, and **Commit statuses: read**. Do not grant source write permissions.
