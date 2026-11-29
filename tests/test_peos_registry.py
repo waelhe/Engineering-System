@@ -458,3 +458,68 @@ def test_w3_capture_classifies_diverged_main_base_as_not_synchronized():
     assert by_number[806]["base_relation"] == "base_diverged_from_current_main"
     assert by_number[806]["base_comparison"]["status"] == "diverged"
     assert by_number[807]["base_relation"] == "base_matches_current_main"
+
+
+def test_w3_live_capture_compares_each_distinct_stale_main_base_once(monkeypatch):
+    from tools import capture_w3_pr_queue
+
+    main_sha = "a" * 40
+    stale_base = "1" * 40
+    candidate_sha = "b" * 40
+    stack_base = "c" * 40
+    candidate_branch = "integration/saleor-full-commerce-20261021"
+    numbers = [787, 806, 807, 808, 809, 810, 811, 837]
+    detailed = {
+        number: _w3_pull(
+            number,
+            base_branch=candidate_branch if number == 837 else "main",
+            base_sha=stack_base if number == 837 else (main_sha if number == 787 else stale_base),
+            head_branch=candidate_branch if number == 787 else f"feature/{number}",
+            head_sha=candidate_sha if number == 787 else f"{number:040x}"[-40:],
+        )
+        for number in numbers
+    }
+    api_calls = []
+
+    def fake_api_get(path, token):
+        api_calls.append(path)
+        if path == "/repos/waelhe/app-java-v3":
+            return {"default_branch": "main"}
+        if path == "/repos/waelhe/app-java-v3/commits/main":
+            return {"sha": main_sha}
+        if path.startswith("/repos/waelhe/app-java-v3/pulls/"):
+            return detailed[int(path.rsplit("/", 1)[1])]
+        if path.endswith(f"/compare/{stale_base}...{main_sha}"):
+            return {
+                "status": "ahead", "ahead_by": 1, "behind_by": 0,
+                "merge_base_commit": {"sha": stale_base},
+                "html_url": f"https://github.com/waelhe/app-java-v3/compare/{stale_base}...{main_sha}",
+            }
+        if path.endswith(f"/compare/{stack_base}...{candidate_sha}"):
+            return {
+                "status": "ahead", "ahead_by": 3, "behind_by": 0,
+                "merge_base_commit": {"sha": stack_base},
+                "html_url": f"https://github.com/waelhe/app-java-v3/compare/{stack_base}...{candidate_sha}",
+            }
+        raise AssertionError(f"Unexpected GitHub API path: {path}")
+
+    monkeypatch.setattr(capture_w3_pr_queue, "api_get", fake_api_get)
+    monkeypatch.setattr(
+        capture_w3_pr_queue,
+        "api_pages",
+        lambda path, token: [{"number": number} for number in numbers],
+    )
+    previous = {"records": [
+        {"pr_number": number, "category": "known", "merge_policy": "ordinary_review_required"}
+        for number in numbers
+    ]}
+
+    snapshot = capture_w3_pr_queue.capture("waelhe/app-java-v3", "read-only-token", previous)
+    by_number = {item["pr_number"]: item for item in snapshot["records"]}
+
+    assert snapshot["open_pr_count"] == 8
+    assert sum(path.endswith(f"/compare/{stale_base}...{main_sha}") for path in api_calls) == 1
+    assert sum(path.endswith(f"/compare/{stack_base}...{candidate_sha}") for path in api_calls) == 1
+    assert by_number[806]["base_relation"] == "base_behind_current_main"
+    assert by_number[806]["base_comparison"]["ahead_by"] == 1
+    assert by_number[837]["base_relation"] == "stacked_base_behind_candidate"
