@@ -65,7 +65,64 @@ def api_pages(path: str, token: str) -> list[dict[str, Any]]:
             raise CaptureError(f"Pagination safety limit reached for {path}")
 
 
-def _pr_record(pr: dict[str, Any], template: dict[str, Any] | None, current_main_sha: str) -> dict[str, Any]:
+def _classify_main_base(
+    base_sha: str,
+    current_main_sha: str,
+    comparison: dict[str, Any] | None,
+) -> tuple[str, dict[str, Any]]:
+    """Classify a main-targeting PR base with exact GitHub Compare API evidence."""
+    if base_sha == current_main_sha:
+        return "base_matches_current_main", {
+            "base_sha": base_sha,
+            "current_main_sha": current_main_sha,
+            "status": "identical",
+            "ahead_by": 0,
+            "behind_by": 0,
+            "merge_base_sha": base_sha,
+            "compare_url": None,
+        }
+    if not isinstance(comparison, dict):
+        raise CaptureError(
+            f"GitHub Compare API evidence is required for stale main base {base_sha}"
+        )
+    status = comparison.get("status")
+    ahead_by = comparison.get("ahead_by")
+    behind_by = comparison.get("behind_by")
+    if (
+        not isinstance(ahead_by, int) or isinstance(ahead_by, bool)
+        or not isinstance(behind_by, int) or isinstance(behind_by, bool)
+        or ahead_by < 0 or behind_by < 0
+    ):
+        raise CaptureError(f"Compare API returned invalid ahead/behind counts for base {base_sha}")
+    if status == "ahead" and ahead_by > 0 and behind_by == 0:
+        relation = "base_behind_current_main"
+    elif status == "diverged" or (ahead_by > 0 and behind_by > 0):
+        relation = "base_diverged_from_current_main"
+    elif status == "behind" and ahead_by == 0 and behind_by > 0:
+        relation = "base_ahead_of_current_main"
+    else:
+        raise CaptureError(
+            f"Compare API result cannot safely classify base {base_sha}: "
+            f"status={status!r}, ahead_by={ahead_by}, behind_by={behind_by}"
+        )
+    proof = {
+        "base_sha": base_sha,
+        "current_main_sha": current_main_sha,
+        "status": status,
+        "ahead_by": ahead_by,
+        "behind_by": behind_by,
+        "merge_base_sha": (comparison.get("merge_base_commit") or {}).get("sha"),
+        "compare_url": comparison.get("html_url") or comparison.get("url"),
+    }
+    return relation, proof
+
+
+def _pr_record(
+    pr: dict[str, Any],
+    template: dict[str, Any] | None,
+    current_main_sha: str,
+    base_comparison: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     number = pr.get("number")
     if not isinstance(number, int) or number < 1:
         raise CaptureError("GitHub returned a PR without a valid number")
@@ -94,11 +151,10 @@ def _pr_record(pr: dict[str, Any], template: dict[str, Any] | None, current_main
         )
 
     base_branch = base.get("ref")
+    base_comparison_proof = None
     if base_branch == "main":
-        base_relation = (
-            "base_matches_current_main"
-            if base["sha"] == current_main_sha
-            else "base_sha_differs_from_current_main"
+        base_relation, base_comparison_proof = _classify_main_base(
+            base["sha"], current_main_sha, base_comparison
         )
     else:
         base_relation = "non_main_base_requires_adjudication"
@@ -121,6 +177,7 @@ def _pr_record(pr: dict[str, Any], template: dict[str, Any] | None, current_main
         "category": category,
         "merge_policy": merge_policy,
         "base_relation": base_relation,
+        "base_comparison": base_comparison_proof,
         "observed_workflows": (
             "not_collected_by_w3_capture; check-run evidence is captured separately"
         ),
@@ -136,6 +193,7 @@ def build_snapshot(
     previous: dict[str, Any],
     stacked_comparison: dict[str, Any] | None = None,
     snapshot_date: str | None = None,
+    base_comparisons: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Build a deterministic W3 snapshot from already captured GitHub API objects."""
     if len(main_sha) != 40 or any(char not in "0123456789abcdef" for char in main_sha):
@@ -158,7 +216,19 @@ def build_snapshot(
         if number in seen:
             raise CaptureError(f"Duplicate PR #{number} in GitHub response")
         seen.add(number)
-        records.append(_pr_record(pull, previous_records.get(number), main_sha))
+        base = pull.get("base") or {}
+        base_sha = base.get("sha")
+        base_proof = None
+        if base.get("ref") == "main" and base_sha != main_sha:
+            base_proof = (base_comparisons or {}).get(base_sha)
+        records.append(
+            _pr_record(
+                pull,
+                previous_records.get(number),
+                main_sha,
+                base_comparison=base_proof,
+            )
+        )
 
     missing_governed = REQUIRED_GOVERNED_PRS - seen
     if missing_governed:
@@ -260,13 +330,30 @@ def capture(repository: str, token: str, previous: dict[str, Any]) -> dict[str, 
     candidate_head_sha = (candidate.get("head") or {}).get("sha")
     if not isinstance(base_sha, str) or not isinstance(candidate_head_sha, str):
         raise CaptureError("Could not resolve exact base/head SHAs for stacked PR #837 and candidate PR #787")
+    if not isinstance(main_sha, str):
+        raise CaptureError("GitHub did not return the default-branch commit SHA")
+    base_comparisons: dict[str, dict[str, Any]] = {}
+    stale_main_bases = sorted({
+        (item.get("base") or {}).get("sha")
+        for item in detailed
+        if (item.get("base") or {}).get("ref") == "main"
+        and (item.get("base") or {}).get("sha") != main_sha
+    })
+    for stale_base_sha in stale_main_bases:
+        if not isinstance(stale_base_sha, str) or len(stale_base_sha) != 40:
+            raise CaptureError("A main-targeting PR has an invalid base SHA")
+        base_comparisons[stale_base_sha] = api_get(
+            f"/repos/{repository}/compare/{stale_base_sha}...{main_sha}",
+            token,
+        )
     comparison = api_get(
         f"/repos/{repository}/compare/{base_sha}...{candidate_head_sha}",
         token,
     )
-    if not isinstance(main_sha, str):
-        raise CaptureError("GitHub did not return the default-branch commit SHA")
-    return build_snapshot(repository, main_sha, detailed, previous, comparison)
+    return build_snapshot(
+        repository, main_sha, detailed, previous, comparison,
+        base_comparisons=base_comparisons,
+    )
 
 
 def main(argv: list[str] | None = None) -> int:

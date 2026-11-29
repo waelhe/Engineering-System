@@ -203,14 +203,14 @@ def test_w5_w6_w7_snapshots_are_schema_valid_and_keep_unknowns_explicit():
     for kind, relative_path in paths.items():
         payload = json.loads((root / relative_path).read_text(encoding="utf-8"))
         assert payload["kind"] == kind
-        expected_snapshot_date = "2026-11-26" if kind == "w3_pr_queue_snapshot" else "2026-11-21"
+        expected_snapshot_date = "2026-11-29" if kind == "w3_pr_queue_snapshot" else "2026-11-21"
         assert payload["snapshot_date"] == expected_snapshot_date
         assert not list(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(payload))
         payloads[kind] = payload
 
     w3 = payloads["w3_pr_queue_snapshot"]
     w3_by_number = {item["pr_number"]: item for item in w3["records"]}
-    assert len(w3_by_number) == 24
+    assert len(w3_by_number) == 25
     assert w3_by_number[787]["merge_policy"] == "single_full_commerce_candidate"
     assert all(w3_by_number[number]["merge_policy"] == "tracking_only_do_not_merge" for number in range(806, 812))
     assert w3_by_number[837]["base_relation"] == "stacked_base_behind_candidate"
@@ -218,8 +218,11 @@ def test_w5_w6_w7_snapshots_are_schema_valid_and_keep_unknowns_explicit():
     assert 839 not in w3_by_number
     assert w3["sources"][0]["commit_sha"] == "9b5e29afd0a5a344a8ac04a51a51da32fe134d10"
     assert w3_by_number[787]["base_relation"] == "base_matches_current_main"
+    assert w3_by_number[787]["base_comparison"]["status"] == "identical"
     assert all(w3_by_number[number]["base_relation"] == "base_matches_current_main" for number in range(806, 812))
-    assert w3_by_number[832]["base_relation"] == "base_sha_differs_from_current_main"
+    assert w3_by_number[832]["base_relation"] == "base_behind_current_main"
+    assert w3_by_number[832]["base_comparison"]["ahead_by"] == 1
+    assert w3_by_number[832]["base_comparison"]["behind_by"] == 0
     assert w3["special_rules"]["stacked_prs"][0]["ahead_by"] == 7
 
     w5 = {item["pr_number"]: item for item in payloads["w5_backend_commerce_snapshot"]["records"]}
@@ -311,6 +314,15 @@ def test_w3_capture_preserves_governed_queue_and_quarantines_new_prs():
             "html_url": f"https://github.com/waelhe/app-java-v3/compare/{'c' * 40}...{candidate_sha}",
         },
         "2026-11-21",
+        base_comparisons={
+            "1" * 40: {
+                "status": "ahead",
+                "ahead_by": 1,
+                "behind_by": 0,
+                "merge_base_commit": {"sha": "1" * 40},
+                "html_url": f"https://github.com/waelhe/app-java-v3/compare/{'1' * 40}...{main_sha}",
+            }
+        },
     )
     by_number = {item["pr_number"]: item for item in snapshot["records"]}
     assert snapshot["open_pr_count"] == 9
@@ -373,3 +385,68 @@ def test_w3_api_pagination_reads_every_page(monkeypatch):
     results = capture_w3_pr_queue.api_pages("/repos/waelhe/app-java-v3/pulls?state=open", "token")
     assert len(results) == 101
     assert calls[-1].endswith("page=2")
+
+
+def test_w3_capture_requires_compare_evidence_for_stale_main_base():
+    from tools.capture_w3_pr_queue import CaptureError, build_snapshot
+
+    main_sha = "a" * 40
+    candidate_sha = "b" * 40
+    candidate_branch = "integration/saleor-full-commerce-20261021"
+    numbers = [787, 806, 807, 808, 809, 810, 811, 837]
+    pulls = [
+        _w3_pull(
+            number,
+            base_branch=candidate_branch if number == 837 else "main",
+            base_sha="c" * 40 if number == 837 else "1" * 40,
+            head_branch=candidate_branch if number == 787 else f"feature/{number}",
+            head_sha=candidate_sha if number == 787 else f"{number:040x}"[-40:],
+        )
+        for number in numbers
+    ]
+    previous = {"records": [{"pr_number": number, "category": "known", "merge_policy": "ordinary_review_required"} for number in numbers]}
+    try:
+        build_snapshot(
+            "waelhe/app-java-v3", main_sha, pulls, previous,
+            {"status": "ahead", "ahead_by": 3, "behind_by": 0},
+        )
+        assert False, "stale main-targeting PRs must have compare evidence"
+    except CaptureError as exc:
+        assert "Compare API evidence is required" in str(exc)
+
+
+def test_w3_capture_classifies_diverged_main_base_as_not_synchronized():
+    from tools.capture_w3_pr_queue import build_snapshot
+
+    main_sha = "a" * 40
+    candidate_sha = "b" * 40
+    candidate_branch = "integration/saleor-full-commerce-20261021"
+    numbers = [787, 806, 807, 808, 809, 810, 811, 837]
+    pulls = [
+        _w3_pull(
+            number,
+            base_branch=candidate_branch if number == 837 else "main",
+            base_sha="c" * 40 if number == 837 else ("1" * 40 if number == 806 else main_sha),
+            head_branch=candidate_branch if number == 787 else f"feature/{number}",
+            head_sha=candidate_sha if number == 787 else f"{number:040x}"[-40:],
+        )
+        for number in numbers
+    ]
+    previous = {"records": [{"pr_number": number, "category": "known", "merge_policy": "ordinary_review_required"} for number in numbers]}
+    snapshot = build_snapshot(
+        "waelhe/app-java-v3", main_sha, pulls, previous,
+        {"status": "ahead", "ahead_by": 3, "behind_by": 0},
+        base_comparisons={
+            "1" * 40: {
+                "status": "diverged",
+                "ahead_by": 2,
+                "behind_by": 1,
+                "merge_base_commit": {"sha": "e" * 40},
+                "html_url": "https://github.com/compare/diverged",
+            }
+        },
+    )
+    by_number = {item["pr_number"]: item for item in snapshot["records"]}
+    assert by_number[806]["base_relation"] == "base_diverged_from_current_main"
+    assert by_number[806]["base_comparison"]["status"] == "diverged"
+    assert by_number[807]["base_relation"] == "base_matches_current_main"
