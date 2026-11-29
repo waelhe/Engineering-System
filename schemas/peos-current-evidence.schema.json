@@ -468,7 +468,7 @@
                     "required": [
                       "context",
                       "state",
-                      "sha"
+                      "queried_sha"
                     ],
                     "properties": {
                       "context": {
@@ -482,10 +482,6 @@
                           "failure",
                           "success"
                         ]
-                      },
-                      "sha": {
-                        "type": "string",
-                        "pattern": "^[0-9a-f]{40}$"
                       },
                       "target_url": {
                         "type": [
@@ -510,6 +506,10 @@
                           "string",
                           "null"
                         ]
+                      },
+                      "queried_sha": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{40}$"
                       }
                     },
                     "additionalProperties": true
