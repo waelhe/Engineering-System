@@ -187,6 +187,87 @@ def validate_auxiliary_registries(root: Path = ROOT) -> list[str]:
     return errors
 
 
+def validate_w3_base_comparisons(w3: dict[str, Any]) -> list[str]:
+    """Fail closed unless every main-targeting PR has a valid base-vs-main proof."""
+    errors: list[str] = []
+    sources = w3.get("sources", [])
+    source = next(
+        (item for item in sources if item.get("repository") == "waelhe/app-java-v3"),
+        {},
+    )
+    current_main_sha = source.get("commit_sha")
+    if not SHA_RE.fullmatch(str(current_main_sha or "")):
+        return ["W3 main-base proof cannot be checked without a full current main SHA"]
+
+    records = w3.get("records", [])
+    for record in records:
+        if record.get("base_branch") != "main":
+            continue
+        pr_number = record.get("pr_number")
+        base_sha = record.get("base_sha")
+        relation = record.get("base_relation")
+        proof = record.get("base_comparison")
+        label = f"W3 PR #{pr_number}"
+        if not SHA_RE.fullmatch(str(base_sha or "")):
+            errors.append(f"{label}: main base SHA is missing or malformed")
+            continue
+        if not isinstance(proof, dict):
+            errors.append(f"{label}: main-targeting PR is missing its base Compare API proof")
+            continue
+        if proof.get("base_sha") != base_sha:
+            errors.append(f"{label}: Compare API proof base SHA does not match the PR base SHA")
+        if proof.get("current_main_sha") != current_main_sha:
+            errors.append(f"{label}: Compare API proof is not bound to the captured current main SHA")
+        ahead = proof.get("ahead_by")
+        behind = proof.get("behind_by")
+        if (
+            not isinstance(ahead, int) or isinstance(ahead, bool) or ahead < 0
+            or not isinstance(behind, int) or isinstance(behind, bool) or behind < 0
+        ):
+            errors.append(f"{label}: Compare API ahead/behind counts must be non-negative integers")
+            continue
+        if not SHA_RE.fullmatch(str(proof.get("merge_base_sha", ""))):
+            errors.append(f"{label}: Compare API proof must pin a full merge-base SHA")
+        compare_url = proof.get("compare_url")
+        if compare_url is not None and (
+            not isinstance(compare_url, str)
+            or not compare_url.endswith(f"/compare/{base_sha}...{current_main_sha}")
+        ):
+            errors.append(f"{label}: Compare API URL does not match the exact base/main SHA pair")
+
+        status = proof.get("status")
+        if base_sha == current_main_sha:
+            expected_relation = "base_matches_current_main"
+            valid_proof = (
+                status == "identical"
+                and ahead == 0
+                and behind == 0
+                and proof.get("merge_base_sha") == current_main_sha
+            )
+        elif status == "ahead" and ahead > 0 and behind == 0:
+            expected_relation = "base_behind_current_main"
+            valid_proof = True
+        elif status == "behind" and ahead == 0 and behind > 0:
+            expected_relation = "base_ahead_of_current_main"
+            valid_proof = True
+        elif status == "diverged" or (ahead > 0 and behind > 0):
+            expected_relation = "base_diverged_from_current_main"
+            valid_proof = True
+        else:
+            expected_relation = None
+            valid_proof = False
+
+        if relation != expected_relation:
+            errors.append(
+                f"{label}: base_relation {relation!r} does not match Compare API result "
+                f"(expected {expected_relation!r})"
+            )
+        if not valid_proof:
+            errors.append(f"{label}: Compare API status/counts do not form a valid ancestry proof")
+
+    return errors
+
+
 def validate_registry(root: Path = ROOT) -> list[str]:
     errors: list[str] = validate_auxiliary_registries(root)
     errors.extend(validate_w8_recovery_gates(root))
@@ -531,6 +612,7 @@ def validate_registry(root: Path = ROOT) -> list[str]:
     w3_record_list = w3.get("records", [])
     w3_numbers = [item.get("pr_number") for item in w3_record_list]
     w3_records = {item.get("pr_number"): item for item in w3_record_list}
+    errors.extend(validate_w3_base_comparisons(w3))
     if w3_source.get("ref") != "main" or not SHA_RE.fullmatch(str(w3_source.get("commit_sha", ""))):
         errors.append("W3 source must pin a full SHA from app-java-v3/main")
     if w3.get("open_pr_count") != len(w3_record_list):

@@ -3,7 +3,7 @@ import json
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from tools.peos_validate import validate_registry
+from tools.peos_validate import validate_registry, validate_w3_base_comparisons
 
 
 def test_w0_inventory_is_consistent():
@@ -523,3 +523,54 @@ def test_w3_live_capture_compares_each_distinct_stale_main_base_once(monkeypatch
     assert by_number[806]["base_relation"] == "base_behind_current_main"
     assert by_number[806]["base_comparison"]["ahead_by"] == 1
     assert by_number[837]["base_relation"] == "stacked_base_behind_candidate"
+
+
+def test_w3_base_comparison_validator_accepts_all_current_exact_base_proofs():
+    root = Path(__file__).resolve().parents[1]
+    payload = json.loads((root / "registry/peos/app-java-v3.w3-pr-queue.json").read_text(encoding="utf-8"))
+    assert validate_w3_base_comparisons(payload) == []
+
+
+def test_w3_base_comparison_validator_rejects_missing_stale_base_proof():
+    root = Path(__file__).resolve().parents[1]
+    payload = json.loads((root / "registry/peos/app-java-v3.w3-pr-queue.json").read_text(encoding="utf-8"))
+    stale = next(item for item in payload["records"] if item["pr_number"] == 832)
+    stale["base_comparison"] = None
+    errors = validate_w3_base_comparisons(payload)
+    assert any("missing its base Compare API proof" in error for error in errors)
+
+
+def test_w3_base_comparison_validator_rejects_wrong_current_main_pin():
+    root = Path(__file__).resolve().parents[1]
+    payload = json.loads((root / "registry/peos/app-java-v3.w3-pr-queue.json").read_text(encoding="utf-8"))
+    stale = next(item for item in payload["records"] if item["pr_number"] == 832)
+    stale["base_comparison"]["current_main_sha"] = "0" * 40
+    errors = validate_w3_base_comparisons(payload)
+    assert any("not bound to the captured current main SHA" in error for error in errors)
+
+
+def test_w3_base_comparison_validator_rejects_incorrect_relation_label():
+    root = Path(__file__).resolve().parents[1]
+    payload = json.loads((root / "registry/peos/app-java-v3.w3-pr-queue.json").read_text(encoding="utf-8"))
+    stale = next(item for item in payload["records"] if item["pr_number"] == 832)
+    stale["base_relation"] = "base_matches_current_main"
+    errors = validate_w3_base_comparisons(payload)
+    assert any("does not match Compare API result" in error for error in errors)
+
+
+def test_w3_base_comparison_validator_rejects_non_integer_or_negative_counts():
+    root = Path(__file__).resolve().parents[1]
+    payload = json.loads((root / "registry/peos/app-java-v3.w3-pr-queue.json").read_text(encoding="utf-8"))
+    stale = next(item for item in payload["records"] if item["pr_number"] == 832)
+    stale["base_comparison"]["ahead_by"] = True
+    errors = validate_w3_base_comparisons(payload)
+    assert any("ahead/behind counts must be non-negative integers" in error for error in errors)
+
+
+def test_w3_base_comparison_validator_rejects_mismatched_comparison_url():
+    root = Path(__file__).resolve().parents[1]
+    payload = json.loads((root / "registry/peos/app-java-v3.w3-pr-queue.json").read_text(encoding="utf-8"))
+    stale = next(item for item in payload["records"] if item["pr_number"] == 832)
+    stale["base_comparison"]["compare_url"] = "https://github.com/owner/repo/compare/wrong...sha"
+    errors = validate_w3_base_comparisons(payload)
+    assert any("URL does not match the exact base/main SHA pair" in error for error in errors)
