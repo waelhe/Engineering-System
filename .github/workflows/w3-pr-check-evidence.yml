@@ -1,0 +1,121 @@
+name: W3 Exact-Head PR Check Evidence
+
+on:
+  schedule:
+    - cron: "17 8 * * *"
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "Optional operator context for this read-only capture"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: w3-exact-head-pr-evidence
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    if: ${{ github.repository == 'waelhe/Engineering-System' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Check out the selected trusted branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Detect configured read-only source App
+        id: app-config
+        env:
+          APP_CLIENT_ID: ${{ vars.EGM_REVIEW_APP_CLIENT_ID }}
+          APP_PRIVATE_KEY: ${{ secrets.EGM_REVIEW_APP_PRIVATE_KEY }}
+        run: |
+          set -eu
+          if [ -n "$APP_CLIENT_ID" ] && [ -n "$APP_PRIVATE_KEY" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create short-lived read-only source token
+        id: source-token
+        if: ${{ steps.app-config.outputs.enabled == 'true' }}
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.EGM_REVIEW_APP_CLIENT_ID }}
+          private-key: ${{ secrets.EGM_REVIEW_APP_PRIVATE_KEY }}
+          owner: waelhe
+          repositories: |
+            app-java-v3
+          permission-contents: read
+          permission-pull-requests: read
+          permission-checks: read
+          permission-commit-statuses: read
+
+      - name: Capture current exact-head checks, statuses and reviews
+        if: ${{ steps.source-token.outputs.token != '' }}
+        env:
+          EGM_SOURCE_GITHUB_TOKEN: ${{ steps.source-token.outputs.token }}
+        run: |
+          set -eu
+          python tools/capture_w3_pr_checks.py \
+            --token-env EGM_SOURCE_GITHUB_TOKEN \
+            --write
+
+      - name: Summarize captured evidence
+        if: ${{ steps.source-token.outputs.token != '' }}
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("registry/peos/app-java-v3.w3-pr-checks.json")
+          snapshot = json.loads(path.read_text(encoding="utf-8"))
+          totals = {}
+          pending = []
+          failures = []
+          for record in snapshot["records"]:
+              for state, count in record["check_summary"]["check_run_states"].items():
+                  totals[state] = totals.get(state, 0) + count
+              if record["check_summary"]["pending_check_run_count"]:
+                  pending.append(record["pr_number"])
+              if record["check_summary"]["check_run_states"].get("failure", 0):
+                  failures.append(record["pr_number"])
+          with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("# W3 exact-head evidence capture\n\n")
+              summary.write(f"- Captured at: {snapshot['captured_at']}\n")
+              summary.write(f"- Open PRs: {snapshot['open_pr_count']}\n")
+              summary.write(f"- Check-run states: `{json.dumps(totals, sort_keys=True)}`\n")
+              summary.write(f"- PRs with pending checks: `{pending}`\n")
+              summary.write(f"- PRs with failed checks: `{failures}`\n")
+              summary.write("\nThe JSON artifact is read-only evidence. It does not merge or modify source PRs.\n")
+          PY
+
+      - name: Upload the exact-head evidence snapshot
+        if: ${{ steps.source-token.outputs.token != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: w3-pr-check-evidence-${{ github.run_id }}
+          path: registry/peos/app-java-v3.w3-pr-checks.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Report that source capture is not yet configured
+        if: ${{ steps.app-config.outputs.enabled != 'true' }}
+        run: |
+          {
+            echo "## W3 exact-head evidence capture is disabled"
+            echo
+            echo "Configure EGM_REVIEW_APP_CLIENT_ID and EGM_REVIEW_APP_PRIVATE_KEY."
+            echo "Install the read-only App on waelhe/app-java-v3 and grant Contents, Pull requests, Checks and Commit statuses read permissions."
+            echo "No source repository was queried or changed. The checked-in evidence snapshot is unchanged."
+          } >> "$GITHUB_STEP_SUMMARY"
