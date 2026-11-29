@@ -84,7 +84,7 @@ def _status(head_sha: str):
     return {
         "context": "external/security",
         "state": "success",
-        "sha": head_sha,
+        "queried_sha": head_sha,
         "target_url": "https://example.invalid/status/1",
         "description": "Completed",
         "updated_at": "2026-11-29T08:01:00Z",
