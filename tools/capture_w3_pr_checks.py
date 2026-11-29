@@ -257,8 +257,8 @@ def build_snapshot(
             key=lambda item: item["context"].casefold(),
         )
         for status in statuses:
-            if status.get("sha") != head_sha:
-                raise CaptureError(f"PR #{number} status evidence is not tied to current head")
+            if status.get("queried_sha") != head_sha:
+                raise CaptureError(f"PR #{number} status evidence is not tied to queried current head")
         reviews = [_review_record(item, head_sha, number) for item in raw_reviews]
         reviews.sort(key=lambda item: (item["submitted_at"] or "", item["id"]))
 
