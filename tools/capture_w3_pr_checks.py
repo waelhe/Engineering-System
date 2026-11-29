@@ -239,6 +239,7 @@ def build_snapshot(
             or base_sha != queued.get("base_sha")
             or head_sha != queued.get("head_sha")
             or head.get("ref") != queued.get("head_branch")
+            or bool(pr.get("draft", False)) != bool(queued.get("draft", False))
         ):
             raise CaptureError(
                 f"PR #{number} refs changed during capture; refresh W3 before recording check evidence"
