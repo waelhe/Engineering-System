@@ -16,10 +16,13 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from tools.capture_w3_pr_queue import CaptureError, api_get, api_pages
 
 API = "https://api.github.com"
-ROOT = Path(__file__).resolve().parents[1]
 QUEUE = Path("registry/peos/app-java-v3.w3-pr-queue.json")
 REGISTRY = Path("registry/peos/app-java-v3.w3-pr-checks.json")
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
@@ -75,8 +78,11 @@ def _check_record(raw: dict[str, Any], head_sha: str, pr_number: int) -> dict[st
     if not isinstance(name, str) or not name.strip():
         raise CaptureError(f"PR #{pr_number} has a check-run without a name")
     app = raw.get("app") or {}
+    check_id = raw.get("id")
+    if not isinstance(check_id, int) or check_id < 1:
+        raise CaptureError(f"PR #{pr_number} check-run has no valid id")
     return {
-        "id": raw.get("id"),
+        "id": check_id,
         "name": name,
         "app_slug": app.get("slug") if isinstance(app, dict) else None,
         "status": status,
