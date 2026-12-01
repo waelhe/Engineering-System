@@ -16,7 +16,7 @@
         "active_ruleset_names": [
           "main: CI required checks + PR-only merges"
         ],
-        "source_sha": "9b5e29afd0a5a344a8ac04a51a51da32fe134d10",
+        "source_sha": "5969f00578961be291ef3ad6b7f90fb6aa275bdc",
         "observed_required_status_checks": [
           "Build & Test (JDK 25)",
           "Full Integration Test (JDK 25)",
@@ -153,6 +153,7 @@
     "The expected rules and check names are based on each repository's current CI and the established backend baseline; the expected approval count remains 0 in GitHub rulesets, while EGM's independent Goldfish/human review policy remains a separate acceptance requirement.",
     "Live observations are point-in-time captures made by read-only GitHub REST API GET requests on 2026-12-01. The governance audit workflow re-reads current state; this registry is not a substitute for the live audit.",
     "The mobile private repository must remain private. Do not make it public as a workaround; repository rulesets for private repositories require a plan that supports the feature.",
-    "A plan-limited result means ruleset enforcement cannot be verified through the available plan; it must never be treated as an empty ruleset list or as verified."
+    "A plan-limited result means ruleset enforcement cannot be verified through the available plan; it must never be treated as an empty ruleset list or as verified.",
+    "The app-java-v3 main SHA was refreshed to 5969f00578961be291ef3ad6b7f90fb6aa275bdc after the 2026-12-01 Dependabot merge; the active ruleset ID and required check names were re-read and remain unchanged."
   ]
 }
