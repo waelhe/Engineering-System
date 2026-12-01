@@ -47,6 +47,7 @@ jobs:
             marketplace-admin
             mobile-marketplace
           permission-metadata: read
+          permission-contents: read
 
       - name: Audit all registered repositories
         if: ${{ steps.source-token.outputs.token != '' }}
