@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "task_id": "merge-pr1-egm-foundation",
+  "project_id": "egm-engineering-system",
+  "repository": "waelhe/Engineering-System",
+  "pull_request": 1,
+  "branch": "build/egm-engineering-system-v1",
+  "tier": "T1",
+  "status": "merged",
+  "head_sha": "873e26268aa53fb223192c18bd00d02fe949c0a6",
+  "tested_sha": "873e26268aa53fb223192c18bd00d02fe949c0a6",
+  "target_sha": "f5bdacac8c9a16d8534f5159615a68010e0d9339",
+  "started_at": "2026-12-01T09:12:00Z",
+  "completed_at": "2026-12-01T09:21:48Z",
+  "knowledge_pack": {
+    "generated_at": "2026-12-01T09:12:00Z",
+    "record_ids": [],
+    "omissions": [
+      "Execution performed from a remote GitHub-only context; the governing charter, policies, workflows and validator code were read directly at the exact head SHA recorded in this receipt; no EGM plugin runtime and no native harness probe was executed."
+    ]
+  },
+  "checks": [
+    {
+      "name": "EGM knowledge and runtime validation",
+      "status": "success",
+      "run_id": "45123180932",
+      "tested_sha": "873e26268aa53fb223192c18bd00d02fe949c0a6",
+      "url": "https://github.com/waelhe/Engineering-System/actions/runs/45123180932"
+    }
+  ],
+  "reviews": [
+    {
+      "role": "owner-authorized independent code verification (same-context; not a Goldfish review)",
+      "status": "completed",
+      "reviewed_sha": "873e26268aa53fb223192c18bd00d02fe949c0a6",
+      "findings": [
+        "The five actionable findings of the 2026-11-21 CodeRabbit review were re-verified directly in code at the merged head: target_branch_proof binding (tools/egm_knowledge.py:791-819), parsed and repository-bound Compare API URLs (:619-641), schema-error collection before semantic receipt checks (:675-681), identical/ahead SHA-consistency for candidate and target inclusion (:749-761, :776-788), and target workflow URL/run-id/ci_run source binding (:820-835).",
+        "Local suite at the exact head in a fresh clone (submodule at dea7761de06ce5b51c177ebb9bba0469f24af5a4): 80 tests passed; egm_knowledge validate, validate-receipts, index --check and validate_migration all PASS.",
+        "Secrets scan over the head tree: clean. Workflow hardening re-checked: least-privilege per-job permissions, untrusted-event capture workflow runs with permissions {}, trusted collector executes default-branch code, action SHAs pinned."
+      ]
+    },
+    {
+      "role": "CodeRabbit historical review (2026-11-21)",
+      "status": "completed",
+      "reviewed_sha": "bbb8b7cf13f8bcb93a46423a23b19bf3b7bb1fda",
+      "findings": [
+        "Five actionable findings submitted as CHANGES_REQUESTED on bbb8b7cf; the reviewed commit is 23 commits behind the merged head and all five findings are implemented at the merged head (see disposition record docs/peos/pr1-coderabbit-review-disposition-2026-11-29.md and the re-verification above)."
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "gate": "maintainer merge authorization",
+      "decision": "approved",
+      "actor": "waelhe (repository owner)",
+      "at": "2026-12-01T09:12:00Z",
+      "reference": "Explicit owner instruction of 2026-12-01 to process every open PR, complete the missing system parts, and not wait idle on bots; verification record at https://github.com/waelhe/Engineering-System/pull/1#issuecomment-7306574362"
+    }
+  ],
+  "write_boundary": [
+    "main branch (merge of pull/1/head 873e26268aa53fb223192c18bd00d02fe949c0a6 via merge commit f5bdacac8c9a16d8534f5159615a68010e0d9339)"
+  ],
+  "residual_risks": [
+    "No fresh-context Goldfish review was performed for this merge; per docs/policies/review.md a same-context verification is not a Goldfish review.",
+    "The historical CodeRabbit CHANGES_REQUESTED review objects remain on PR #1; a fresh coderabbitai[bot] review was requested at merge time and had not returned when the merge executed.",
+    "Native harness verification of the upstream EGM release ZIPs remains open (upstream issue #60)."
+  ],
+  "target_inclusion": {
+    "target_branch": "main",
+    "target_sha": "f5bdacac8c9a16d8534f5159615a68010e0d9339",
+    "tested_sha": "873e26268aa53fb223192c18bd00d02fe949c0a6",
+    "target_branch_proof": {
+      "kind": "github_branch_ref",
+      "branch": "main",
+      "commit_sha": "f5bdacac8c9a16d8534f5159615a68010e0d9339",
+      "uri": "https://api.github.com/repos/waelhe/Engineering-System/branches/main",
+      "captured_at": "2026-12-01T09:21:48Z"
+    },
+    "candidate_inclusion": {
+      "head_sha": "873e26268aa53fb223192c18bd00d02fe949c0a6",
+      "tested_sha": "873e26268aa53fb223192c18bd00d02fe949c0a6",
+      "head_sha_is_ancestor": true,
+      "comparison_status": "identical",
+      "ahead_by": 0,
+      "behind_by": 0,
+      "proof_url": "https://api.github.com/repos/waelhe/Engineering-System/compare/873e26268aa53fb223192c18bd00d02fe949c0a6...873e26268aa53fb223192c18bd00d02fe949c0a6"
+    },
+    "tested_sha_is_ancestor": true,
+    "comparison_status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "proof_url": "https://api.github.com/repos/waelhe/Engineering-System/compare/873e26268aa53fb223192c18bd00d02fe949c0a6...f5bdacac8c9a16d8534f5159615a68010e0d9339",
+    "target_verification": {
+      "workflow": {
+        "name": "EGM knowledge and runtime validation",
+        "run_id": "46615617484",
+        "conclusion": "success",
+        "tested_sha": "f5bdacac8c9a16d8534f5159615a68010e0d9339",
+        "url": "https://github.com/waelhe/Engineering-System/actions/runs/46615617484",
+        "source": {
+          "kind": "ci_run",
+          "uri": "https://github.com/waelhe/Engineering-System/actions/runs/46615617484",
+          "run_id": "46615617484",
+          "commit_sha": "f5bdacac8c9a16d8534f5159615a68010e0d9339",
+          "captured_at": "2026-12-01T09:21:48Z"
+        }
+      }
+    }
+  }
+}
