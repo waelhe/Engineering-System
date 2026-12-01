@@ -121,3 +121,26 @@ A second read-only Railway capture was performed at `2026-11-23T07:50:33.359Z`, 
 The Railway deployment diagnosis endpoint returned no generated diagnosis, so the quota conclusion is based on the raw deployment log and its exact PostgreSQL error. The memory measurement is a separate capacity warning. This capture does **not** establish an OOM kill or identify memory as the startup-failure cause. The 502 entries are consistent with the crashed replica being unreachable; they do not identify a second application exception.
 
 The machine-readable recheck is retained in `registry/peos/w8-recovery-gates.json` and is schema-checked. The five recovery gates remain unchanged and `blocked_external`; no production action, restart, redeploy, variable change, database operation or billing change was performed.
+
+
+## 10. Railway production status recheck — 2026-12-01
+
+A further read-only Railway capture was performed on 2026-12-01. The service is now reported as **Offline**, not as a running or recovered service:
+
+| Observation | Captured value |
+|---|---|
+| Production service | `Offline`; one critical issue; zero warnings |
+| Active deployments | 0 |
+| Replica status | unavailable/null; no replica count inferred |
+| Recent failed/crashed deployments | 0 in the queried 24-hour window |
+| Pending staged/applying work | 0 |
+| Latest deployment record | `b76e73fd-5ad7-469d-8aa5-e68f7b09ab3f` — `REMOVED` |
+| Deployment source | `app-java-v3/main` at `9b5e29afd0a5a344a8ac04a51a51da32fe134d10` |
+| 24-hour resource samples | 289 samples per series; CPU and memory values returned as zero |
+| Deploy-log query | 0 entries; selected deployment status `REMOVED` |
+
+The provider's zero-valued metrics are not a health signal because no deployment is active. The absence of recent failed deployments likewise does not change the Offline state.
+
+No new PostgreSQL connection attempt was performed. SQLSTATE `53000` from 2026-11-22 remains the last directly confirmed database error, not a new failure reproduced on 2026-12-01. Current Neon plan, quota counter, usage and reset remain unavailable from the connected Railway read path.
+
+The machine-readable follow-up is stored separately at `registry/peos/operations.w8-railway-current.json`, with schema `schemas/peos-w8-railway-current.schema.json` and validator `tools/peos_w8_railway_validate.py`. The original 2026-11-23 capture and its recovery-gate contract are preserved unchanged. W8 remains `blocked_external`; no production mutation, billing change, database operation or credential change was made.
