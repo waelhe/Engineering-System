@@ -143,7 +143,7 @@ database error. No production mutation is claimed or performed from here.
 | B5 retention/tombstones | Owner decision — see D4 above. |
 | B6 index-conflict structural fix | Queued — needs design review (per-record index files). |
 | B7 intake branch cleanup / open-PR cap | Queued — trusted-collector change, own review cycle. |
-| A12 workflow-oriented README section | Queued — documentation work. |
+| A12 workflow-oriented README section | **Closed** — README "How work flows through the system" section added with links to the governing policies. |
 
 ---
 
