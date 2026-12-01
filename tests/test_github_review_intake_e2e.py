@@ -106,6 +106,8 @@ def test_workflow_dispatch_collects_validates_and_publishes_one_data_only_signal
         raise AssertionError(f"unexpected GitHub API request: {method} {path}")
 
     def fake_api_pages(path, token):
+        if path == "/repos/owner/repo/git/matching-refs/heads/automation/knowledge-intake-":
+            return []
         if "/pulls?state=open&sort=updated" in path:
             return [open_pr]
         if path == "/repos/owner/repo/pulls/7/reviews":
@@ -273,6 +275,8 @@ def _collector_scenario(tmp_path, monkeypatch, open_prs, reviews_by_pr, failing_
         raise AssertionError(f"unexpected GitHub API request: {method} {path}")
 
     def fake_api_pages(path, token):
+        if path == "/repos/owner/repo/git/matching-refs/heads/automation/knowledge-intake-":
+            return []
         if "/pulls?state=open&sort=updated" in path:
             return open_prs
         if "/pulls?state=open&sort=created" in path:
