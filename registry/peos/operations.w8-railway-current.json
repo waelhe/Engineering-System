@@ -43,7 +43,7 @@
   "metrics": {
     "sample_count_per_series": 0,
     "series": [],
-    "interpretation": "No service metric series were queried in this post-deployment capture. CPU, memory, capacity and performance are not inferred."
+    "interpretation": "Service metrics were not queried in this post-deployment capture. CPU, memory, capacity and performance are not inferred."
   },
   "logs": {
     "scope": "service",
