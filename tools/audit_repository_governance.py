@@ -249,10 +249,14 @@ def write_summary(report: dict[str, Any]) -> None:
         lines.append(
             f"| {result['repository']} | {result['branch']} | {result['status']} | {gaps} |"
         )
+    for result in report.get("skipped_repositories", []):
+        lines.append(
+            f"| {result['repository']} | {result['branch']} | not_checked | {result['reason']} |"
+        )
     lines.extend([
         "",
         "This audit is read-only. It does not create, update or delete rulesets.",
-        "A plan-limited repository is unknown, not verified and not evidence of an absent ruleset.",
+        "A plan-limited or not-checked repository is unknown, not verified and not evidence of an absent ruleset.",
     ])
     with Path(summary_path).open("a", encoding="utf-8") as stream:
         stream.write("\n".join(lines) + "\n")
@@ -261,25 +265,58 @@ def write_summary(report: dict[str, Any]) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    parser.add_argument(
+        "--sink-only",
+        action="store_true",
+        help="Audit only waelhe/Engineering-System when the read-only source App is not configured",
+    )
     args = parser.parse_args(argv)
     sink_token = os.environ.get("GITHUB_TOKEN", "")
     source_token = os.environ.get("EGM_SOURCE_GITHUB_TOKEN", "")
     if not sink_token:
         print("GITHUB_TOKEN is required for the canonical sink repository", file=sys.stderr)
         return 2
-    if not source_token:
-        print("EGM_SOURCE_GITHUB_TOKEN is required to audit private source repositories", file=sys.stderr)
+    if not source_token and not args.sink_only:
+        print(
+            "EGM_SOURCE_GITHUB_TOKEN is required for a full multi-repository audit; "
+            "use --sink-only for an explicitly partial local audit",
+            file=sys.stderr,
+        )
         return 2
     try:
         policy = load_policy(args.config)
+        sink_repository = "waelhe/engineering-system"
+        if args.sink_only:
+            selected = [
+                item for item in policy["repositories"]
+                if item["repository"].lower() == sink_repository
+            ]
+            if len(selected) != 1:
+                raise GovernanceAuditError(
+                    "Sink-only audit requires exactly one waelhe/Engineering-System policy entry"
+                )
+            skipped_repositories = [
+                {
+                    "repository": item["repository"],
+                    "branch": item["default_branch"],
+                    "status": "not_checked",
+                    "reason": "Source GitHub App credentials are not configured; only the canonical sink was audited.",
+                }
+                for item in policy["repositories"]
+                if item["repository"].lower() != sink_repository
+            ]
+        else:
+            selected = policy["repositories"]
+            skipped_repositories = []
         results = [
             audit_repository(item, sink_token, source_token)
-            for item in policy["repositories"]
+            for item in selected
         ]
         report = {
             "captured_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
             "policy_snapshot_date": policy.get("snapshot_date"),
             "results": results,
+            "skipped_repositories": skipped_repositories,
             "summary": {
                 "verified": sum(item["status"] == "verified" for item in results),
                 "policy_gaps": sum(item["status"] == "policy_gap" for item in results),
@@ -287,6 +324,7 @@ def main(argv: list[str] | None = None) -> int:
                 "protected_details_unavailable": sum(
                     item["status"] == "protected_but_details_unavailable" for item in results
                 ),
+                "not_checked": len(skipped_repositories),
             },
         }
         print(json.dumps(report, ensure_ascii=False, indent=2))
