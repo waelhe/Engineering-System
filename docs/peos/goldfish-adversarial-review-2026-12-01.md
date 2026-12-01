@@ -99,8 +99,16 @@ branches that are not any open PR's head and not the current run's branch, bound
 per run, failures recorded); the run output reports `branch_cleanup`. At closure time 52
 stale automation branches existed on the remote; the first collector run after merge starts
 removing them in bounded batches. A fresh-context design-critic review (per this policy's
-harness-isolation clause) is requested on the change PR before merge; its adjudication will
-be recorded here.
+harness-isolation clause) returned **sound-with-findings** (it also live-verified the
+matching-refs endpoint semantics and the 52-stale-branch count against the real repository).
+Adjudicated and applied: a cleanup IntakeError after a successful round no longer aborts
+the run — the failure is recorded under `branch_cleanup` and the round's report stands;
+the reported-field semantics are documented in the function docstring; the trust-boundary
+doc records the cap-deferral × sweep-window residual risk and that namespace ownership is
+a convention, not a technical guard (a prefix-restricting ruleset is an owner option); pin
+tests added for the cleanup-failure path and for failed_prs surviving cap deferral. The
+reviewer's informational findings (matching-refs pagination fail-closed, deletion refspec
+exactness, single-writer concurrency posture) required no change.
 
 Closure update 2026-12-01 (B3 session): a fresh-context design-critic review of the B3
 change (per this policy's harness-isolation clause) returned **sound-with-findings**. Its

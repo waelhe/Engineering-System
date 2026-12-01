@@ -285,6 +285,11 @@ def cleanup_intake_branches(repo: str, token: str, current_branch: str) -> dict[
     collector. Branches whose PR is merged or closed (or that never got a PR)
     are disposable. The current run's branch and the head of every open PR are
     always protected; deletions are bounded per run and reported.
+
+    Reported fields: automation_branches_seen (distinct automation refs found),
+    deleted_branches (removed this run), protected_open_heads (open automation
+    heads protected besides the current run's branch), deletions_remaining
+    (stale branches beyond this run's cap), failed_deletions (per-branch errors).
     """
     refs = api_pages(f"/repos/{repo}/git/matching-refs/heads/{INTAKE_BRANCH_PREFIX}", token)
     branch_names = [
@@ -547,7 +552,13 @@ def main(argv: list[str] | None = None) -> int:
         run_trusted_python("tools/egm_knowledge.py", "index")
         run_trusted_python("tools/egm_knowledge.py", "validate-receipts")
         published = publish_batch(repo, token, branch, base_branch, failed_prs)
-        cleanup = cleanup_intake_branches(repo, token, branch)
+        try:
+            cleanup = cleanup_intake_branches(repo, token, branch)
+        except IntakeError as exc:
+            # Hygiene must not void a successful round's report (review finding):
+            # record the failure and keep publishing green. Trusted-side errors
+            # outside IntakeError still abort the run loudly.
+            cleanup = {"error": str(exc)}
         output = {
             "selected_prs": numbers,
             "totals": totals,

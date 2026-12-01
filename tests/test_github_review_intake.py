@@ -1,6 +1,7 @@
 from __future__ import annotations
 import json
 import subprocess
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -540,3 +541,133 @@ def test_cleanup_is_bounded_and_reports_failed_deletions(monkeypatch):
     assert [item["branch"] for item in result["failed_deletions"]] == [
         "automation/knowledge-intake-3-1"
     ]
+
+
+def test_main_reports_cleanup_failure_without_voiding_the_round(monkeypatch, tmp_path, capsys):
+    """Review finding: hygiene failure after publication keeps the round green."""
+    root = tmp_path / "checkout"
+    (root / "knowledge" / "projects").mkdir(parents=True, exist_ok=True)
+    (root / "knowledge" / "inbox").mkdir(parents=True)
+    event_file = root / "event.json"
+    event_file.write_text("{}", encoding="utf-8")
+    monkeypatch.chdir(root)
+    monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
+    monkeypatch.setenv("GITHUB_TOKEN", "destination-write-token")
+    monkeypatch.setenv("EGM_PROJECT_ID", "sample-project")
+    now = datetime.now(timezone.utc).isoformat()
+    open_pr = {
+        "number": 7, "updated_at": now,
+        "base": {"ref": "main", "repo": {"full_name": "owner/repo"}},
+        "head": {"ref": "feature/7", "sha": "a" * 40},
+    }
+    review = {
+        "id": 501, "state": "APPROVED", "body": "One review.",
+        "html_url": "https://github.com/owner/repo/pull/7#pullrequestreview-501",
+        "user": {"login": "reviewer"}, "author_association": "MEMBER",
+        "submitted_at": now, "created_at": now, "updated_at": now,
+        "commit_id": "a" * 40,
+    }
+
+    def fake_api_request(method, path, token, payload=None):
+        if method == "GET" and path == "/repos/owner/repo":
+            return {"default_branch": "main"}
+        if method == "GET" and path == "/repos/owner/repo/pulls/7":
+            return {
+                "number": 7,
+                "base": {"repo": {"full_name": "owner/repo"}, "ref": "main"},
+                "head": {"repo": {"full_name": "owner/repo"}, "ref": "feature/7"},
+            }
+        if method == "POST" and path == "/repos/owner/repo/pulls":
+            return {
+                "number": 99, "html_url": "https://github.com/owner/repo/pull/99",
+                "head": {"ref": payload["head"], "sha": "c" * 40},
+                "base": {"ref": payload["base"]},
+            }
+        if method == "POST" and path.endswith(
+            "/actions/workflows/knowledge-validation.yml/dispatches"
+        ):
+            return None
+        raise AssertionError(f"unexpected GitHub API request: {method} {path}")
+
+    def fake_api_pages(path, token):
+        if "/pulls?state=open&sort=updated" in path:
+            return [open_pr]
+        if path == "/repos/owner/repo/pulls/7/reviews":
+            return [review]
+        if path == "/repos/owner/repo/git/matching-refs/heads/automation/knowledge-intake-":
+            raise intake.IntakeError(
+                "GitHub API GET matching-refs returned HTTP 503: provider outage"
+            )
+        return []
+
+    def fake_git(*args, check=True):
+        if args[:3] == ("diff", "--cached", "--quiet"):
+            return subprocess.CompletedProcess(args, 1, stdout="", stderr="")
+        return subprocess.CompletedProcess(args, 0, stdout="", stderr="")
+
+    inbox_file = root / "knowledge/inbox/sig-collected.json"
+
+    def fake_receive_signal(payload):
+        inbox_file.write_text("{}", encoding="utf-8")
+        return "created", inbox_file
+
+    monkeypatch.setattr(intake, "api_request", fake_api_request)
+    monkeypatch.setattr(intake, "api_pages", fake_api_pages)
+    monkeypatch.setattr(intake, "git", fake_git)
+    monkeypatch.setattr(intake, "git_with_token", lambda args, token: None)
+    monkeypatch.setattr(intake, "git_push", lambda branch, token: None)
+    monkeypatch.setattr(intake, "receive_signal", fake_receive_signal)
+    monkeypatch.setattr(
+        intake, "run_trusted_python",
+        lambda *args: None,
+    )
+
+    result = intake.main([
+        "--event-file", str(event_file), "--event-name", "workflow_dispatch",
+        "--run-id", "12345", "--run-attempt", "1",
+    ])
+
+    assert result == 0
+    output = json.loads(capsys.readouterr().out)
+    assert output["publication"]["number"] == 99
+    assert "503" in output["branch_cleanup"]["error"]
+    assert "branch_cleanup" in output
+
+
+def test_cap_deferral_preserves_failed_prs_in_the_run_output(monkeypatch):
+    """Review finding: deferred-by-cap rounds still report per-PR failures."""
+    calls = []
+
+    def fake_git(*args, **kwargs):
+        calls.append(args)
+        if args[:3] == ("diff", "--cached", "--quiet"):
+            return subprocess.CompletedProcess(args, 1, stdout="", stderr="")
+        if args[:3] == ("diff", "--cached", "--name-only"):
+            return subprocess.CompletedProcess(
+                args, 0, stdout="knowledge/inbox/sig-fresh-snapshot.json\0", stderr=""
+            )
+        return subprocess.CompletedProcess(args, 0, stdout="", stderr="")
+
+    open_prs = [
+        _open_automation_pr(30 + i, f"automation/knowledge-intake-{100 + i}-1")
+        for i in range(intake.MAX_OPEN_INTAKE_PRS)
+    ]
+
+    def fake_api_pages(path, token):
+        if path.startswith("/repos/owner/repo/pulls?"):
+            return open_prs
+        if path.startswith("/repos/owner/repo/pulls/") and path.endswith("/files"):
+            return []
+        raise AssertionError(f"unexpected API page: {path}")
+
+    monkeypatch.setattr(intake, "git", fake_git)
+    monkeypatch.setattr(intake, "api_pages", fake_api_pages)
+
+    result = intake.publish_batch(
+        "owner/repo", "token", "automation/knowledge-intake-999-1", "main",
+        failed_prs=[{"pr": 8, "error": "GitHub API GET returned HTTP 404"}],
+    )
+
+    assert result["deferred"] is True
+    assert result["reason"] == "open_intake_pr_cap_reached"
+    assert not any(args and args[0] in {"commit", "push"} for args in calls)
