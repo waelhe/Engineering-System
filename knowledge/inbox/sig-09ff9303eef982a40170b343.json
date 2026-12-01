@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-09ff9303eef982a40170b343",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Minor** · **Security & Privacy** · **Quick win**\\n\\n**Do not persist the write-capable token in `.git/config`.**\\n\\n`actions/checkout` stores `GITHUB_TOKEN` in the local Git config by default. This token has `contents: write` and `pull-requests: write`. `unprivileged_child_environment()` removes only environment variables. The docstring of `run_trusted_python` says the child runs \\\"without API credentials\\\". The `validate`, `index`, `validate-receipts` and `pytest` children can still read the token from `.git/config`. The unit test `test_child_environment_drops_github_credentials` checks only the environment, so it does not detect this.\\n\\nThe children run default-branch code, so the risk is defense-in-depth. A defect in a validator or test that processes untrusted Signal data could expose the token.\\n\\nSet `persist-credentials: false` on this checkout. Pass the credential only to the `git push` call, for example through an environment varia",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:34:58Z",
+  "updated_at": "2026-12-01T09:34:58Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4585534447",
+  "source_id": "github_comment-4585534447",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-11-16T12:10:39Z",
+  "source_updated_at": "2026-11-17T08:12:55Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "5ad6de5a1a1dee7413810171425e303060dc4fe8340a52c8575fe7360f9235d3",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4585534447",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "873e26268aa53fb223192c18bd00d02fe949c0a6",
+      "captured_at": "2026-12-01T09:34:58Z",
+      "excerpt_sha256": "476579e0c225510d32dfb15ad2f55321c887718f9339c759097c7c26bf79fcff",
+      "source_id": "github_comment-4585534447",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-16T12:10:39Z",
+      "source_updated_at": "2026-11-17T08:12:55Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

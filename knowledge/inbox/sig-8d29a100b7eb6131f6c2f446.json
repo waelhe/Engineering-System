@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-8d29a100b7eb6131f6c2f446",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Major** · **Security & Privacy** · **Heavy lift**\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Supported by static analysis</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nScript executed:\\n\\n```bash\\n# Inspect rules that can restrict updates to intake branches.\\ngh api repos/waelhe/Engineering-System/rulesets --paginate\\n```\\n\\nRepository: waelhe/Engineering-System\\n\\nLength of output: 165\\n\\n---\\n\\nScript executed:\\n\\n```bash\\nset -u\\necho \\\"== source 150-275 ==\\\"\\ncat -n tools/github_review_intake.py | sed -n '150,275p'\\necho \\\"== workflow files referencing intake or GITHUB_TOKEN ==\\\"\\nrg -n -F -e 'github_review_intake' -e 'GITHUB_TO",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:34:56Z",
+  "updated_at": "2026-12-01T09:34:56Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4570132105",
+  "source_id": "github_comment-4570132105",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-11-14T00:15:04Z",
+  "source_updated_at": "2026-11-14T07:39:11Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "e63ddd1fba504a472ac63cfa454a196b9595c8f3d7805515e912bc124b32db93",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4570132105",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "2923bbaee74ae8e1dd7ec512f3c889b95d35280a",
+      "captured_at": "2026-12-01T09:34:56Z",
+      "excerpt_sha256": "ffc34dd9de2308aaf75fa4323668564353e3d6c08dfbb756e0853c90264ff922",
+      "source_id": "github_comment-4570132105",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-14T00:15:04Z",
+      "source_updated_at": "2026-11-14T07:39:11Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

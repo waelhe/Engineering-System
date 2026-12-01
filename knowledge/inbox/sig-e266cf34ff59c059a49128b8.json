@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-e266cf34ff59c059a49128b8",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Minor** · **Data Integrity & Integration** · **Quick win**\\n\\n**Use a supported lifecycle value for uncertain claims.**\\n\\n`needs_triage` is not in the lifecycle enum, so a record using it fails schema validation. Specify `suspected` as the assessment and use an applicable supported lifecycle value, such as `untriaged` or `investigating`. ([raw.githubusercontent.com](https://raw.githubusercontent.com/waelhe/Engineering-System/9b5219b08c87e01bed0b60e82f9debf73fb14927/schemas/knowledge-record.schema.json))\\n\\n<!-- ai-agent-prompt:start -->\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Prompt for AI Agents</summary>\\n<dl>\\n<dd>\\n\\n```\\nTreat fin",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:34:57Z",
+  "updated_at": "2026-12-01T09:34:57Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4570637341",
+  "source_id": "github_comment-4570637341",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-11-14T01:39:32Z",
+  "source_updated_at": "2026-11-14T07:39:23Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "6b57abcb95c9391aa96d77081a8f2f40e385aebea57e6ea2235cce9882dbebc2",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4570637341",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "6b64630780e5b34d0807cac4a59f20e587305a70",
+      "captured_at": "2026-12-01T09:34:57Z",
+      "excerpt_sha256": "36e22ca8cd33617df9f7a0c33c61eb0c8a8ed6e5d20c5a2c9d35dc6a1c8c916e",
+      "source_id": "github_comment-4570637341",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-14T01:39:32Z",
+      "source_updated_at": "2026-11-14T07:39:23Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

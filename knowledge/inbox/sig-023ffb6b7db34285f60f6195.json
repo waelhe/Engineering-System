@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-023ffb6b7db34285f60f6195",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Minor** · **Stability & Availability** · **Quick win**\\n\\n**Add `actions: read` if the collector must run in a private repository.**\\n\\nA workflow `permissions` block sets every unlisted scope to `none`. The `workflow_run` path in `resolve_pr_numbers` calls `GET /repos/{repo}/actions/runs/{run_id}` and `GET /repos/{repo}/actions/workflows/review-signal-capture.yml`. The \\\"Get a workflow run\\\" endpoint needs the \\\"Actions\\\" repository permission (read) for fine-grained and installation tokens. It works without that permission only for public resources.\\n\\nThis repository is public, so the calls probably succeed today. In a private repository, such as the private-repository intake the PR lists as a future gate, both calls return 403. Every `workflow_run`-triggered collection then fails with `IntakeError`.\\n\\nAdd `actions: read`. Put a short comment next to each write scope that explains why it is needed. Prefer job-level `permissions` over wor",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:34:58Z",
+  "updated_at": "2026-12-01T09:34:58Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4585534437",
+  "source_id": "github_comment-4585534437",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-11-16T12:10:39Z",
+  "source_updated_at": "2026-11-16T12:45:39Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "a62b38e21ba2491c63619cdce7a12841606eecfee405dc00f0dd5b4d32d66508",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4585534437",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "1e4eff3ccd579900b4c66a46057df00669017771",
+      "captured_at": "2026-12-01T09:34:58Z",
+      "excerpt_sha256": "bf29e05d9c323b4303d1c590178017d2574e5ee6ff5bd3263fa10b2e9565dc98",
+      "source_id": "github_comment-4585534437",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-16T12:10:39Z",
+      "source_updated_at": "2026-11-16T12:45:39Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

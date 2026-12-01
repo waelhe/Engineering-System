@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-1fc7d763853e7bd9f1b1dd30",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Minor** · **Functional Correctness** · **Quick win**\\n\\n**Document the approval needed to run intake PR CI.**\\n\\nThe collector creates the draft PR with `GITHUB_TOKEN`. GitHub places the resulting `pull_request` workflow runs in an approval-required state. A user with write access must approve them before CI runs. Add that step to the processing sequence. ([raw.githubusercontent.com](https://raw.githubusercontent.com/waelhe/Engineering-System/9b5219b08c87e01bed0b60e82f9debf73fb14927/.github/workflows/review-signal-collector.yml))\\n\\n<!-- ai-agent-prompt:start -->\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Prompt for AI Agents</summary>\\n<d",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:34:56Z",
+  "updated_at": "2026-12-01T09:34:56Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4570637317",
+  "source_id": "github_comment-4570637317",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-11-14T01:39:32Z",
+  "source_updated_at": "2026-11-14T07:39:14Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "a1f30c771566d0f1f4bb90221895be72c62c24b07486d03ef92928120e7348b8",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4570637317",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "a535bae9c6b44f7078268b89101abcf158777348",
+      "captured_at": "2026-12-01T09:34:56Z",
+      "excerpt_sha256": "7cb9bc893c34e3598cf9f054d271c95f0cf4bc1c861a8a8e9e772cca23569743",
+      "source_id": "github_comment-4570637317",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-14T01:39:32Z",
+      "source_updated_at": "2026-11-14T07:39:14Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

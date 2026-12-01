@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "sig-b763d90a91831af0e6d82f96",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"Final CI detail for the current PR #1 head `ba1eb76a8c88bd1e09a0b5c51dee54da7845c84f`: run #44904136470 is **success**; the Python suite reports **79 passed in 4.69s**, and the OpenAI and Claude runtime package builds both succeeded. The PR remains open pending a fresh independent/human review; historical CodeRabbit `CHANGES_REQUESTED` review objects remain in the review history even though all 72 inline threads are resolved.\",\"path\":null,\"line\":null,\"original_line\":null,\"diff_hunk\":null,\"commit_id\":null,\"created_at\":\"2026-11-21T12:30:32Z\",\"updated_at\":\"2026-11-21T12:30:32Z\",\"author_login\":\"waelhe\",\"author_association\":\"OWNER\"}",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:35:04Z",
+  "updated_at": "2026-12-01T09:35:04Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-7062615388",
+  "source_id": "github_comment-7062615388",
+  "source_actor": "waelhe",
+  "source_created_at": "2026-11-21T12:30:32Z",
+  "source_updated_at": "2026-11-21T12:30:32Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "58d168dab1564e692071ad7066a28c46e025a0e742b2d67f73a7eb53f8c8496d",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#issuecomment-7062615388",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "captured_at": "2026-12-01T09:35:04Z",
+      "excerpt_sha256": "58d168dab1564e692071ad7066a28c46e025a0e742b2d67f73a7eb53f8c8496d",
+      "source_id": "github_comment-7062615388",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-11-21T12:30:32Z",
+      "source_updated_at": "2026-11-21T12:30:32Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

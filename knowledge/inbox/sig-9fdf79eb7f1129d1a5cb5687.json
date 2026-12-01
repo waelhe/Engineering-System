@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-9fdf79eb7f1129d1a5cb5687",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Minor** · **Data Integrity & Integration** · **Quick win**\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Supported by static analysis</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nScript executed:\\n\\n```bash\\n#!/bin/bash\\nset -euo pipefail\\n# Inspect data only; do not import or execute repository code.\\npython - <<'PY'\\nimport json\\nfrom pathlib import Path\\n\\nselections = {\\n    \\\"knowledge/cases/app-java-v3-cases-2026-11-13.jsonl\\\": {\\\"case-e-12\\\"},\\n    \\\"knowledge/patterns/app-java-v3-patterns-2026-11-13.jsonl\\\": {\\n        \\\"pattern-p3\\\", \\\"pattern-p6\\\"\\n    },\\n}\\nfor filename, wanted in selections.items():\\n    for number, line ",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:34:58Z",
+  "updated_at": "2026-12-01T09:34:58Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4573344216",
+  "source_id": "github_comment-4573344216",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-11-14T11:39:28Z",
+  "source_updated_at": "2026-11-16T11:52:41Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "51eea75f853bf34e78fda56039a7055b9317963df68096218c42484a607cf78e",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4573344216",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "6c452ffec952641c50c63252fafe726607980200",
+      "captured_at": "2026-12-01T09:34:58Z",
+      "excerpt_sha256": "c12a72b0aafb5d8f172f8599a79782ba3b1c56bc4c3a315eed827231e41957fc",
+      "source_id": "github_comment-4573344216",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-14T11:39:28Z",
+      "source_updated_at": "2026-11-16T11:52:41Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

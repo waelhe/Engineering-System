@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-2d54b1d2eda757bed0be0207",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/neutral-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Trivial** · **Maintainability & Code Quality** · **Quick win**\\n\\n**Test each workflow trust check independently.**\\n\\nThis fixture changes both `workflow_id` and `path`. The test still passes if either check is missing. It therefore cannot establish that both checks protect the collector.\\n\\nParameterize the rejection test from the accepted fixture. Change only one trust field per case. Include separate cases for workflow identity, path, event type, and source repository. This will detect removal of an individual trust check.\\n\\n<!-- ai-agent-prompt:start -->\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Prompt for AI Agents</summary>\\n<dl",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:34:56Z",
+  "updated_at": "2026-12-01T09:34:56Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4570132073",
+  "source_id": "github_comment-4570132073",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-11-14T00:15:04Z",
+  "source_updated_at": "2026-11-21T11:49:26Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "0e8a050ca03d2bc78766fa9b8a73a75b5b891c517a2ffc14d4fc37034241de0b",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4570132073",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "17f2bdf227d394bd75f1470ef9a7166cd87f40f0",
+      "captured_at": "2026-12-01T09:34:56Z",
+      "excerpt_sha256": "da73be23ed398177cbc5c203fe508da52ee0249b9baea08fa8c6af447b308d0f",
+      "source_id": "github_comment-4570132073",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-14T00:15:04Z",
+      "source_updated_at": "2026-11-21T11:49:26Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

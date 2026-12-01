@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "sig-ba32ea81260b22a3faff402c",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"@coderabbitai full review\\n\\nPlease perform a fresh full review of the current PR head `27bc224cf52d1181b3e5ea33623f39e03828d9d6`. The prior review object is bound to an older commit, and the automatic review check on the current head was skipped for this OSS repository.\",\"path\":null,\"line\":null,\"original_line\":null,\"diff_hunk\":null,\"commit_id\":null,\"created_at\":\"2026-11-17T08:12:37Z\",\"updated_at\":\"2026-11-17T08:12:37Z\",\"author_login\":\"waelhe\",\"author_association\":\"OWNER\"}",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:35:03Z",
+  "updated_at": "2026-12-01T09:35:03Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-6942499288",
+  "source_id": "github_comment-6942499288",
+  "source_actor": "waelhe",
+  "source_created_at": "2026-11-17T08:12:37Z",
+  "source_updated_at": "2026-11-17T08:12:37Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "087ef03638bcf566a68a29b734fc6fcdfe82e3184b9a29f1b854d72995e8f7fb",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#issuecomment-6942499288",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "captured_at": "2026-12-01T09:35:03Z",
+      "excerpt_sha256": "087ef03638bcf566a68a29b734fc6fcdfe82e3184b9a29f1b854d72995e8f7fb",
+      "source_id": "github_comment-6942499288",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-11-17T08:12:37Z",
+      "source_updated_at": "2026-11-17T08:12:37Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

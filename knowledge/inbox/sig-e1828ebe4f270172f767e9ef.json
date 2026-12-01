@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-e1828ebe4f270172f767e9ef",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Minor** · **Data Integrity & Integration** · **Quick win**\\n\\n**Install the dependencies required for format validation.**\\n\\nIn a clean environment, this dependency does not install `rfc3339-validator`. In jsonschema 4.25.1, the `date-time` checker requires that package; without it, `FormatChecker` silently accepts the format. ([raw.githubusercontent.com](https://raw.githubusercontent.com/python-jsonschema/jsonschema/v4.25.1/pyproject.toml))\\n\\n`tools/egm_knowledge.py`, Line 77–78, uses `FormatChecker()` to validate records. Consequently, an otherwise valid record with `created_at: \\\"not-a-date\\\"` passes the timestamp constraint in `schemas/knowledge-record.schema.json`, Line 96–102. ([raw.githubusercontent.com](https://raw.githubusercontent.com/waelhe/Engineering-System/2923bbaee74ae8e1dd7ec512f3c889b95d35280a/tools/egm_knowledge.py))\\n\\nInstall the format extra to make validation enforce the declared formats. ([raw.githubusercontent.com](",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:34:56Z",
+  "updated_at": "2026-12-01T09:34:56Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4570132046",
+  "source_id": "github_comment-4570132046",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-11-14T00:15:04Z",
+  "source_updated_at": "2026-11-14T00:15:07Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "368c316cc07e6536c0b4d19f867e80daa064d9b69aa4a9926200ba91a6285397",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4570132046",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "2923bbaee74ae8e1dd7ec512f3c889b95d35280a",
+      "captured_at": "2026-12-01T09:34:56Z",
+      "excerpt_sha256": "a507f350f635fe7f4a765cbe7c5022c7a9a696f6bb8383d8800f9d952aba0faa",
+      "source_id": "github_comment-4570132046",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-14T00:15:04Z",
+      "source_updated_at": "2026-11-14T00:15:07Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

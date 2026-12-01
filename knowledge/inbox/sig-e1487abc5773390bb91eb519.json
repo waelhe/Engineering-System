@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-e1487abc5773390bb91eb519",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Major** · **Data Integrity & Integration** · **Quick win**\\n\\n**Reject an unknown project before writing the Signal.**\\n\\nA payload with a schema-valid but unregistered `project_id` passes this check and reaches the write on Line 351. `validate_all` then rejects the stored Signal on Lines 148–149. Because indexing and retrieval call `validate_all`, this intake blocks both operations for the entire knowledge store.\\n\\nResolve `project_id` against the project profiles before creating the snapshot. On rejection, leave the store unchanged.\\n\\n<!-- ai-agent-prompt:start -->\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Prompt for AI Agents</summar",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:34:57Z",
+  "updated_at": "2026-12-01T09:34:57Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4570637396",
+  "source_id": "github_comment-4570637396",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-11-14T01:39:33Z",
+  "source_updated_at": "2026-11-14T07:40:10Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "2b06bb822c475f2a2ae926b54b55783d3fe0bd6e69acfe01408b65f96040a0a2",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4570637396",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "873e26268aa53fb223192c18bd00d02fe949c0a6",
+      "captured_at": "2026-12-01T09:34:57Z",
+      "excerpt_sha256": "fe83a54dec62ea7674bf90844b9f3fbd0a0aac9e94aeff6fc796536eed54cf76",
+      "source_id": "github_comment-4570637396",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-14T01:39:33Z",
+      "source_updated_at": "2026-11-14T07:40:10Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

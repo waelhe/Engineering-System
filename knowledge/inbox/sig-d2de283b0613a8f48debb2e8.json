@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-d2de283b0613a8f48debb2e8",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<details>\\n<summary>Analysis chain</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nScript executed:\\n\\n```shell\\n#!/bin/bash\\nset -u\\nprintf '%s\\\\n' '--- Current revision ---'\\ngit rev-parse HEAD\\nprintf '%s\\\\n' '--- Lifecycle intake ---'\\ncat -n docs/architecture/knowledge-lifecycle.md | sed -n '20,40p'\\nprintf '%s\\\\n' '--- Collector outline ---'\\nast-grep outline tools/github_review_intake.py --match 'source_payload' --view expanded\\nprintf '%s\\\\n' '--- Collector payload implementation ---'\\nrg -n -A75 -B5 '^def source_payload\\\\(' tools/github_review_intake.py\\nprintf '%s\\\\n' '--- Signal digest implementation ---'\\nast-grep outline tools/egm_knowledge.py --match 'receive_signal' --view expanded\\nrg -n -A105 -B5 '^def receive_signal\\\\(' tools/egm_knowledge.py\\nprintf '%s\\\\n' '--- Applicable instruction files ---'\\nfor f in AGENTS.md docs/AGENTS.md docs/architecture/AGENTS.md docs/policies/review.md; do\\n  if [ -f \\\"$f\\\" ]; then\\n    printf '\\\\n--- %s ---\\\\n' \\\"$f\\\"\\n    rg -n -i -C3 'resolv|thread|human|review' \\\"$f\\\" || true\\n  fi\\ndone\\n```\\n\\nLength of output: 16948\\n\\n---\\n\\n</dd>\\n</dl>\\n</details>\\n\\n`@waelhe` تحققت من التعديل على ",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:35:00Z",
+  "updated_at": "2026-12-01T09:35:00Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4641284532",
+  "source_id": "github_comment-4641284532",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-11-20T10:24:14Z",
+  "source_updated_at": "2026-11-20T10:24:15Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "f9adc4901db64e06ebfa050b47be968c2ce1ec8229a13ad0ace17b6ac61ed983",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4641284532",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "77d7686bf247278684c440528bdcefecbbfa0664",
+      "captured_at": "2026-12-01T09:35:00Z",
+      "excerpt_sha256": "8c5d29d290eb71bd15eaa488ccab3e1fe9d2e31b387cf7f00304c07822e6a40d",
+      "source_id": "github_comment-4641284532",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-20T10:24:14Z",
+      "source_updated_at": "2026-11-20T10:24:15Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

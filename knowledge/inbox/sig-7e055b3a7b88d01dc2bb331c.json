@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "sig-7e055b3a7b88d01dc2bb331c",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"@coderabbitai review\\n\\nPlease finish the pending review and include commits through `2923bbaee74ae8e1dd7ec512f3c889b95d35280a`. The latest changes harden workflow identity checks and fix the failing test suite. Please return a completed review verdict or an explicit provider/rate-limit failure; do not leave the review status ambiguous.\",\"path\":null,\"line\":null,\"original_line\":null,\"diff_hunk\":null,\"commit_id\":null,\"created_at\":\"2026-11-13T23:59:15Z\",\"updated_at\":\"2026-11-13T23:59:15Z\",\"author_login\":\"waelhe\",\"author_association\":\"OWNER\"}",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:35:01Z",
+  "updated_at": "2026-12-01T09:35:01Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-6868027298",
+  "source_id": "github_comment-6868027298",
+  "source_actor": "waelhe",
+  "source_created_at": "2026-11-13T23:59:15Z",
+  "source_updated_at": "2026-11-13T23:59:15Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "78046991610fab033dd1305144f1aaed654c09ca192b08f242b8d656ed109e12",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#issuecomment-6868027298",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "captured_at": "2026-12-01T09:35:01Z",
+      "excerpt_sha256": "78046991610fab033dd1305144f1aaed654c09ca192b08f242b8d656ed109e12",
+      "source_id": "github_comment-6868027298",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-11-13T23:59:15Z",
+      "source_updated_at": "2026-11-13T23:59:15Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

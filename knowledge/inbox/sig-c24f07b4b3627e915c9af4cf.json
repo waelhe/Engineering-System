@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-c24f07b4b3627e915c9af4cf",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Major** · **Data Integrity & Integration** · **Quick win**\\n\\n**Bind code-defect closure proof to the Finding's project.**\\n\\nA Finding in `app-java-v3` can reference an Action in `egm-engineering-system`. If that Action has a successful Verification for its own project, this predicate accepts it and closes the unrelated Finding. Relation validation checks endpoint types, not project identity.\\n\\nRequire the Action and Verification to match the Finding's `project_id`. Pass the Finding's project into the proof check. The alternate-proof path already enforces this boundary.\\n\\n<!-- ai-agent-prompt:start -->\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:34:58Z",
+  "updated_at": "2026-12-01T09:34:58Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4573344275",
+  "source_id": "github_comment-4573344275",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-11-14T11:39:28Z",
+  "source_updated_at": "2026-11-16T11:52:56Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "ad462de6820267c4db977192d47a58406aaa250aaa0a51daece588089676385d",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4573344275",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "6c452ffec952641c50c63252fafe726607980200",
+      "captured_at": "2026-12-01T09:34:58Z",
+      "excerpt_sha256": "ae99bf794a8b479ea2d9841e9348e1c30b831fe587449fb07c54b87c5a7f9d84",
+      "source_id": "github_comment-4573344275",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-14T11:39:28Z",
+      "source_updated_at": "2026-11-16T11:52:56Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}
