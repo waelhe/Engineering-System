@@ -220,6 +220,37 @@ def validate_all() -> list[dict[str, str]]:
                 and source.get("commit_sha") == target_sha
                 for source in verification.get("sources", [])
             )
+            proof_repository = next(
+                (
+                    source.get("repository")
+                    for source in verification.get("sources", [])
+                    if isinstance(source, dict)
+                    and source.get("kind") == "commit"
+                    and source.get("uri") == proof_url
+                    and isinstance(source.get("repository"), str)
+                    and bool(source["repository"].strip())
+                ),
+                None,
+            )
+            compare_url_is_exact_api = (
+                proof_repository is not None
+                and isinstance(tested_sha, str)
+                and isinstance(target_sha, str)
+                and _valid_github_compare_url(proof_url, proof_repository, tested_sha, target_sha)
+            )
+            workflow_source_matches = (
+                isinstance(workflow.get("url"), str)
+                and bool(workflow["url"].strip())
+                and isinstance(workflow.get("run_id"), str)
+                and bool(workflow["run_id"].strip())
+                and any(
+                    isinstance(source, dict)
+                    and source.get("kind") == "ci_run"
+                    and source.get("uri") == workflow.get("url")
+                    and source.get("run_id") == workflow.get("run_id")
+                    for source in verification.get("sources", [])
+                )
+            )
             comparison_status = inclusion.get("comparison_status") if isinstance(inclusion, dict) else None
             ahead_by = inclusion.get("ahead_by") if isinstance(inclusion, dict) else None
             behind_by = inclusion.get("behind_by") if isinstance(inclusion, dict) else None
@@ -251,7 +282,6 @@ def validate_all() -> list[dict[str, str]]:
                 and proof_url.endswith(f"/compare/{tested_sha}...{target_sha}")
                 and compare_result_matches
             )
-            proof_url_is_https = isinstance(proof_url, str) and proof_url.startswith("https://")
             target_verification = inclusion.get("target_verification") if isinstance(inclusion, dict) else None
             target_workflow = target_verification.get("workflow") if isinstance(target_verification, dict) else None
             target_run_id = target_workflow.get("run_id") if isinstance(target_workflow, dict) else None
@@ -283,11 +313,12 @@ def validate_all() -> list[dict[str, str]]:
                 and re.fullmatch(r"[0-9a-f]{40}", target_sha)
                 and isinstance(inclusion.get("target_branch"), str)
                 and bool(inclusion["target_branch"].strip())
-                and proof_url_is_https
+                and compare_url_is_exact_api
             ):
                 if (
                     compare_proof_matches
                     and proof_source_matches
+                    and workflow_source_matches
                     and target_workflow_matches
                     and target_workflow_source_matches
                     and isinstance(inclusion.get("verified_at"), str)

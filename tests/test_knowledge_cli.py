@@ -320,7 +320,7 @@ def test_closed_finding_requires_successful_verification_through_resolved_action
             "comparison_status": "ahead",
             "ahead_by": 1,
             "behind_by": 0,
-            "proof_url": "https://github.com/owner/repo/compare/" + tested_sha + "..." + ("c" * 40),
+            "proof_url": f"https://api.github.com/repos/owner/repo/compare/{tested_sha}..." + ("c" * 40),
             "verified_at": datetime.now(timezone.utc).isoformat(),
             "target_verification": {
                 "workflow": {
@@ -333,6 +333,13 @@ def test_closed_finding_requires_successful_verification_through_resolved_action
             },
         },
     )
+    verification["sources"].append({
+        "kind": "ci_run",
+        "uri": verification["workflow"]["url"],
+        "run_id": "12345",
+        "commit_sha": tested_sha,
+        "captured_at": datetime.now(timezone.utc).isoformat(),
+    })
     verification["sources"].append({
         "kind": "ci_run",
         "uri": verification["target_inclusion"]["target_verification"]["workflow"]["url"],
@@ -417,6 +424,64 @@ def test_closed_finding_requires_successful_verification_through_resolved_action
     verification_path.write_text(json.dumps(verification), encoding="utf-8")
     errors = knowledge.validate_all()
     assert any("closed code-defect Finding requires a resolved Action linked to successful Verification" in item["error"] for item in errors)
+
+    # Restore the commit proof source, then require the exact Compare API URL shape.
+    verification["sources"].append({
+        "kind": "commit",
+        "uri": verification["target_inclusion"]["proof_url"],
+        "repository": "owner/repo",
+        "commit_sha": "c" * 40,
+        "captured_at": datetime.now(timezone.utc).isoformat(),
+    })
+    verification_path.write_text(json.dumps(verification), encoding="utf-8")
+    assert knowledge.validate_all() == []
+
+    # A web-UI compare URL on a mirror-acceptable host must not satisfy the proof.
+    verification["target_inclusion"]["proof_url"] = (
+        "https://github.com/owner/repo/compare/" + tested_sha + "..." + ("c" * 40)
+    )
+    verification["sources"] = [
+        dict(source, uri=verification["target_inclusion"]["proof_url"])
+        if source.get("kind") == "commit" else source
+        for source in verification["sources"]
+    ]
+    verification_path.write_text(json.dumps(verification), encoding="utf-8")
+    errors = knowledge.validate_all()
+    assert any("closed code-defect Finding requires a resolved Action linked to successful Verification" in item["error"] for item in errors)
+
+    # Restore the exact Compare API URL, then require the primary workflow ci_run source binding.
+    verification["target_inclusion"]["proof_url"] = (
+        f"https://api.github.com/repos/owner/repo/compare/{tested_sha}..." + ("c" * 40)
+    )
+    verification["sources"] = [
+        dict(source, uri=verification["target_inclusion"]["proof_url"])
+        if source.get("kind") == "commit" else source
+        for source in verification["sources"]
+    ]
+    verification["sources"] = [
+        source for source in verification["sources"]
+        if not (source.get("kind") == "ci_run" and source.get("run_id") == "12345")
+    ]
+    verification_path.write_text(json.dumps(verification), encoding="utf-8")
+    errors = knowledge.validate_all()
+    assert any("closed code-defect Finding requires a resolved Action linked to successful Verification" in item["error"] for item in errors)
+
+    # A ci_run source whose run id does not match the primary workflow must not satisfy the binding.
+    verification["sources"].append({
+        "kind": "ci_run",
+        "uri": verification["workflow"]["url"],
+        "run_id": "99999",
+        "commit_sha": tested_sha,
+        "captured_at": datetime.now(timezone.utc).isoformat(),
+    })
+    verification_path.write_text(json.dumps(verification), encoding="utf-8")
+    errors = knowledge.validate_all()
+    assert any("closed code-defect Finding requires a resolved Action linked to successful Verification" in item["error"] for item in errors)
+
+    # Restoring the matching run id closes the proof chain again.
+    verification["sources"][-1]["run_id"] = "12345"
+    verification_path.write_text(json.dumps(verification), encoding="utf-8")
+    assert knowledge.validate_all() == []
 
 
 def test_general_verification_record_does_not_require_target_inclusion(tmp_path, monkeypatch):
