@@ -12,6 +12,6 @@
     "pull_requests": "read",
     "issues": "read",
     "checks": "read",
-    "commit_statuses": "read"
+    "statuses": "read"
   }
 }
