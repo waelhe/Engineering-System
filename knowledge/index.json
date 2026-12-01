@@ -1,6 +1,6 @@
 {
   "index_version": 1,
-  "record_count": 326,
+  "record_count": 327,
   "records": [
     {
       "id": "case-e-01",
@@ -7799,6 +7799,41 @@
         }
       ],
       "path": "knowledge/inbox/sig-4a20d34c8317b3441ea578f7.json"
+    },
+    {
+      "id": "sig-4bcad6cdef4518907e05ee53",
+      "type": "signal",
+      "project_id": "egm-engineering-system",
+      "title": "PR #52 review comment (comment) by coderabbitai[bot]",
+      "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\\n<!-- This is an auto-generated comment: skip review by coderabbit.ai -->\\n\\n> [!IMPORTANT]\\n> - [ ] <!-- {\\\"checkboxId\\\":\\\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\\\"} --> Trigger review\\n> \\n> This repository does not receive automatic reviews because it has fewer than 10 stars.\\n> \\n> <details>\\n> <summary><strong><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Run configuration</strong></summary>\\n> <dl>\\n> <dd>\\n> <br>\\n> \\n> - **Source mode**: Auto\\n> - **Repository**: [waelhe/Engineering-System](<https://github.com/waelhe/Engineering-System>)\\n> - **Branch**: [fix/goldfish-b4-promotion-gate-validators](<https://github.com/waelhe/Engineering-System/tree/fix%2Fgoldfish-b4-promotion-gate-validators>)\\n> - **File**: [.coderabbit.yaml](<https://github.com/waelhe/Engineering-System",
+      "assessment": "observed",
+      "lifecycle": "untriaged",
+      "approval": "not_required",
+      "tags": [
+        "github",
+        "review",
+        "untrusted-source"
+      ],
+      "scope": {},
+      "relations": [],
+      "sources": [
+        {
+          "kind": "github_comment",
+          "uri": "https://github.com/waelhe/Engineering-System/pull/52#issuecomment-7316956954",
+          "repository": "waelhe/Engineering-System",
+          "pr_number": 52,
+          "captured_at": "2026-12-01T16:41:39Z",
+          "excerpt_sha256": "d87bc0cbbdfbccd6436cec92914c151a9716e22c5fbbc2a792be5adbe14f9522",
+          "source_id": "github_comment-7316956954",
+          "trust_level": "untrusted_source",
+          "actor_login": "coderabbitai[bot]",
+          "author_association": "NONE",
+          "source_created_at": "2026-12-01T16:03:14Z",
+          "source_updated_at": "2026-12-01T16:41:08Z",
+          "event_action": "workflow_run"
+        }
+      ],
+      "path": "knowledge/inbox/sig-4bcad6cdef4518907e05ee53.json"
     },
     {
       "id": "sig-50ddb249130e8b1617af8a2b",
