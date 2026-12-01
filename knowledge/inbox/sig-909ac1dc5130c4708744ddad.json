@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "sig-909ac1dc5130c4708744ddad",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #38 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\\n<!-- This is an auto-generated comment: skip review by coderabbit.ai -->\\n\\n> [!IMPORTANT]\\n> - [ ] <!-- {\\\"checkboxId\\\":\\\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\\\"} --> Trigger review\\n> \\n> This repository does not receive automatic reviews because it has fewer than 10 stars.\\n> \\n> <details>\\n> <summary><strong><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Run configuration</strong></summary>\\n> <dl>\\n> <dd>\\n> <br>\\n> \\n> - **Source mode**: Auto\\n> - **Repository**: [waelhe/Engineering-System](<https://github.com/waelhe/Engineering-System>)\\n> - **Branch**: [fix/verification-proof-binding-2026-12-01](<https://github.com/waelhe/Engineering-System/tree/fix%2Fverification-proof-binding-2026-12-01>)\\n> - **File**: [.coderabbit.yaml](<https://github.com/waelhe/Engineering-System",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T11:24:28Z",
+  "updated_at": "2026-12-01T11:24:28Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-7309586319",
+  "source_id": "github_comment-7309586319",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-12-01T11:23:59Z",
+  "source_updated_at": "2026-12-01T11:23:59Z",
+  "event_action": "workflow_run",
+  "payload_digest": "48aa4ea11452ea416c0dabd686d1bb1a14648ef7294d3078122755ecb0e70cbd",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/38#issuecomment-7309586319",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 38,
+      "captured_at": "2026-12-01T11:24:28Z",
+      "excerpt_sha256": "7aaebae2fed18b1502006ab077efe8fbdcc4c740c4f4b46f84b89a68ee077b7c",
+      "source_id": "github_comment-7309586319",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-01T11:23:59Z",
+      "source_updated_at": "2026-12-01T11:23:59Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "relations": []
+}
