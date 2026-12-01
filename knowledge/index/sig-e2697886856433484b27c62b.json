@@ -1,0 +1,35 @@
+{
+  "id": "sig-e2697886856433484b27c62b",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #75 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"@coderabbitai review\",\"path\":null,\"line\":null,\"original_line\":null,\"diff_hunk\":null,\"commit_id\":null,\"created_at\":\"2026-12-01T18:04:50Z\",\"updated_at\":\"2026-12-01T18:04:50Z\",\"author_login\":\"waelhe\",\"author_association\":\"OWNER\"}",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/75#issuecomment-7320370955",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 75,
+      "captured_at": "2026-12-01T18:05:17Z",
+      "excerpt_sha256": "d2b4d4572798cd1a02d245d955cee7e521406413d182f1cc9106fc88512c9afb",
+      "source_id": "github_comment-7320370955",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-12-01T18:04:50Z",
+      "source_updated_at": "2026-12-01T18:04:50Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "path": "knowledge/inbox/sig-e2697886856433484b27c62b.json"
+}
