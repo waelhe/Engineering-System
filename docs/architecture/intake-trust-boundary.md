@@ -11,7 +11,7 @@ This is especially important for `workflow_run`: the collector has permissions u
 1. The capture workflow has no repository permissions and emits only a completion signal.
 2. The collector checks the workflow-run ID, workflow ID, workflow path, event type, successful conclusion and source repository.
 3. The collector reads review/comment state through the GitHub API. Source bodies are untrusted payloads; intake redacts the complete body before truncation and stores immutable snapshots.
-4. Validation, indexing and tests run from the checked-out trusted default-branch worktree. Child processes do not inherit GitHub Actions token environment variables.
+4. Data validation and indexing run from the checked-out trusted default-branch worktree (knowledge/schema validation, migration reconciliation, receipt validation, index generation). Child processes do not inherit GitHub Actions token environment variables. The full test suite is deliberately decoupled from collection liveness: it runs on the intake PR (the required `validate` check and the dispatched validation) before any merge, so a code-test failure cannot block signal collection.
 5. Each run creates a new `automation/knowledge-intake-<run-id>-<attempt>` branch from the fetched trusted default branch. The collector never fetches, checks out, merges or reuses a user-writable intake PR branch.
 6. Only generated `knowledge/inbox` records and the deterministic knowledge index are committed. The collector opens a draft PR; it never merges that PR.
 7. Immediately after creating the draft PR, the collector dispatches `knowledge-validation.yml` on the trusted default branch. It passes the PR number, exact head ref, exact 40-character head SHA and base ref returned by GitHub when the PR was created.
@@ -45,3 +45,5 @@ The collector does not receive permission to approve workflow runs, merge pull r
 - Snapshot identity includes the source payload digest; changed content becomes a new immutable Signal.
 - A failed trust check aborts collection. Caller-supplied workflow metadata is never trusted as a fallback.
 - Existing intake PR branches are never merged into the privileged collector worktree.
+- Per-PR fault isolation (Goldfish B3): a source-PR failure — an API error on that PR, malformed per-source content, or the 100-page pagination safety limit — isolates to that PR. The round continues with the remaining PRs; the failure is recorded in the run output and in the intake PR body ("Collection notes") and is retried by the next scheduled sweep. If every selected PR fails, the run fails loudly and publishes nothing.
+- The pagination safety limit itself is unchanged: an endpoint exceeding 100 pages still raises, now scoped to the single source PR being collected.
