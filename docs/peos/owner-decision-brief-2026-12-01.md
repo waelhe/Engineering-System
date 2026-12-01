@@ -139,8 +139,25 @@ database error. No production mutation is claimed or performed from here.
 | B9 percent-encoded branch proofs | **Closed** — Engineering-System #44 (squash `87d5abf`), CodeRabbit completed with no actionable comments. |
 | B10 intake-limit doc/code drift | **Closed** — Engineering-System #46 (squash `df3c93c`). CodeRabbit was rate-limited at review time (free tier); docs-only change, self-reviewed, `validate` green. |
 | B3 collector fault isolation | **Closed** — per-PR fault isolation in `tools/github_review_intake.py` (recorded `failed_prs`, PR-body "Collection notes", loud all-failed exit); full pytest suite decoupled from collection and kept on the intake PR merge gate. |
-| B4 promotion-gate validators | Queued — schema/validator extension, T2 change requiring fresh-context review. |
+| B4 promotion-gate validators | **Closed** — promotion-gate validators in `tools/egm_knowledge.py` + schema scope requirement for approved rules; gates fire only on claimed promotions. |
 | B5 retention/tombstones | Owner decision — see D4 above. |
 | B6 index-conflict structural fix | Queued — needs design review (per-record index files). |
 | B7 intake branch cleanup / open-PR cap | Queued — trusted-collector change, own review cycle. |
 | A12 workflow-oriented README section | Queued — documentation work. |
+
+---
+
+## D6. Promotion-gate design boundaries recorded from the B4 fresh-context review
+
+The B4 fresh-context design-critic review (2026-12-01, sound-with-findings)
+surfaced three design boundaries that are policy decisions, not mechanical
+fixes. Each is recorded with the current, defensible default:
+
+| Boundary | Current default | Open alternative |
+|---|---|---|
+| Gate conditions | Patterns and Rules are gated only at `approval: approved`; Controls claim Proven only at `assessment: verified`. A `proposed` or `in_review` record with `assessment: verified` is not gated. | Also gate patterns/rules at `assessment: verified` (stricter; no data impact today, but a policy extension). |
+| "Independent cases" (Case → Pattern) | Operationalized as ≥2 distinct same-project case records; cross-project promotion is inexpressible. | Define independence by distinct sources/fingerprints, or allow cross-project exhibits. |
+| Approved Rule → Control link | The gate requires the existence of a same-project `enforced_by` Control, regardless of the Control's own state. | Require the linked Control to at least not be `refuted`/`superseded`, or require it to be approved. |
+
+No action is required to keep the current defaults; any change is an explicit
+policy decision recorded here first.

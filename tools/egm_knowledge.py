@@ -193,6 +193,114 @@ def validate_all() -> list[dict[str, str]]:
                     "error": f"relation {relation.get('type')} is not valid from {record.get('type')} to {target.get('type')}",
                 })
 
+    # Promotion-gate validation per docs/policies/knowledge-learning.md
+    # ("Promotion gates"). A gate fires only when a record claims the promoted
+    # state (approval "approved" for Pattern/Rule, assessment "verified" for a
+    # Control claiming Proven), so proposed/investigating records never fail it.
+    # The gates verify structural evidence, not authenticity: a fabricated chain
+    # of well-shaped records still passes; authenticity is carried by the human
+    # promotion funnel, the append-only history and CI, not by these checks.
+    exhibiting_cases: dict[str, set[str]] = {}
+    for record in (record for _, record in records if record.get("type") == "case"):
+        if not isinstance(record.get("id"), str):
+            continue
+        for relation in record.get("relations", []):
+            if relation.get("type") == "exhibits" and isinstance(relation.get("target_id"), str):
+                exhibiting_cases.setdefault(relation["target_id"], set()).add(record["id"])
+
+    def gate_error_path(path: Path, record: dict[str, Any]) -> str:
+        relative = path.relative_to(ROOT).as_posix()
+        if path.suffix == ".jsonl":
+            return relative + "#" + str(record.get("id"))
+        return relative
+
+    for path, record in records:
+        record_type = record.get("type")
+        if record_type == "pattern" and record.get("approval") == "approved":
+            linked_cases = {
+                case_id
+                for case_id in exhibiting_cases.get(record.get("id"), set())
+                if isinstance(case_id, str)
+                and isinstance(by_id.get(case_id), dict)
+                and by_id[case_id].get("type") == "case"
+                and by_id[case_id].get("project_id") == record.get("project_id")
+            }
+            if len(linked_cases) < 2:
+                errors.append({
+                    "path": gate_error_path(path, record),
+                    "error": (
+                        "approved Pattern requires at least two distinct same-project Cases "
+                        "linked through exhibits relations (Case -> Pattern promotion gate)"
+                    ),
+                })
+        elif record_type == "rule" and record.get("approval") == "approved":
+            scope = record.get("scope") if isinstance(record.get("scope"), dict) else {}
+            if not any(isinstance(values, list) and values for values in scope.values()):
+                errors.append({
+                    "path": gate_error_path(path, record),
+                    "error": "approved Rule requires a non-empty scope (Pattern -> Rule promotion gate)",
+                })
+            enforced_controls = {
+                relation.get("target_id")
+                for relation in record.get("relations", [])
+                if relation.get("type") == "enforced_by"
+                and isinstance(by_id.get(relation.get("target_id")), dict)
+                and by_id[relation.get("target_id")].get("type") == "control"
+                and by_id[relation.get("target_id")].get("project_id") == record.get("project_id")
+            }
+            if not enforced_controls:
+                errors.append({
+                    "path": gate_error_path(path, record),
+                    "error": (
+                        "approved Rule requires at least one same-project Control linked "
+                        "through an enforced_by relation (Pattern -> Rule promotion gate)"
+                    ),
+                })
+        elif record_type == "control" and record.get("assessment") == "verified":
+            proven = False
+            for relation in record.get("relations", []):
+                if relation.get("type") != "verified_by":
+                    continue
+                verification = by_id.get(relation.get("target_id"))
+                if (
+                    not isinstance(verification, dict)
+                    or verification.get("type") != "verification"
+                    or verification.get("project_id") != record.get("project_id")
+                ):
+                    continue
+                workflow = verification.get("workflow")
+                tested_sha = verification.get("tested_sha")
+                if not isinstance(workflow, dict) or workflow.get("conclusion") != "success":
+                    continue
+                if not isinstance(tested_sha, str) or not re.fullmatch(r"[0-9a-f]{40}", tested_sha):
+                    continue
+                if workflow.get("tested_sha") != tested_sha:
+                    continue
+                if not isinstance(workflow.get("url"), str) or not workflow["url"].startswith("https://"):
+                    continue
+                # The workflow that claims the successful run must be corroborated
+                # by a ci_run source binding, matching the action-closure gate's
+                # provenance standard.
+                if not any(
+                    isinstance(source, dict)
+                    and source.get("kind") == "ci_run"
+                    and source.get("uri") == workflow.get("url")
+                    and source.get("run_id") == workflow.get("run_id")
+                    for source in verification.get("sources", [])
+                ):
+                    continue
+                proven = True
+                break
+            if not proven:
+                errors.append({
+                    "path": gate_error_path(path, record),
+                    "error": (
+                        "Control assessed as verified requires a same-project Verification with a "
+                        "successful workflow on an identified revision, linked through verified_by "
+                        "(Control -> Proven promotion gate)"
+                    ),
+                })
+
     def has_successful_verification(action: dict[str, Any], project_id: str) -> bool:
         if action.get("project_id") != project_id:
             return False

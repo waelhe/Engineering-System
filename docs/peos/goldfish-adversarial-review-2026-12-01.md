@@ -32,7 +32,7 @@ Each review item was treated as a Signal until adjudicated, per review.md §Find
 | B1 | Verification-record proof chain not bound to `ci_run` source or the exact Compare API endpoint on the knowledge-record path (high) | **valid (partial)** | `tools/egm_knowledge.py` `has_successful_verification` accepted any `https://` `proof_url` ending in `/compare/{tested}...{target}` and never bound the primary `workflow` to a `ci_run` source, while the receipt path enforces both via `_valid_github_compare_url` and `target_verification.workflow.source`. `docs/policies/verification.md` requires "The proof stores the GitHub Compare API result" and receipt-grade URL binding. The workflow↔`tested_sha` binding the critic asked for already existed (line: `workflow.get("tested_sha") == tested_sha`); the standalone-`conclusion` claim is covered by the closure gate. Zero standalone verification records exist in the store, so the change is data-compatible. | **Fixed in this PR**: `proof_url` must now pass `_valid_github_compare_url` against the repository named by the binding `commit` source, and a `ci_run` source with the same `run_id` and URL as the primary workflow is required. Regression mutations added to `test_closed_finding_requires_successful_verification_through_resolved_action` (mirror URL, missing ci_run, mismatched run id). |
 | B2 | Append-only guard runs only on `pull_request`; direct pushes to `main` bypass it; Signal-ID binding is intake-PR-only (medium) | **valid (partial)** | `knowledge-validation.yml` ran `knowledge_guard.py` only for `pull_request` events; the `push` trigger had no guard step. Signal-ID re-derivation in `validate_all()` remains absent. | **Partially fixed in this PR**: new step `Enforce append-only evidence history on main pushes` runs `knowledge_guard.py --base "HEAD~1"` on `push` to `refs/heads/main`; contract test added in `test_validation_workflow_contract.py`. Direct pushes to `main` are additionally blocked by the now-active `pull_request` rule. Signal-ID re-derivation in `validate_all()` is queued (see Queued findings). |
 | B3 | Intake liveness coupled to untrusted content: `api_pages` raises beyond 100 pages; sweep selection can deterministically fail the collector (medium) | **valid** | `tools/github_review_intake.py` raises at >100 pages; the scheduled sweep re-selects recently-updated PRs; collection and validation are one serialized pipeline. | **Closed** — per-PR fault isolation: a source-PR failure is recorded (`failed_prs`), reported in the intake PR body, and retried by the next sweep while the round continues with the remaining PRs; a fully failed round fails loudly (exit 1, nothing published). Validation decoupled: the full pytest suite now runs only on the intake PR before merge (required check + dispatched validation), not inside the collector, whose in-run gates remain the data-shape validators. See the closure update below. |
-| B4 | Promotion-gate rules in `knowledge-learning.md` have no validator (medium) | **valid** | `validate_all()` checks relation types, not required presence of `enforced_by`/linked cases. | **Queued** — schema/validator extension for promotion gates, its own PR. |
+| B4 | Promotion-gate rules in `knowledge-learning.md` have no validator (medium) | **valid** | `validate_all()` checks relation types, not required presence of `enforced_by`/linked cases. | **Closed** — promotion-gate validators added to `validate_all()` (approved Pattern requires ≥2 distinct same-project `exhibits` Cases; approved Rule requires non-empty scope plus a same-project `enforced_by` Control, scope also schema-enforced; Control assessed verified requires `verified_by` to a successful same-project Verification on an identified revision). Rule→Control field-level minimum (tested mechanism, trigger, failure behavior) recorded as schema-inexpressible. See the closure update below. |
 | B5 | Immutable-snapshot fidelity edges: redaction before digest; 1200-char excerpt; deleted comments leave no tombstone (medium) | **needs_human_decision** | Confirmed in code (bounded excerpt; no deletion tombstone). Storing full bodies or tombstones changes the store's privacy and size posture — a product decision for the owner, not a mechanical fix. | **Recorded for owner decision** — do not silently change retention/redaction semantics. |
 | B6 | Concurrent intake PRs conflict on `index.json` (low) | **valid** | Single-line `record_count` + full record list in `knowledge/index.json` makes concurrent intake PRs mutually conflicting after the first merge. | **Queued** — operational tax today is bounded (single-writer collector, sequential merges); a structural fix (per-record index files) needs design review. |
 | B7 | Unbounded automation-branch/PR channel from comment-only actors (low) | **valid (partially mitigated)** | No cap on open intake PRs; no branch cleanup. Mitigated today by `.coderabbit.yaml` ignoring `github-actions[bot]` and the intake-sync title (bot-to-bot loop broken), and by the collector's single-writer concurrency. | **Queued** — branch cleanup + open-PR cap in the collector. |
@@ -105,6 +105,25 @@ in code; tests added for KnowledgeError isolation, OSError non-isolation, note r
 and flattening, and failed_prs reporting on duplicates-only rounds. The ruleset's required
 `validate` check (strict) was live-verified, confirming the decoupled pytest still gates
 merges.
+
+Closure update 2026-12-01 (B4 session): B4 closed — promotion-gate validators added to
+`tools/egm_knowledge.py validate_all()` with the `knowledge-record.schema.json` rule+approved
+branch extended to require a non-empty `scope`; regression tests added in
+`tests/test_knowledge_cli.py` (approved Pattern / approved Rule / verified Control gates,
+including cross-project counterexamples). Gates fire only when a record claims the promoted
+state, so the migrated store (all patterns/rules/controls still proposed) stays valid.
+A fresh-context design-critic review of the change (per this policy's harness-isolation
+clause) returned **sound-with-findings**; its adjudication: the Control→Proven gate was
+strengthened to require `workflow.tested_sha == tested_sha` plus a corroborating `ci_run`
+source (matching the action-closure gate's provenance standard), gate errors now carry the
+`#record_id` suffix on JSONL batches, the case-id hashability guard was added, the
+structural-not-authenticity limitation was recorded in the policy, and mutation tests for
+the cross-project verification, HTTP-URL, tested-SHA-mismatch, distinctness and
+unpromoted-record cases were added. Open design boundaries recorded for the owner in the
+decision brief (D6): gate-condition escapes (patterns/rules gated only at
+`approval=approved`; controls only at `assessment=verified`), "independent cases"
+operationalized as distinct same-project case records, and an approved Rule may link an
+unverified Control.
 
 ## Owner-gated items (not bypassed)
 
