@@ -55,7 +55,7 @@ The scheduled workflow uses two separated token roles:
 The EGM Review App's installation permission ceiling is read-only: Contents, Pull Requests, Issues, Checks, Commit statuses, and GitHub's mandatory Metadata read baseline. Each workflow narrows its token further:
 - review intake: Pull Requests and Issues read on the three source repositories;
 - W3 exact-head capture: Contents, Pull Requests, Checks and Commit statuses read on `app-java-v3` only;
-- governance audit: Metadata read on the registered source repositories.
+- governance audit: Contents read plus Metadata read on the registered source repositories (branch metadata and ruleset GET APIs respectively).
 
 No source Administration, Actions, Deployments, or write permission is granted.
 
