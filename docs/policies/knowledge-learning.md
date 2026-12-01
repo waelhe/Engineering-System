@@ -36,8 +36,12 @@ must be linked by `exhibits` from at least two distinct same-project Cases; an
 approved Rule must carry a non-empty scope (also schema-enforced) and at least
 one same-project `enforced_by` Control; a Control assessed as verified must be
 linked through `verified_by` to a same-project Verification with a successful
-workflow on an identified revision. The field-level minimum of the Rule →
-Control gate (tested mechanism, trigger, failure behavior) has no schema fields
-yet and remains unevaluated until such an extension is approved.
+workflow on an identified revision (workflow-tested SHA equal to the record's
+tested SHA, HTTPS workflow URL, and a corroborating `ci_run` source). These
+gates verify structural evidence, not authenticity: a fabricated chain of
+well-shaped records still passes, and authenticity remains carried by the human
+promotion funnel, the append-only history and CI. The field-level minimum of
+the Rule → Control gate (tested mechanism, trigger, failure behavior) has no
+schema fields yet and remains unevaluated until such an extension is approved.
 
 Retain refuted hypotheses and false positives with rationale because they prevent repeated investigation.

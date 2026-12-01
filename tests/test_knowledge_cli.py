@@ -1168,6 +1168,13 @@ def test_control_assessed_verified_requires_successful_verification(tmp_path, mo
             "url": "https://github.com/owner/repo/actions/runs/12345",
         },
     )
+    verification["sources"].append({
+        "kind": "ci_run",
+        "uri": "https://github.com/owner/repo/actions/runs/12345",
+        "run_id": "12345",
+        "commit_sha": tested_sha,
+        "captured_at": datetime.now(timezone.utc).isoformat(),
+    })
     verification_path = root / "knowledge/verifications/verification-proven-test.json"
     verification_path.write_text(json.dumps(verification), encoding="utf-8")
     errors = knowledge.validate_all()
@@ -1183,3 +1190,127 @@ def test_control_assessed_verified_requires_successful_verification(tmp_path, mo
     control_path.write_text(json.dumps(control), encoding="utf-8")
     errors = knowledge.validate_all()
     assert not any("Control -> Proven promotion gate" in item["error"] for item in errors)
+
+
+def test_control_proven_gate_rejects_provenance_mismatches(tmp_path, monkeypatch):
+    """Fresh-context review mutations: each tampered provenance field must fail."""
+    root = isolate_store(tmp_path, monkeypatch)
+    tested_sha = "a" * 40
+
+    def build_verification():
+        record = _minimal_record(
+            "verification-proven-test", "verification", [],
+            tested_sha=tested_sha,
+            workflow={
+                "name": "validation",
+                "run_id": "12345",
+                "conclusion": "success",
+                "tested_sha": tested_sha,
+                "url": "https://github.com/owner/repo/actions/runs/12345",
+            },
+        )
+        record["sources"].append({
+            "kind": "ci_run",
+            "uri": "https://github.com/owner/repo/actions/runs/12345",
+            "run_id": "12345",
+            "commit_sha": tested_sha,
+            "captured_at": datetime.now(timezone.utc).isoformat(),
+        })
+        return record
+
+    def gate_fails() -> bool:
+        return any(
+            "Control -> Proven promotion gate" in item["error"]
+            for item in knowledge.validate_all()
+        )
+
+    control = _minimal_record(
+        "control-proven-test", "control",
+        [{"type": "verified_by", "target_id": "verification-proven-test"}],
+        assessment="verified",
+    )
+    (root / "knowledge/controls/control-proven-test.json").write_text(json.dumps(control), encoding="utf-8")
+    verification_path = root / "knowledge/verifications/verification-proven-test.json"
+
+    # Mutation 1: the workflow tested a different revision than the record claims.
+    verification = build_verification()
+    verification["workflow"]["tested_sha"] = "b" * 40
+    verification_path.write_text(json.dumps(verification), encoding="utf-8")
+    assert gate_fails()
+
+    # Mutation 2: plain-HTTP workflow URL (the schema does not enforce https).
+    verification = build_verification()
+    verification["workflow"]["url"] = "http://github.com/owner/repo/actions/runs/12345"
+    verification["sources"][1]["uri"] = "http://github.com/owner/repo/actions/runs/12345"
+    verification_path.write_text(json.dumps(verification), encoding="utf-8")
+    assert gate_fails()
+
+    # Mutation 3: no ci_run source corroborates the workflow run.
+    verification = build_verification()
+    verification["sources"] = [verification["sources"][0]]
+    verification_path.write_text(json.dumps(verification), encoding="utf-8")
+    assert gate_fails()
+
+    # Mutation 4: a verification from another project does not satisfy the gate.
+    (root / "knowledge/projects/another-project.json").write_text(json.dumps({
+        "schema_version": 1,
+        "project_id": "another-project",
+        "name": "Another Project",
+        "repositories": [{"name": "owner/other", "default_branch": "main"}],
+        "technology": [],
+        "module_map": [],
+        "source_of_truth": ["README.md"],
+    }), encoding="utf-8")
+    verification = build_verification()
+    verification["project_id"] = "another-project"
+    verification_path.write_text(json.dumps(verification), encoding="utf-8")
+    assert gate_fails()
+
+
+def test_pattern_gate_counts_distinct_cases_and_ignores_unpromoted_records(tmp_path, monkeypatch):
+    root = isolate_store(tmp_path, monkeypatch)
+
+    # Negative control: a proposed pattern with zero cases and a proposed rule
+    # with no scope and no enforced_by must not fire any promotion gate.
+    proposed_pattern = _minimal_record("pattern-proposed-test", "pattern", [])
+    proposed_rule = _minimal_record("rule-proposed-test", "rule", [])
+    (root / "knowledge/patterns/pattern-proposed-test.json").write_text(
+        json.dumps(proposed_pattern), encoding="utf-8"
+    )
+    (root / "knowledge/rules/rule-proposed-test.json").write_text(
+        json.dumps(proposed_rule), encoding="utf-8"
+    )
+    errors = knowledge.validate_all()
+    assert not any("promotion gate" in item["error"] for item in errors)
+
+    # Distinctness: one case with two exhibits relations to the same pattern
+    # counts once, so the approved pattern below still fails the gate.
+    approved_pattern = _minimal_record(
+        "pattern-gate-test", "pattern", [], approval="approved",
+        summary="A confirmed cross-case mechanism.",
+    )
+    (root / "knowledge/patterns/pattern-gate-test.json").write_text(
+        json.dumps(approved_pattern), encoding="utf-8"
+    )
+    single_case = sample_case("case-gate-single")
+    single_case["relations"] = [
+        {"type": "exhibits", "target_id": "pattern-gate-test"},
+        {"type": "exhibits", "target_id": "pattern-gate-test"},
+    ]
+    (root / "knowledge/cases/case-gate-single.json").write_text(
+        json.dumps(single_case), encoding="utf-8"
+    )
+    errors = knowledge.validate_all()
+    assert any("Case -> Pattern promotion gate" in item["error"] for item in errors)
+
+    # A malformed case with a non-string id and an exhibits relation must not
+    # crash validation (it fails the schema instead).
+    (root / "knowledge/cases/case-gate-single.json").unlink()
+    malformed = sample_case("case-gate-single")
+    malformed["id"] = ["not", "a", "string"]
+    malformed["relations"] = [{"type": "exhibits", "target_id": "pattern-gate-test"}]
+    (root / "knowledge/cases/case-gate-single.json").write_text(
+        json.dumps(malformed), encoding="utf-8"
+    )
+    errors = knowledge.validate_all()
+    assert any("Case -> Pattern promotion gate" in item["error"] for item in errors)

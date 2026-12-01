@@ -97,6 +97,18 @@ branch extended to require a non-empty `scope`; regression tests added in
 `tests/test_knowledge_cli.py` (approved Pattern / approved Rule / verified Control gates,
 including cross-project counterexamples). Gates fire only when a record claims the promoted
 state, so the migrated store (all patterns/rules/controls still proposed) stays valid.
+A fresh-context design-critic review of the change (per this policy's harness-isolation
+clause) returned **sound-with-findings**; its adjudication: the Control→Proven gate was
+strengthened to require `workflow.tested_sha == tested_sha` plus a corroborating `ci_run`
+source (matching the action-closure gate's provenance standard), gate errors now carry the
+`#record_id` suffix on JSONL batches, the case-id hashability guard was added, the
+structural-not-authenticity limitation was recorded in the policy, and mutation tests for
+the cross-project verification, HTTP-URL, tested-SHA-mismatch, distinctness and
+unpromoted-record cases were added. Open design boundaries recorded for the owner in the
+decision brief (D6): gate-condition escapes (patterns/rules gated only at
+`approval=approved`; controls only at `assessment=verified`), "independent cases"
+operationalized as distinct same-project case records, and an approved Rule may link an
+unverified Control.
 
 ## Owner-gated items (not bypassed)
 

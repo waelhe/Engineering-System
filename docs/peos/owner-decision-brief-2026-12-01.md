@@ -144,3 +144,20 @@ database error. No production mutation is claimed or performed from here.
 | B6 index-conflict structural fix | Queued — needs design review (per-record index files). |
 | B7 intake branch cleanup / open-PR cap | Queued — trusted-collector change, own review cycle. |
 | A12 workflow-oriented README section | Queued — documentation work. |
+
+---
+
+## D6. Promotion-gate design boundaries recorded from the B4 fresh-context review
+
+The B4 fresh-context design-critic review (2026-12-01, sound-with-findings)
+surfaced three design boundaries that are policy decisions, not mechanical
+fixes. Each is recorded with the current, defensible default:
+
+| Boundary | Current default | Open alternative |
+|---|---|---|
+| Gate conditions | Patterns and Rules are gated only at `approval: approved`; Controls claim Proven only at `assessment: verified`. A `proposed` or `in_review` record with `assessment: verified` is not gated. | Also gate patterns/rules at `assessment: verified` (stricter; no data impact today, but a policy extension). |
+| "Independent cases" (Case → Pattern) | Operationalized as ≥2 distinct same-project case records; cross-project promotion is inexpressible. | Define independence by distinct sources/fingerprints, or allow cross-project exhibits. |
+| Approved Rule → Control link | The gate requires the existence of a same-project `enforced_by` Control, regardless of the Control's own state. | Require the linked Control to at least not be `refuted`/`superseded`, or require it to be approved. |
+
+No action is required to keep the current defaults; any change is an explicit
+policy decision recorded here first.
