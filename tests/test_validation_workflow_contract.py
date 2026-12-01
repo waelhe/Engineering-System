@@ -35,8 +35,9 @@ def test_governance_audit_has_separate_sink_and_read_only_source_tokens():
     workflow = (ROOT / ".github" / "workflows" / "repository-governance-audit.yml").read_text(encoding="utf-8")
     assert "EGM_SOURCE_GITHUB_TOKEN" in workflow
     assert "GITHUB_TOKEN: ${{ github.token }}" in workflow
-    assert "permission-pull-requests: read" in workflow
-    assert "permission-issues: read" in workflow
+    assert "permission-metadata: read" in workflow
+    assert "permission-pull-requests: read" not in workflow
+    assert "permission-issues: read" not in workflow
     assert "permission-administration: write" not in workflow
 
 
