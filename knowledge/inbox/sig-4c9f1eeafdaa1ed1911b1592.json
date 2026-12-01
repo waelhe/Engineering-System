@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-4c9f1eeafdaa1ed1911b1592",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #62 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Minor** · **Functional Correctness** · **Quick win**\\n\\n**Run cleanup when collection has no publishable work.**\\n\\nIf no recently updated PRs exist, `main` returns at Lines 514-516 and never reaches this call. Repeated idle runs therefore leave stale branches untouched. All-source-failed and validation/publication-error paths also skip cleanup.\\n\\nMove cleanup to a shared finalization path after the applicable trust checks. Preserve the collection result and report cleanup separately. This is needed to meet the stated “after every run” behavior.\\n\\n<!-- ai-agent-prompt:start -->\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Prompt to fix iss",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T17:14:15Z",
+  "updated_at": "2026-12-01T17:14:15Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4757987393",
+  "source_id": "github_comment-4757987393",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-12-01T17:13:44Z",
+  "source_updated_at": "2026-12-01T17:13:45Z",
+  "event_action": "workflow_run",
+  "payload_digest": "484ac0f3bd87dac578993d90df1f765e8be21165b9a7b2f28bfd5589e1d7c839",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/62#discussion_r4757987393",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 62,
+      "commit_sha": "a63ce9a8bef5126baa5109e121a770ad6724c8c5",
+      "captured_at": "2026-12-01T17:14:15Z",
+      "excerpt_sha256": "011faf18972d123cec7f6d7200bbf7ec79dd5a71ac4c339507d0e59c4dd23dbc",
+      "source_id": "github_comment-4757987393",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-01T17:13:44Z",
+      "source_updated_at": "2026-12-01T17:13:45Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "relations": []
+}
