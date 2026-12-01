@@ -12,6 +12,13 @@ def test_knowledge_validation_cancels_superseded_pull_request_runs():
     assert "cancel-in-progress: true" in workflow
 
 
+def test_knowledge_validation_enforces_append_only_guard_on_main_pushes():
+    workflow = (ROOT / ".github" / "workflows" / "knowledge-validation.yml").read_text(encoding="utf-8")
+    assert "Enforce append-only evidence history on main pushes" in workflow
+    assert "github.event_name == 'push' && github.ref == 'refs/heads/main'" in workflow
+    assert 'python tools/knowledge_guard.py --base "HEAD~1"' in workflow
+
+
 def test_cross_repository_collector_is_manual_or_scheduled_and_never_checks_out_source_code():
     workflow = (ROOT / ".github" / "workflows" / "cross-repository-review-intake.yml").read_text(encoding="utf-8")
     assert "schedule:" in workflow

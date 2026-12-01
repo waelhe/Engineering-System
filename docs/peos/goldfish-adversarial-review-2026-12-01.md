@@ -1,0 +1,101 @@
+# Fresh-context Goldfish adversarial review and disposition — 2026-12-01
+
+**Reviewed repository:** `waelhe/Engineering-System`
+**Reviewed revision:** `497f3c3e6584f9c3589fd7442551b697813c7ec5` (the `main` head at capture; verified independently by every reviewer via `git rev-parse HEAD` on a clean clone)
+**Policy executed:** [Independent review policy](../policies/review.md) — fresh child contexts created by the active harness, each receiving only its persona, target artifact and approved reading set; the parent transcript and the author's conclusions were not supplied to any reviewer.
+**Trigger:** the README's standing gap — "A fresh-context Goldfish review of the merged foundation is still not recorded" — plus the repository owner's 2026-12-01 instruction to perform a deep adversarial behavioral review and complete the system's missing parts.
+
+## Independence evidence (per review.md §Independence evidence)
+
+| Reviewer | Persona | Reading set | Fresh context | Completed result | Verified revision |
+|---|---|---|---|---|---|
+| A | Goldfish comprehension reviewer | `README.md` only | Yes — separate agent context created by the harness, no parent transcript | Yes — 19 numbered findings + verdict | `497f3c3` |
+| B | Goldfish design critic | 4 architecture docs, 2 policies, 2 schemas, 3 workflows, 2 tools (bounded) | Yes — separate agent context, no parent transcript | Yes — 10 findings + verdict + verified-claims list | `497f3c3` |
+| C | Codebase/readiness reviewer | whole tree at the pinned revision; all documented commands executed | Yes — separate agent context, no parent transcript | Yes — 8 checks, all executed with recorded outcomes | `497f3c3` |
+
+All three reviewers executed their checks against the same clone pinned at `497f3c3` and returned completed results with command-level evidence. Host limit recorded: the harness's fresh-context isolation is at the level of separate agent contexts without access to the parent transcript; it cannot prove isolation from ambient machine state, which is the limit review.md §"Fresh conversation context alone" anticipates. This review is therefore recorded as a Goldfish review under the policy's harness-isolation clause, not as a human review.
+
+## Reviewer verdicts
+
+- Comprehension (A): **pass-with-findings**.
+- Design critic (B): **sound-with-findings**.
+- Codebase/readiness (C): **ready** — all five documented commands, all 28 README link targets, 13/13 schema spot-checks, 163 collected and passing tests, submodule pin exact, plugin build reproducible, zero control characters in any parent-repo blob, PEOS validators pass.
+
+## Adjudicated findings
+
+Each review item was treated as a Signal until adjudicated, per review.md §Findings adjudication. Classification: valid / incorrect / duplicate / needs_human_decision / not_actionable. Severity is preserved as reported; nothing was downgraded without evidence.
+
+### Reviewer B (design critic)
+
+| # | Finding (severity) | Classification | Adjudication evidence | Disposition |
+|---|---|---|---|---|
+| B1 | Verification-record proof chain not bound to `ci_run` source or the exact Compare API endpoint on the knowledge-record path (high) | **valid (partial)** | `tools/egm_knowledge.py` `has_successful_verification` accepted any `https://` `proof_url` ending in `/compare/{tested}...{target}` and never bound the primary `workflow` to a `ci_run` source, while the receipt path enforces both via `_valid_github_compare_url` and `target_verification.workflow.source`. `docs/policies/verification.md` requires "The proof stores the GitHub Compare API result" and receipt-grade URL binding. The workflow↔`tested_sha` binding the critic asked for already existed (line: `workflow.get("tested_sha") == tested_sha`); the standalone-`conclusion` claim is covered by the closure gate. Zero standalone verification records exist in the store, so the change is data-compatible. | **Fixed in this PR**: `proof_url` must now pass `_valid_github_compare_url` against the repository named by the binding `commit` source, and a `ci_run` source with the same `run_id` and URL as the primary workflow is required. Regression mutations added to `test_closed_finding_requires_successful_verification_through_resolved_action` (mirror URL, missing ci_run, mismatched run id). |
+| B2 | Append-only guard runs only on `pull_request`; direct pushes to `main` bypass it; Signal-ID binding is intake-PR-only (medium) | **valid (partial)** | `knowledge-validation.yml` ran `knowledge_guard.py` only for `pull_request` events; the `push` trigger had no guard step. Signal-ID re-derivation in `validate_all()` remains absent. | **Partially fixed in this PR**: new step `Enforce append-only evidence history on main pushes` runs `knowledge_guard.py --base "HEAD~1"` on `push` to `refs/heads/main`; contract test added in `test_validation_workflow_contract.py`. Direct pushes to `main` are additionally blocked by the now-active `pull_request` rule. Signal-ID re-derivation in `validate_all()` is queued (see Queued findings). |
+| B3 | Intake liveness coupled to untrusted content: `api_pages` raises beyond 100 pages; sweep selection can deterministically fail the collector (medium) | **valid** | `tools/github_review_intake.py` raises at >100 pages; the scheduled sweep re-selects recently-updated PRs; collection and validation are one serialized pipeline. | **Queued** — needs per-PR fault isolation and a decoupled validation step; a behavior change to the trusted collector is beyond this PR's boundary and requires its own review cycle. |
+| B4 | Promotion-gate rules in `knowledge-learning.md` have no validator (medium) | **valid** | `validate_all()` checks relation types, not required presence of `enforced_by`/linked cases. | **Queued** — schema/validator extension for promotion gates, its own PR. |
+| B5 | Immutable-snapshot fidelity edges: redaction before digest; 1200-char excerpt; deleted comments leave no tombstone (medium) | **needs_human_decision** | Confirmed in code (bounded excerpt; no deletion tombstone). Storing full bodies or tombstones changes the store's privacy and size posture — a product decision for the owner, not a mechanical fix. | **Recorded for owner decision** — do not silently change retention/redaction semantics. |
+| B6 | Concurrent intake PRs conflict on `index.json` (low) | **valid** | Single-line `record_count` + full record list in `knowledge/index.json` makes concurrent intake PRs mutually conflicting after the first merge. | **Queued** — operational tax today is bounded (single-writer collector, sequential merges); a structural fix (per-record index files) needs design review. |
+| B7 | Unbounded automation-branch/PR channel from comment-only actors (low) | **valid (partially mitigated)** | No cap on open intake PRs; no branch cleanup. Mitigated today by `.coderabbit.yaml` ignoring `github-actions[bot]` and the intake-sync title (bot-to-bot loop broken), and by the collector's single-writer concurrency. | **Queued** — branch cleanup + open-PR cap in the collector. |
+| B8 | Pending-run coalescing in the single-writer group drops intermediate runs; latency unbounded (low) | **valid** | GitHub concurrency keeps one pending run per group; the daily sweep is the documented recovery path. | **Queued (documentation)** — acceptable by design; the trust boundary doc already documents the sweep. |
+| B9 | Policy sentences the schema cannot express; slash-branch `target_branch_proof` URL comparison fails closed (low) | **valid** | `egm_knowledge.py` branch-proof comparison uses the literal branch name against a GitHub path that percent-encodes `/` as `%2F`; receipts targeting slash-named branches cannot validate. | **Queued** — percent-decoding fix + test with a `release/1.0`-style branch. |
+| B10 | Doc/code drift: 250,000-char limit vs 250,042 truncation vs 300,000 generic intake; `event_action` records the collector trigger, not the GitHub action (low) | **valid** | Confirmed at `github_review_intake.py` truncation constant and `egm_knowledge.py` generic intake bound. | **Queued** — small doc/code alignment PR. |
+
+### Reviewer A (comprehension)
+
+| # | Finding (severity) | Classification | Disposition |
+|---|---|---|---|
+| A1 | Elephant/Goldfish model never explained in README (high) | **valid** | **Fixed in this PR** — role definition added at first mention with a link to the review policy. |
+| A2 | W0–W9 nomenclature never defined (high) | **valid** | **Fixed in this PR** — one-sentence definition added to the PEOS section, linking the operating model. |
+| A3 | Unexpanded acronyms (CI, PR, ADR, SHA, SQLSTATE) (medium) | **valid (partial)** | CI/PR/SHA/ADR are industry-standard for the audience of a governance repository; the W-numbering, model roles, PROJECT_ID and external-project relationship were the load-bearing gaps and are fixed. SQLSTATE 53000 is quoted verbatim as provider evidence. **not_actionable** for the remainder. |
+| A4 | Unexplained external entities (Railway, CodeRabbit, app-java-v3, "stacked", "plan-limited") (medium) | **valid (partial)** | The app-java-v3 relationship is now stated in Current status; the rest are linked to their evidence docs in the same section. **partially fixed; remainder not_actionable** (entities are named and linked where they are used). |
+| A5 | "four repository read permissions" not enumerated (medium) | **valid** | Enumerating them would duplicate `w3-pr-check-evidence.yml`; the workflow is linked in the same bullet. **not_actionable in README**; recorded here: contents, pull-requests, checks, commit-statuses (read). |
+| A6/A7 | "The GitHub collector" connection; upstream issue #60 URL assembly (low) | **valid** | **not fixed (cosmetic)**; the referenced sections name the collector workflow and the upstream repository URL respectively. |
+| A8 | No dangling file references (—) | **valid (positive)** | Confirmed independently by reviewer C (28/28). No action. |
+| A9 | "Audit disabled" vs. reported audit findings contradiction (medium) | **valid** | **Fixed in this PR** — Current status now states the 2026-11-23 capture predates the disablement decision and that the live ruleset is `verified` against the registry policy. |
+| A10 | "Not production-ready" vs. production narrative with no stated subject (medium) | **valid** | **Fixed in this PR** — Current status now states `app-java-v3` is an external tracked repository, not a service this repository runs. |
+| A11 | 24 vs. 25 PR coverage wording (low) | **valid** | Reconcilable via the stacked-PR note in the same line; **not_actionable** beyond the W-numbering fix. |
+| A12 | Claimed capabilities (risk-tiered execution, closed-loop learning) without a documented workflow step (low) | **valid** | The policies and skills under `docs/policies/` and `extensions/skills/` define them; README §Knowledge principles links the concepts. **not_actionable in this PR** — a workflow-oriented README section is queued as documentation work. |
+| A13/A14 | Falsifiable vs. vague status claims (—) | **valid (mixed)** | The Goldfish-review claim is now falsifiable (this document, revision-bound); "requested at merge time" retained as historical record with its disposition doc linked. |
+| A15 | `PROJECT_ID` never defined (medium) | **valid** | **Fixed in this PR** — defined with the current project identifiers. |
+| A16 | Intake round-trip underspecified (medium) | **valid (partial)** | Provider values, storage location and inspection path are defined in `docs/architecture/knowledge-lifecycle.md` and the intake trust boundary; README links both. **not_actionable further in README.** |
+| A17 | Build step is a dead end (medium) | **valid** | The built packages are the runtime artifacts consumed by OpenAI-compatible and Claude hosts; `extensions/resources/system-guide.md` documents usage. **not_actionable in this PR.** |
+| A18 | Token-gated commands lack prerequisite documentation (low) | **valid** | Scopes are documented in `docs/peos/repository-governance-audit.md` and the W3 docs where the commands are introduced. **not_actionable in this PR.** |
+| A19 | No hidden control bytes; valid UTF-8 (—) | **valid (positive)** | Independently confirmed by reviewer C across all 300 parent-repo blobs. No action. |
+
+### Reviewer C (codebase/readiness)
+
+All eight checks passed at `497f3c3` (commands, link contract, policy path references, schema↔data, test collection, submodule pin + plugin build, hidden-byte sweep, PEOS validators). C's three informational notes:
+
+| # | Note | Classification | Disposition |
+|---|---|---|---|
+| C1 | "80 Python tests" refers to the historical PR #1 run; current suite is 163 | **valid (informational)** | Historical figure is correctly scoped to run #45123180932 in Current status. No action. |
+| C2 | `schemas/task.schema.json` has no on-repo data instances (test-enforced runtime contract) | **valid (informational)** | By design. No action. |
+| C3 | Submodule binary assets contain control bytes (PNG/WOFF2 headers) | **valid (informational)** | Expected binary content, not hidden text channels. No action. |
+
+## Behavioral observations outside the reviewers' scope (owner-directed checks)
+
+1. **Automation `pull_request` validation runs fail with zero jobs (29/29).** Verified expected GitHub behavior, not a defect: the collector opens intake PRs with `GITHUB_TOKEN`, so their `pull_request`-triggered workflow runs enter GitHub's approval-required state ("Approve workflows to run"); unapproved runs complete as failures with no jobs. Documented in `docs/architecture/intake-trust-boundary.md` §"Two distinct validation results". **Operational consequence of the new required check:** an intake PR can no longer be merged until a write-access user approves its `pull_request` validation run (the dispatched trusted run is bound to the default-branch ref and does not satisfy the PR's required check, by design). This is recorded in the README.
+2. **A previously merged intake PR (#28) landed with a stale knowledge index** — push-event validation failed at `index --check` on merge commit `dac7df7778` (run [46621824340](https://github.com/waelhe/Engineering-System/actions/runs/46621824340)); later intake merges repaired it. Root cause: merges were possible while `validate` was not a required check. **Closed by this PR's ruleset activation** (required check `validate` + PR-only + linear history + squash-only) and by the push-event append-only guard.
+3. **Governance audit state, live-verified 2026-12-01:** `app-java-v3` verified; `Engineering-System` **verified** after the ruleset was updated this session from `deletion`+`non_fast_forward` only (all-branch scope) to the registry's recorded policy scoped to `refs/heads/main`; `marketplace-admin` policy gap (ruleset absent — owner action, out of this repository's scope); `mobile-marketplace` plan-limited (private-repository rulesets require a GitHub plan — owner decision, do not make the repository public to work around it).
+
+## Fixed in this PR
+
+1. Verification-record proof chain: exact Compare API URL binding + primary-workflow `ci_run` source binding + regression mutations (`tools/egm_knowledge.py`, `tests/test_knowledge_cli.py`).
+2. Append-only guard on `push` to `main` (`.github/workflows/knowledge-validation.yml`, `tests/test_validation_workflow_contract.py`).
+3. README: EGM role definition, W0–W9 definition, `PROJECT_ID` definition, external-project relationship, audit-state reconciliation, Goldfish-review recording, ruleset status.
+4. This disposition document.
+
+## Queued findings (recorded, not silently dropped)
+
+Per the charter, related defects outside this PR's boundary are recorded and reported: B3 (collector fault isolation), B4 (promotion-gate validators), B5 (retention/tombstones — owner decision), B6 (index-conflict structural fix), B7 (intake branch cleanup/cap), B9 (percent-encoded branch proofs), B10 (intake limit doc/code alignment), A12 (workflow-oriented README section).
+
+## Owner-gated items (not bypassed)
+
+- Cross-repository review intake and the scheduled governance audit remain disabled until the read-only source GitHub App is installed and `EGM_REVIEW_APP_CLIENT_ID`/`EGM_REVIEW_APP_PRIVATE_KEY` are configured.
+- `marketplace-admin` ruleset creation and the `mobile-marketplace` plan decision remain with the repository owner.
+- Upstream EGM release-ZIP native verification remains open in upstream issue #60.
+- Production `app-java-v3` recovery (Railway Offline, PostgreSQL quota incident) is tracked under W8 and is out of this repository's write boundary.
+
+## Merge boundary
+
+This document is an engineering evidence record per `docs/policies/review.md` and `docs/policies/verification.md`. It is not a human approval, a bypass of any required check, or an authorization for production mutation. AI classifications recorded here remain proposals under the charter until corroborated by the evidence cited with each one.
