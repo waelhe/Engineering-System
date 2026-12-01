@@ -752,6 +752,37 @@ def test_merged_receipt_binds_reviewed_head_tested_sha_and_target_run_source(tmp
         "https://api.github.com/repos/owner/repo/branches/main"
     )
 
+    # Slash-named target branches: GitHub serves the same branch object at both the
+    # percent-encoded path (canonical REST form) and the literal slash path; the
+    # proof must bind for both spellings and reject a different branch (B9).
+    receipt["target_inclusion"]["target_branch"] = "release/1.0"
+    receipt["target_inclusion"]["target_branch_proof"]["branch"] = "release/1.0"
+    receipt["target_inclusion"]["target_branch_proof"]["uri"] = (
+        "https://api.github.com/repos/owner/repo/branches/release%2F1.0"
+    )
+    path.write_text(json.dumps(receipt), encoding="utf-8")
+    assert knowledge.validate_receipts() == []
+
+    receipt["target_inclusion"]["target_branch_proof"]["uri"] = (
+        "https://api.github.com/repos/owner/repo/branches/release/1.0"
+    )
+    path.write_text(json.dumps(receipt), encoding="utf-8")
+    assert knowledge.validate_receipts() == []
+
+    receipt["target_inclusion"]["target_branch_proof"]["uri"] = (
+        "https://api.github.com/repos/owner/repo/branches/release%2F1.1"
+    )
+    path.write_text(json.dumps(receipt), encoding="utf-8")
+    assert any("target branch proof" in item["error"] for item in knowledge.validate_receipts())
+
+    receipt["target_inclusion"]["target_branch"] = "main"
+    receipt["target_inclusion"]["target_branch_proof"]["branch"] = "main"
+    receipt["target_inclusion"]["target_branch_proof"]["uri"] = (
+        "https://api.github.com/repos/owner/repo/branches/main"
+    )
+    path.write_text(json.dumps(receipt), encoding="utf-8")
+    assert knowledge.validate_receipts() == []
+
     receipt["target_inclusion"]["candidate_inclusion"]["proof_url"] = (
         f"https://evil.example/repos/owner/repo/compare/{head_sha}...{tested_sha}"
     )

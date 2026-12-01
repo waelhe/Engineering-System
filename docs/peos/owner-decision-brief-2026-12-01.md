@@ -1,0 +1,146 @@
+# Owner Decision Brief — 2026-12-01
+
+Status record for the owner-gated items of the 2026-12-01 Goldfish adversarial
+review disposition and the governance registry. Each item states the evidence,
+the options, the action taken or required, and who must act. This is an
+engineering evidence record per `docs/policies/review.md`, not a human approval.
+
+---
+
+## D1. Read-only GitHub App for cross-repository intake and governance audit
+
+**Status: owner action required (one click + two repo settings).**
+
+`cross-repository-review-intake.yml` and `repository-governance-audit.yml`
+remain disabled until `EGM_REVIEW_APP_CLIENT_ID` (repository **variable**) and
+`EGM_REVIEW_APP_PRIVATE_KEY` (repository **secret**) are configured in this
+repository. Both workflows mint a short-lived installation token via
+`actions/create-github-app-token` with exactly these grants:
+
+- Permissions: `pull_requests: read`, `issues: read` — read-only, nothing else.
+- Installed on: `waelhe/app-java-v3`, `waelhe/marketplace-admin`,
+  `waelhe/mobile-marketplace`.
+- No webhooks are used; the workflows poll on `schedule`/`workflow_dispatch`.
+
+**Prepared for the owner (this session):** a pre-filled, official GitHub App
+manifest at `docs/operations/egm-review-app-manifest.json`. Registering via the
+manifest flow (`https://github.com/settings/apps/new?manifest=...`, per
+[Registering a GitHub App from a
+manifest](https://docs.github.com/en/apps/sharing-github-apps/registering-a-github-app-from-a-manifest))
+creates the App with exactly the two read permissions and no events. After
+registration the owner must:
+
+1. Install the App on the three source repositories (read-only access).
+2. Copy the **Client ID** into Engineering-System repository variable
+   `EGM_REVIEW_APP_CLIENT_ID`.
+3. Generate a private key and store the `.pem` content in repository secret
+   `EGM_REVIEW_APP_PRIVATE_KEY`.
+
+Until then the workflows exit with an explicit "not yet authorized" message and
+query nothing — the trust boundary in
+`docs/architecture/intake-trust-boundary.md` stays intact.
+
+---
+
+## D2. `marketplace-admin` main-branch ruleset — **executed 2026-12-01**
+
+The registry (`registry/peos/repository-governance.json`) expects the same
+five-rule policy as Engineering-System, with required check
+`Materialize pinned Dashboard, apply overlay, type-check and build`.
+
+**Hazard found and removed first.** The dashboard-build workflow filtered
+`pull_request` events by `paths`. A required check that a paths-filtered
+workflow skips stays in "Expected — Waiting for status to be reported" and
+blocks the PR forever ([Troubleshooting required status
+checks](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks)).
+With 4,826 files under `src/` and 30 under `.github/` outside the watched
+paths, applying the ruleset as-was would have deadlocked ordinary PRs.
+Resolution, in order:
+
+1. `waelhe/marketplace-admin#3` (squash-merged `2bbab24e`): removed the
+   `pull_request` paths filter so the check is always reported; push builds on
+   main keep the filter; the existing concurrency group bounds the cost. The
+   full build ran on that PR and passed before merge.
+2. Ruleset `main: CI required checks + PR-only merges` (id **28488563**,
+   active) created on `refs/heads/main`: deletion, non-fast-forward, linear
+   history, PR-only (0 approvals, thread resolution, squash-only) and the
+   required check with strict up-to-date policy — the exact shape the audit
+   tool verifies, identical to the Engineering-System ruleset that already
+   reports `verified`.
+
+**Verification:** `tools/audit_repository_governance.py` re-run at
+2026-12-01T15:24:08Z reports `marketplace-admin: verified` (missing rules:
+none; missing checks: none).
+
+---
+
+## D3. `mobile-marketplace` — private repository, plan-limited rulesets
+
+**Status: owner decision required (money).**
+
+Live recheck (2026-12-01): `GET /repos/waelhe/mobile-marketplace/rules/...`
+returns HTTP 403 — "Upgrade to GitHub Pro or make this repository public to
+enable this feature." Per [About
+rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets):
+rulesets are available in public repositories on GitHub Free, and in public and
+**private** repositories on GitHub Pro, Team and Enterprise Cloud.
+
+The registry policy note forbids making the repository public as a workaround.
+The two real options:
+
+| Option | Cost | Effect |
+|---|---|---|
+| **A. GitHub Pro** (per-user, $4/month at time of writing — verify current pricing) | money | Rulesets enforceable on the private repo; the registry's expected policy becomes enforceable and auditable. |
+| **B. Stay on the free plan** | none | Rulesets stay unavailable; the audit tool already records the distinct status `plan_limited` (not a policy gap). Compensating control: manual PR review discipline plus the registry's recorded expectation. |
+
+Recommendation: stay on B while the repository is idle (its last recorded
+activity is low); upgrade to Pro when active development resumes there. The
+audit tool keeps reporting the honest `plan_limited` status either way.
+
+---
+
+## D4. Retention and redaction semantics of source snapshots (Goldfish B5)
+
+**Status: owner decision required (product trade-off).**
+
+Current verified behavior: the complete raw source body is secret-redacted and
+capped at 250,000 characters; the serialized snapshot is truncated at
+250,000 + a 43-character marker (max 250,043); the digest is computed after
+truncation; stored excerpts are bounded at 1,200 characters; deleted source
+comments leave no tombstone.
+
+| Option | Gains | Costs |
+|---|---|---|
+| **A. Keep current bounded redacted snapshots** | Smallest privacy and size footprint; secrets never stored; digest still binds the exact stored bytes. | A source edit that only changes content beyond the truncation boundary or after deletion is invisible to the store. |
+| **B. Store full untruncated bodies** | Complete evidence. | Larger store; more untrusted content at rest; the redaction-before-digest property still holds but the excerpt bound is lost. |
+| **C. Add deletion tombstones** | Integrity signal when a source comment disappears. | Extra collector state and schema change; no evidence today that deletions have occurred or misled an investigation. |
+
+Recommendation: keep A now (no integrity incident recorded; privacy-preserving
+by construction), and record C as the first countermeasure if a
+deleted/edited-source discrepancy ever misleads an adjudication. Changing
+retention semantics is a product decision the owner must make explicitly.
+
+---
+
+## D5. `app-java-v3` production recovery
+
+Out of this repository's write boundary; tracked under W8. Governance-wise the
+repository is `verified` (ruleset 22305466 active and compliant). The last
+Railway recheck (2026-11-23) reports production Offline with the latest
+deployment REMOVED; PostgreSQL SQLSTATE 53000 remains the last confirmed
+database error. No production mutation is claimed or performed from here.
+
+---
+
+## Queued Goldfish findings — status update (2026-12-01, this session)
+
+| Finding | Status |
+|---|---|
+| B9 percent-encoded branch proofs | **Closed** — Engineering-System #44 (squash `87d5abf`), CodeRabbit completed with no actionable comments. |
+| B10 intake-limit doc/code drift | **Closed** — Engineering-System #46 (squash `df3c93c`). CodeRabbit was rate-limited at review time (free tier); docs-only change, self-reviewed, `validate` green. |
+| B3 collector fault isolation | Queued — needs its own review cycle (trusted-collector behavior change). |
+| B4 promotion-gate validators | Queued — schema/validator extension, T2 change requiring fresh-context review. |
+| B5 retention/tombstones | Owner decision — see D4 above. |
+| B6 index-conflict structural fix | Queued — needs design review (per-record index files). |
+| B7 intake branch cleanup / open-PR cap | Queued — trusted-collector change, own review cycle. |
+| A12 workflow-oriented README section | Queued — documentation work. |
