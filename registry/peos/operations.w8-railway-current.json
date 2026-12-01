@@ -7,43 +7,49 @@
     "project_id": "c8985750-82a2-42eb-8431-ee0f49352818",
     "environment_id": "c324c1a0-e4db-4a9a-8dc0-30ca1f3935d0",
     "service_id": "43b1b64b-9087-45d4-88ca-358a40c5a583",
-    "capture_method": "Read-only Railway environment status, deployment history, service metrics and deploy-log queries."
+    "capture_method": "Read-only Railway environment status, deployment history, service configuration, domain inventory and tracing coverage; an external HTTP probe was attempted from the verification runtime."
   },
   "service": {
     "name": "app-java-v3",
-    "state": "offline",
-    "status_text": "Offline",
-    "has_issues": true,
-    "critical_issue_count": 1,
+    "state": "online",
+    "status_text": "Online",
+    "has_issues": false,
+    "critical_issue_count": 0,
     "warning_issue_count": 0,
     "recent_failures_24h": 0,
-    "active_deployments": [],
+    "active_deployments": [
+      {
+        "id": "1a9b7d37-ae03-49df-a896-cca7330fe0b0",
+        "status": "SUCCESS",
+        "created_at": "2026-12-01T20:47:03.323Z",
+        "updated_at": "2026-12-01T20:51:07.137Z"
+      }
+    ],
     "pending_work_count": 0,
-    "replica_status": null
+    "replica_status": {
+      "running": 1,
+      "crashed": 0,
+      "total": 1
+    }
   },
   "latest_deployment": {
-    "id": "b76e73fd-5ad7-469d-8aa5-e68f7b09ab3f",
-    "status": "REMOVED",
-    "created_at": "2026-11-22T07:57:55.608Z",
-    "updated_at": "2026-11-23T08:07:10.870Z",
+    "id": "1a9b7d37-ae03-49df-a896-cca7330fe0b0",
+    "status": "SUCCESS",
+    "created_at": "2026-12-01T20:47:03.323Z",
+    "updated_at": "2026-12-01T20:51:07.137Z",
     "branch": "main",
-    "commit_sha": "9b5e29afd0a5a344a8ac04a51a51da32fe134d10"
+    "commit_sha": "5969f00578961be291ef3ad6b7f90fb6aa275bdc"
   },
   "metrics": {
-    "sample_count_per_series": 289,
-    "series": [
-      { "measurement": "CPU_USAGE", "current": 0, "average": 0, "min": 0, "max": 0, "sample_count": 289 },
-      { "measurement": "CPU_LIMIT", "current": 0, "average": 0, "min": 0, "max": 0, "sample_count": 289 },
-      { "measurement": "MEMORY_USAGE_GB", "current": 0, "average": 0, "min": 0, "max": 0, "sample_count": 289 },
-      { "measurement": "MEMORY_LIMIT_GB", "current": 0, "average": 0, "min": 0, "max": 0, "sample_count": 289 }
-    ],
-    "interpretation": "The provider returned zero values while the service was Offline and had no active deployment. These samples are not proof of health, available capacity, database connectivity or successful recovery."
+    "sample_count_per_series": 0,
+    "series": [],
+    "interpretation": "No service metric series were queried in this post-deployment capture. CPU, memory, capacity and performance are not inferred."
   },
   "logs": {
     "scope": "service",
-    "status": "REMOVED",
-    "deployment_id": "b76e73fd-5ad7-469d-8aa5-e68f7b09ab3f",
-    "returned_entries": 0
+    "status": "NOT_QUERIED",
+    "deployment_id": "1a9b7d37-ae03-49df-a896-cca7330fe0b0",
+    "returned_entries": null
   },
   "database_evidence": {
     "live_connection_probe_performed": false,
@@ -52,8 +58,29 @@
       "sql_state": "53000",
       "message": "Your account or project has exceeded the quota. Upgrade your plan to increase limits."
     },
-    "interpretation": "SQLSTATE 53000 is the last confirmed direct PostgreSQL refusal from 2026-11-22. No new database connection was possible to verify on 2026-12-01 because the Railway service was Offline; this historical error is not represented as a fresh probe."
+    "interpretation": "The SQLSTATE 53000 message is historical direct PostgreSQL evidence from 2026-11-22. No direct PostgreSQL connection or read-only query was performed after the 2026-12-01 deployment; this is not a fresh probe and Railway Online does not prove database recovery."
+  },
+  "deployment_verification": {
+    "branch": "main",
+    "deployed_commit_sha": "5969f00578961be291ef3ad6b7f90fb6aa275bdc",
+    "railway_domain": "app-java-v3-production.up.railway.app",
+    "http_probe": {
+      "attempted": true,
+      "result": "dns_resolution_failed",
+      "paths": [
+        "/actuator/health",
+        "/actuator/health/readiness",
+        "/graphql"
+      ],
+      "http_status": null,
+      "detail": "The domain appeared in Railway's domain inventory, but DNS resolution failed from the verification runtime; no application HTTP response was observed."
+    },
+    "tracing": {
+      "enabled": false,
+      "span_count": 0,
+      "interpretation": "Railway tracing is disabled for this service. Zero spans are an absence of tracing evidence, not proof of no requests or of application health."
+    }
   },
   "recovery_proven": false,
-  "assessment": "At the 2026-12-01 read-only recheck, app-java-v3 is Offline with no active deployment, no pending Railway work and one critical issue. The last deployment is REMOVED. Zero-valued metrics are non-live observations and do not establish recovery. The PostgreSQL quota refusal remains the last confirmed direct database error, not a newly repeated test. No production, billing, database or credential changes were made."
+  "assessment": "Railway reports app-java-v3 Online on main at commit 5969f00578961be291ef3ad6b7f90fb6aa275bdc, with deployment SUCCESS, one running replica, zero provider-reported issues, zero recent failures and no pending Railway work. The independent HTTP probe did not obtain an application response because DNS resolution failed in the verification runtime. Tracing is disabled and no live PostgreSQL probe was performed. The historical SQLSTATE 53000 remains un-retested. Deployment recovery is observed; end-to-end application and database recovery are not proven."
 }
