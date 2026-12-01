@@ -539,10 +539,6 @@ def build_index() -> dict[str, Any]:
     return {"index_version": 1, "record_count": len(items), "records": items}
 
 
-def index_fragment_path(record_id: str) -> Path:
-    return KNOWLEDGE / "index" / f"{record_id}.json"
-
-
 def write_index(check: bool = False) -> bool:
     """Write the deterministic per-record index fragments under knowledge/index/.
 
@@ -559,16 +555,23 @@ def write_index(check: bool = False) -> bool:
         for item in records
     }
     directory = KNOWLEDGE / "index"
+    expected_names = {f"{record_id}.json" for record_id in rendered}
     if check:
         if not directory.is_dir():
             return False
-        existing = {path.stem: path for path in directory.glob("*.json")}
-        if set(existing) != set(rendered):
+        # Fail closed on symbolic links (review finding: the check branch must
+        # enforce the same symlink hygiene as the write branch) and on any
+        # unexpected entry, JSON or not.
+        ensure_no_symlink(directory)
+        actual_names = {path.name for path in directory.iterdir()}
+        if actual_names != expected_names:
             return False
-        return all(
-            path.read_text(encoding="utf-8") == rendered[record_id]
-            for record_id, path in existing.items()
-        )
+        for record_id in rendered:
+            fragment = directory / f"{record_id}.json"
+            ensure_no_symlink(fragment)
+            if fragment.read_text(encoding="utf-8") != rendered[record_id]:
+                return False
+        return True
     directory.mkdir(parents=True, exist_ok=True)
     ensure_no_symlink(directory)
     for record_id, content in rendered.items():
@@ -576,7 +579,9 @@ def write_index(check: bool = False) -> bool:
         ensure_no_symlink(target)
         target.write_text(content, encoding="utf-8")
     # Remove fragments of records that no longer render (for example after a
-    # deferred-signal rebuild removed staged inbox files).
+    # deferred-signal rebuild removed staged inbox files). Unexpected non-JSON
+    # entries are deliberately not deleted here; index --check fails closed on
+    # them instead, so junk cannot pass silently.
     for path in directory.glob("*.json"):
         if path.stem not in rendered:
             path.unlink()

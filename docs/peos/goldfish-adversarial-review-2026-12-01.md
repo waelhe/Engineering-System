@@ -95,9 +95,16 @@ Closure update 2026-12-01 (B6 session): B6 closed — `tools/egm_knowledge.py wr
 one JSON fragment per record under `knowledge/index/` (replacing the single `knowledge/index.json`),
 with no aggregate manifest by design; `index --check` verifies the fragment set exactly.
 `tools/validate_intake_pr.py` accepts exactly one added fragment per added Signal and nothing else;
-the collector stages the `knowledge/index` directory. A fresh-context design-critic review (per this
-policy's harness-isolation clause) is requested on the change PR before merge; its adjudication
-will be recorded here once it returns.
+the collector stages the `knowledge/index` directory. A fresh-context design-critic review (per this policy's harness-isolation clause) returned
+**sound-with-findings**, empirically verifying with real Git that disjoint-signal intake PRs
+merge without index conflicts and that the deferred-rebuild prune restages correctly. Its
+adjudication: index --check regained the check-mode symlink hygiene of the single-file era
+and now fails closed on any unexpected entry under knowledge/index/ (JSON or not, so junk
+cannot pass silently); the unused index_fragment_path helper was removed; negative-path
+tests (missing, extra, stale, tampered, non-JSON entries) and a real-Git prune-and-restage
+pin test were added. The reviewer's needs-human-decision item - close or recreate any intake
+PR still carrying the pre-migration single-file index format - is handled at merge time by
+the operator.
 
 Closure update 2026-12-01 (B7 session): B7 closed — `tools/github_review_intake.py` gained
 `open_intake_pulls` (cap check in `publish_batch`: no new PR or branch once five automation

@@ -1349,3 +1349,70 @@ def test_index_fragments_isolate_records_for_concurrent_merges(tmp_path, monkeyp
     knowledge.write_index()
     assert not (root / "knowledge/index/case-index-two.json").exists()
     assert knowledge.write_index(check=True)
+
+
+def test_index_check_fails_closed_on_fragment_drift(tmp_path, monkeypatch):
+    """Goldfish B6 review: missing, extra, stale and non-JSON entries all fail."""
+    root = isolate_store(tmp_path, monkeypatch)
+    case = sample_case("case-drift")
+    (root / "knowledge/cases/case-drift.json").write_text(json.dumps(case), encoding="utf-8")
+    knowledge.write_index()
+    directory = root / "knowledge/index"
+
+    # Stale content.
+    fragment = directory / "case-drift.json"
+    original = fragment.read_text(encoding="utf-8")
+    fragment.write_text(original.replace("Ledger", "Tampered"), encoding="utf-8")
+    assert knowledge.write_index(check=True) is False
+    fragment.write_text(original, encoding="utf-8")
+    assert knowledge.write_index(check=True) is True
+
+    # Missing fragment.
+    fragment.unlink()
+    assert knowledge.write_index(check=True) is False
+    knowledge.write_index()
+    assert knowledge.write_index(check=True) is True
+
+    # Extra JSON fragment.
+    (directory / "case-ghost.json").write_text("{}", encoding="utf-8")
+    assert knowledge.write_index(check=True) is False
+    (directory / "case-ghost.json").unlink()
+
+    # Unexpected non-JSON entry: the check fails closed even though the glob
+    # world only inspects *.json (review finding).
+    (directory / "notes.txt").write_text("junk", encoding="utf-8")
+    assert knowledge.write_index(check=True) is False
+    (directory / "notes.txt").unlink()
+    assert knowledge.write_index(check=True) is True
+
+
+def test_deferred_rebuild_prunes_fragment_and_real_git_stages_the_removal(tmp_path, monkeypatch):
+    """Goldfish B6 review: pin the prune + restage flow against real Git."""
+    import subprocess as real_subprocess
+
+    root = isolate_store(tmp_path, monkeypatch)
+    for name in ("case-prune-one", "case-prune-two"):
+        record = sample_case(name)
+        (root / "knowledge/cases" / f"{name}.json").write_text(json.dumps(record), encoding="utf-8")
+    knowledge.write_index()
+
+    def git(*args, cwd=None):
+        return real_subprocess.run(
+            ["git", *args], cwd=cwd or root, check=True, capture_output=True, text=True
+        )
+
+    git("init", "-q")
+    git("config", "user.email", "test@example.test")
+    git("config", "user.name", "test")
+    git("add", "--", "knowledge")
+    git("commit", "-q", "-m", "two records")
+
+    # The deferred-signal rebuild: one record is withdrawn, the index is
+    # regenerated (pruning its fragment) and the directory is restaged.
+    (root / "knowledge/cases/case-prune-two.json").unlink()
+    knowledge.write_index()
+    staged = git("add", "--", "knowledge/index")
+    assert staged.returncode == 0
+    status = git("status", "--porcelain", "--", "knowledge/index")
+    staged_lines = {line[3:].strip() for line in status.stdout.splitlines() if line.startswith("D ")}
+    assert staged_lines == {"knowledge/index/case-prune-two.json"}, status.stdout
