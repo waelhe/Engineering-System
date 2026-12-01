@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "sig-0cca01a7e2b4886a559b8dd9",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #55 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\\n<!-- This is an auto-generated comment: skip review by coderabbit.ai -->\\n\\n> [!IMPORTANT]\\n> - [ ] <!-- {\\\"checkboxId\\\":\\\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\\\"} --> Trigger review\\n> \\n> This repository does not receive automatic reviews because it has fewer than 10 stars.\\n> \\n> <details>\\n> <summary><strong><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Run configuration</strong></summary>\\n> <dl>\\n> <dd>\\n> <br>\\n> \\n> - **Source mode**: Auto\\n> - **Repository**: [waelhe/Engineering-System](<https://github.com/waelhe/Engineering-System>)\\n> - **Branch**: [fix/goldfish-b3-collector-fault-isolation](<https://github.com/waelhe/Engineering-System/tree/fix%2Fgoldfish-b3-collector-fault-isolation>)\\n> - **File**: [.coderabbit.yaml](<https://github.com/waelhe/Engineering-System",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T16:50:09Z",
+  "updated_at": "2026-12-01T16:50:09Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-7317067082",
+  "source_id": "github_comment-7317067082",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-12-01T16:07:13Z",
+  "source_updated_at": "2026-12-01T16:49:28Z",
+  "event_action": "workflow_run",
+  "payload_digest": "5bd2a5938d47de26c2c7ca35427a419050547e9509069a4e4c6296bf16cbd4fa",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/55#issuecomment-7317067082",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 55,
+      "captured_at": "2026-12-01T16:50:09Z",
+      "excerpt_sha256": "a0bf0fe26cd950496e674acb1ef7f49275cc557ac9fd94c5b9fb1d395e9ebadb",
+      "source_id": "github_comment-7317067082",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-01T16:07:13Z",
+      "source_updated_at": "2026-12-01T16:49:28Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "relations": []
+}
