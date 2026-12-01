@@ -28,7 +28,7 @@ of their read-only installation permissions:
 The workflows narrow each short-lived token at mint time: review intake receives
 only Pull requests/Issues read on the three source repositories; W3 receives
 Contents/Pull requests/Checks/Commit statuses read on `app-java-v3` only; the
-governance audit receives Metadata read on the three registered repositories.
+governance audit receives Contents read plus Metadata read on the three registered repositories (branch metadata and ruleset GET APIs respectively).
 No token is reused across jobs.
 
 **Prepared for the owner (this session):** a pre-filled, official GitHub App
