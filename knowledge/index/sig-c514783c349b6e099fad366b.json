@@ -1,0 +1,35 @@
+{
+  "id": "sig-c514783c349b6e099fad366b",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #66 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\\n<!-- This is an auto-generated comment: skip review by coderabbit.ai -->\\n\\n> [!IMPORTANT]\\n> ## Review skipped\\n> \\n> This PR was authored by a bot without an assigned CodeRabbit review seat. Ask an organization administrator to assign a seat to the bot. See the [seat-assignment guide](https://docs.coderabbit.ai/management/seat-assignment). After the seat is assigned, request a review again.\\n> \\n> <details>\\n> <summary><strong><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Run configuration</strong></summary>\\n> <dl>\\n> <dd>\\n> <br>\\n> \\n> - **Source mode**: Auto\\n> - **Repository**: [waelhe/Engineering-System](<https://github.com/waelhe/Engineering-System>)\\n> - **Branch**: [main](<https://github.com/waelhe/Engineering-System/tree/main>)\\n> - **File**: [.coderabbit.yaml](<",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/66#issuecomment-7319440316",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 66,
+      "captured_at": "2026-12-01T17:32:55Z",
+      "excerpt_sha256": "d884e49290e356cf4d8ceb22f29b60b1cfa8921db00cdd43f3582191eaf5b4fe",
+      "source_id": "github_comment-7319440316",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-01T17:31:41Z",
+      "source_updated_at": "2026-12-01T17:31:41Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "path": "knowledge/inbox/sig-c514783c349b6e099fad366b.json"
+}
