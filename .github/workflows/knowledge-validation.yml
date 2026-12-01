@@ -100,6 +100,10 @@ jobs:
           git fetch origin "$BASE_REF"
           python tools/knowledge_guard.py --base "origin/$BASE_REF"
 
+      - name: Enforce append-only evidence history on main pushes
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: python tools/knowledge_guard.py --base "HEAD~1"
+
       - name: Run unit tests
         run: python -m pytest
 
