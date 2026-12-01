@@ -1,6 +1,6 @@
 {
   "index_version": 1,
-  "record_count": 290,
+  "record_count": 291,
   "records": [
     {
       "id": "case-e-01",
@@ -9586,6 +9586,41 @@
         }
       ],
       "path": "knowledge/inbox/sig-c569e6a45c0e6df8db4fde01.json"
+    },
+    {
+      "id": "sig-c7fe7a369334437abe7f8c72",
+      "type": "signal",
+      "project_id": "egm-engineering-system",
+      "title": "PR #5 review comment (comment) by waelhe",
+      "summary": "{\"state\":null,\"body\":\"Closing as superseded: this intake branch was cut before PR #4 merged, so its knowledge/index.json update conflicts with main. Its single signal (a CodeRabbit review-comment snapshot) is immutable and digest-addressed; it will be re-collected idempotently from the current default branch by a fresh trusted collector run against its source PR.\",\"path\":null,\"line\":null,\"original_line\":null,\"diff_hunk\":null,\"commit_id\":null,\"created_at\":\"2026-12-01T09:40:59Z\",\"updated_at\":\"2026-12-01T09:40:59Z\",\"author_login\":\"waelhe\",\"author_association\":\"OWNER\"}",
+      "assessment": "observed",
+      "lifecycle": "untriaged",
+      "approval": "not_required",
+      "tags": [
+        "github",
+        "review",
+        "untrusted-source"
+      ],
+      "scope": {},
+      "relations": [],
+      "sources": [
+        {
+          "kind": "github_comment",
+          "uri": "https://github.com/waelhe/Engineering-System/pull/5#issuecomment-7307052864",
+          "repository": "waelhe/Engineering-System",
+          "pr_number": 5,
+          "captured_at": "2026-12-01T09:41:57Z",
+          "excerpt_sha256": "663922d37799353a10a8d509b09cb4c302d9c76a0ebc9698fc31ad09c12a8aab",
+          "source_id": "github_comment-7307052864",
+          "trust_level": "untrusted_source",
+          "actor_login": "waelhe",
+          "author_association": "OWNER",
+          "source_created_at": "2026-12-01T09:40:59Z",
+          "source_updated_at": "2026-12-01T09:40:59Z",
+          "event_action": "workflow_dispatch"
+        }
+      ],
+      "path": "knowledge/inbox/sig-c7fe7a369334437abe7f8c72.json"
     },
     {
       "id": "sig-c95646e3f19fba5e3d982680",
