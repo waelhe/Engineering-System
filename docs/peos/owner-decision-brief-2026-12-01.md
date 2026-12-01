@@ -142,8 +142,8 @@ database error. No production mutation is claimed or performed from here.
 | B4 promotion-gate validators | **Closed** — promotion-gate validators in `tools/egm_knowledge.py` + schema scope requirement for approved rules; gates fire only on claimed promotions. |
 | B5 retention/tombstones | Owner decision — see D4 above. |
 | B6 index-conflict structural fix | Queued — needs design review (per-record index files). |
-| B7 intake branch cleanup / open-PR cap | **Closed** — open-intake-PR cap (5) with deferral, plus bounded stale-branch cleanup after every collector run; both reported in the run output. |
-| A12 workflow-oriented README section | Queued — documentation work. |
+| B7 intake branch cleanup / open-PR cap | **Closed** — open-intake-PR cap (5) with deferral, plus bounded stale-branch cleanup after every publishing round and idle sweep; both reported in the run output (PR #62, fresh-context review adjudicated). |
+| A12 workflow-oriented README section | **Closed** — README "How work flows through the system" section added with links to the governing policies. |
 
 ---
 
