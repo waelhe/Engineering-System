@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-6cd489ea5eb333a519af5413",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #62 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"Valid finding, adjudicated as follows. Within this PR: the run output now names the source PRs whose collected signals stay unpublished under `unpublished_collected_prs` whenever the cap deferral fires, and the trust-boundary doc records the exact recovery path - a manual workflow_dispatch of the collector with that PR number (the explicit --pr-number path reads closed PRs too). The full fix (extending the sweep to recently closed source PRs so closure no longer strands deferred signals) is a trusted-collector sweep-behavior change that needs its own review cycle; it is queued in the disposition docs rather than silently dropped. Note the equivalent_signal_batch_pending deferral shares the same property when a pending intake PR is closed unmerged, which is why such PRs are consolidated or merged, never discarded.\",\"path\":\"tools/github_review_intake.py\",\"line\":465,\"original_line\":460,\"diff_hunk\":\"@@ -380,6 +449,15 @@ def publish_batch(repo: str, token: str, branch: str, base_branch: str,\\n                 Path(path).unlink(missing_ok=True)\\n             run_trusted_python(\\\"tools/egm_knowledge.py\\\", \\\"index\\\")\\n             stage_generated_paths()\\n+    # Goldf",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T17:27:27Z",
+  "updated_at": "2026-12-01T17:27:27Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4758160863",
+  "source_id": "github_comment-4758160863",
+  "source_actor": "waelhe",
+  "source_created_at": "2026-12-01T17:27:08Z",
+  "source_updated_at": "2026-12-01T17:27:08Z",
+  "event_action": "workflow_run",
+  "payload_digest": "f8b85793d06571be017c81c6533342dbfff7bfa7d12b320b968deff2bd03a970",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/62#discussion_r4758160863",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 62,
+      "commit_sha": "90d2fb90b17398116a490bef6b8dff0951899a60",
+      "captured_at": "2026-12-01T17:27:27Z",
+      "excerpt_sha256": "2984d37e607282426d001ed6d0ebb07be048af137f27550533e2375db49734d5",
+      "source_id": "github_comment-4758160863",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-12-01T17:27:08Z",
+      "source_updated_at": "2026-12-01T17:27:08Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "relations": []
+}
