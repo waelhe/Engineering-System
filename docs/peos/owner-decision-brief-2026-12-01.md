@@ -14,20 +14,29 @@ engineering evidence record per `docs/policies/review.md`, not a human approval.
 `cross-repository-review-intake.yml` and `repository-governance-audit.yml`
 remain disabled until `EGM_REVIEW_APP_CLIENT_ID` (repository **variable**) and
 `EGM_REVIEW_APP_PRIVATE_KEY` (repository **secret**) are configured in this
-repository. Both workflows mint a short-lived installation token via
-`actions/create-github-app-token` with exactly these grants:
+repository. The same read-only App supports three workflows and therefore needs the union
+of their read-only installation permissions:
 
-- Permissions: `pull_requests: read`, `issues: read` — read-only, nothing else.
-- Installed on: `waelhe/app-java-v3`, `waelhe/marketplace-admin`,
-  `waelhe/mobile-marketplace`.
-- No webhooks are used; the workflows poll on `schedule`/`workflow_dispatch`.
+- Contents: read.
+- Pull requests: read.
+- Issues: read.
+- Checks: read.
+- Commit statuses: read.
+- Metadata: read (GitHub's mandatory baseline).
+- No Actions, Administration, Deployments, webhook events, or write permissions.
+
+The workflows narrow each short-lived token at mint time: review intake receives
+only Pull requests/Issues read on the three source repositories; W3 receives
+Contents/Pull requests/Checks/Commit statuses read on `app-java-v3` only; the
+governance audit receives Metadata read on the three registered repositories.
+No token is reused across jobs.
 
 **Prepared for the owner (this session):** a pre-filled, official GitHub App
 manifest at `docs/operations/egm-review-app-manifest.json`. Registering via the
 manifest flow (`https://github.com/settings/apps/new?manifest=...`, per
 [Registering a GitHub App from a
 manifest](https://docs.github.com/en/apps/sharing-github-apps/registering-a-github-app-from-a-manifest))
-creates the App with exactly the two read permissions and no events. After
+creates the App with the read-only permission union and no events. After
 registration the owner must:
 
 1. Install the App on the three source repositories (read-only access).
@@ -36,9 +45,13 @@ registration the owner must:
 3. Generate a private key and store the `.pem` content in repository secret
    `EGM_REVIEW_APP_PRIVATE_KEY`.
 
-Until then the workflows exit with an explicit "not yet authorized" message and
-query nothing — the trust boundary in
-`docs/architecture/intake-trust-boundary.md` stays intact.
+Until then:
+- Cross-repository review intake and W3 exact-head capture remain disabled.
+- The governance workflow still audits Engineering-System itself with a
+  sink-only token and explicitly reports the three external repositories as
+  not checked.
+No source repository is queried without the source App. The trust boundary in
+`docs/architecture/intake-trust-boundary.md` remains intact.
 
 ---
 
