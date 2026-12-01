@@ -1,6 +1,6 @@
 {
   "index_version": 1,
-  "record_count": 291,
+  "record_count": 297,
   "records": [
     {
       "id": "case-e-01",
@@ -6448,6 +6448,41 @@
       "path": "knowledge/inbox/sig-16257160b3b1ed0f3a0c2bdf.json"
     },
     {
+      "id": "sig-1802fd9d832b253feb8b914c",
+      "type": "signal",
+      "project_id": "egm-engineering-system",
+      "title": "PR #17 review comment (comment) by coderabbitai[bot]",
+      "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\\n<!-- This is an auto-generated comment: skip review by coderabbit.ai -->\\n\\n> [!IMPORTANT]\\n> - [ ] <!-- {\\\"checkboxId\\\":\\\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\\\"} --> Trigger review\\n> \\n> This repository does not receive automatic reviews because it has fewer than 10 stars.\\n> \\n> <details>\\n> <summary><strong><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Run configuration</strong></summary>\\n> <dl>\\n> <dd>\\n> <br>\\n> \\n> - **Source mode**: Auto\\n> - **Repository**: [waelhe/Engineering-System](<https://github.com/waelhe/Engineering-System>)\\n> - **Branch**: [ci/coderabbit-automation-skip](<https://github.com/waelhe/Engineering-System/tree/ci%2Fcoderabbit-automation-skip>)\\n> - **File**: [.coderabbit.yaml](<https://github.com/waelhe/Engineering-System/blob/7ea592ddb202952ad1",
+      "assessment": "observed",
+      "lifecycle": "untriaged",
+      "approval": "not_required",
+      "tags": [
+        "github",
+        "review",
+        "untrusted-source"
+      ],
+      "scope": {},
+      "relations": [],
+      "sources": [
+        {
+          "kind": "github_comment",
+          "uri": "https://github.com/waelhe/Engineering-System/pull/17#issuecomment-7307249081",
+          "repository": "waelhe/Engineering-System",
+          "pr_number": 17,
+          "captured_at": "2026-12-01T09:49:04Z",
+          "excerpt_sha256": "121085c7ddb4aafce4d2d67daa9719cae26d21542f02c67a88b62a105e1263b2",
+          "source_id": "github_comment-7307249081",
+          "trust_level": "untrusted_source",
+          "actor_login": "coderabbitai[bot]",
+          "author_association": "NONE",
+          "source_created_at": "2026-12-01T09:49:02Z",
+          "source_updated_at": "2026-12-01T09:49:02Z",
+          "event_action": "workflow_run"
+        }
+      ],
+      "path": "knowledge/inbox/sig-1802fd9d832b253feb8b914c.json"
+    },
+    {
       "id": "sig-1a82d3e2cf302fe776139ada",
       "type": "signal",
       "project_id": "egm-engineering-system",
@@ -6732,6 +6767,41 @@
         }
       ],
       "path": "knowledge/inbox/sig-236db8d81eecdf923b7d8881.json"
+    },
+    {
+      "id": "sig-27d787a71a04ff882bb17478",
+      "type": "signal",
+      "project_id": "egm-engineering-system",
+      "title": "PR #16 review comment (comment) by coderabbitai[bot]",
+      "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\\n<!-- This is an auto-generated comment: skip review by coderabbit.ai -->\\n\\n> [!IMPORTANT]\\n> ## Review skipped\\n> \\n> Bot user detected.\\n> \\n> To trigger a single review, invoke the `@coderabbitai review` command.\\n> \\n> <details>\\n> <summary><strong><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Run configuration</strong></summary>\\n> <dl>\\n> <dd>\\n> <br>\\n> \\n> - **Source mode**: Auto\\n> - **Repository**: Unavailable\\n> - **Branch**: Unavailable\\n> - **File**: No configuration file from this repository applied\\n> - **Commit**: Unavailable\\n> - **Layers**: Organization UI\\n> - **Review profile**: ASSERTIVE\\n> - **Plan**: Advanced\\n> - **Run ID**: `59313e3c-885a-468e-9a21-79162f5afaa0`\\n> \\n> </dd>\\n> </dl>\\n> </details>\\n> \\n> You can disable this status message by setting",
+      "assessment": "observed",
+      "lifecycle": "untriaged",
+      "approval": "not_required",
+      "tags": [
+        "github",
+        "review",
+        "untrusted-source"
+      ],
+      "scope": {},
+      "relations": [],
+      "sources": [
+        {
+          "kind": "github_comment",
+          "uri": "https://github.com/waelhe/Engineering-System/pull/16#issuecomment-7307241897",
+          "repository": "waelhe/Engineering-System",
+          "pr_number": 16,
+          "captured_at": "2026-12-01T09:49:05Z",
+          "excerpt_sha256": "36c78658f714c8f6f9433299eb23ef44855e5f1ff2bd584512f6153db57df2b8",
+          "source_id": "github_comment-7307241897",
+          "trust_level": "untrusted_source",
+          "actor_login": "coderabbitai[bot]",
+          "author_association": "NONE",
+          "source_created_at": "2026-12-01T09:48:44Z",
+          "source_updated_at": "2026-12-01T09:48:44Z",
+          "event_action": "workflow_run"
+        }
+      ],
+      "path": "knowledge/inbox/sig-27d787a71a04ff882bb17478.json"
     },
     {
       "id": "sig-287f7af6e4db76ed2ade920d",
@@ -9016,6 +9086,41 @@
         }
       ],
       "path": "knowledge/inbox/sig-9ce7ade674c927a96c65440b.json"
+    },
+    {
+      "id": "sig-9d15170aefe283c42f36d7b2",
+      "type": "signal",
+      "project_id": "egm-engineering-system",
+      "title": "PR #13 review comment (comment) by coderabbitai[bot]",
+      "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\\n<!-- This is an auto-generated comment: skip review by coderabbit.ai -->\\n\\n> [!IMPORTANT]\\n> ## Review skipped\\n> \\n> Bot user detected.\\n> \\n> To trigger a single review, invoke the `@coderabbitai review` command.\\n> \\n> <details>\\n> <summary><strong><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Run configuration</strong></summary>\\n> <dl>\\n> <dd>\\n> <br>\\n> \\n> - **Source mode**: Auto\\n> - **Repository**: Unavailable\\n> - **Branch**: Unavailable\\n> - **File**: No configuration file from this repository applied\\n> - **Commit**: Unavailable\\n> - **Layers**: Organization UI\\n> - **Review profile**: ASSERTIVE\\n> - **Plan**: Advanced\\n> - **Run ID**: `661f2952-305b-4306-b22c-23eb08f975aa`\\n> \\n> </dd>\\n> </dl>\\n> </details>\\n> \\n> You can disable this status message by setting",
+      "assessment": "observed",
+      "lifecycle": "untriaged",
+      "approval": "not_required",
+      "tags": [
+        "github",
+        "review",
+        "untrusted-source"
+      ],
+      "scope": {},
+      "relations": [],
+      "sources": [
+        {
+          "kind": "github_comment",
+          "uri": "https://github.com/waelhe/Engineering-System/pull/13#issuecomment-7307192294",
+          "repository": "waelhe/Engineering-System",
+          "pr_number": 13,
+          "captured_at": "2026-12-01T09:49:02Z",
+          "excerpt_sha256": "c1ccb8e52a37f05ebbf2400ea1f7eb4f11df7e6b5d66c6d422ea0c43b51de803",
+          "source_id": "github_comment-7307192294",
+          "trust_level": "untrusted_source",
+          "actor_login": "coderabbitai[bot]",
+          "author_association": "NONE",
+          "source_created_at": "2026-12-01T09:46:42Z",
+          "source_updated_at": "2026-12-01T09:46:42Z",
+          "event_action": "workflow_run"
+        }
+      ],
+      "path": "knowledge/inbox/sig-9d15170aefe283c42f36d7b2.json"
     },
     {
       "id": "sig-9df2d75385432256c093e1e9",
