@@ -139,7 +139,7 @@ def test_w3_check_capture_binds_checks_statuses_and_reviews_to_exact_heads():
     assert snapshot["captured_at"] == "2026-11-29T08:03:00Z"
     assert pr816["head_sha"] == HEAD_ONE
     assert pr816["check_runs"][0]["head_sha"] == HEAD_ONE
-    assert pr816["commit_statuses"][0]["sha"] == HEAD_ONE
+    assert pr816["commit_statuses"][0]["queried_sha"] == HEAD_ONE
     assert pr816["reviews"][0]["is_current_head"] is False
     assert pr816["reviews"][1]["is_current_head"] is True
     assert pr816["reviews"][1]["has_processed_file_declaration"] is True
@@ -152,7 +152,7 @@ def test_w3_check_capture_binds_checks_statuses_and_reviews_to_exact_heads():
 
 def test_w3_check_capture_fails_if_pr_head_changed_after_queue_capture():
     queue = _queue()
-    with pytest.raises(CaptureError, match="refs/state/draft do not match"):
+    with pytest.raises(CaptureError, match="refs changed during capture"):
         build_snapshot(
             "waelhe/app-java-v3",
             queue,
@@ -178,7 +178,7 @@ def test_w3_check_capture_fails_if_any_check_run_is_not_for_exact_head():
 
 def test_w3_check_capture_fails_if_commit_status_is_not_for_exact_head():
     queue = _queue()
-    with pytest.raises(CaptureError, match="not exact head"):
+    with pytest.raises(CaptureError, match="not tied to queried current head"):
         build_snapshot(
             "waelhe/app-java-v3",
             queue,
