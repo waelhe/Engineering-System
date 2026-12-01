@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "sig-533c1d0e9a3a55c2bda05377",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #77 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\\n<!-- This is an auto-generated comment: skip review by coderabbit.ai -->\\n\\n> [!IMPORTANT]\\n> - [ ] <!-- {\\\"checkboxId\\\":\\\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\\\"} --> Trigger review\\n> \\n> This repository does not receive automatic reviews because it has fewer than 10 stars.\\n> \\n> <details>\\n> <summary><strong><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Run configuration</strong></summary>\\n> <dl>\\n> <dd>\\n> <br>\\n> \\n> - **Source mode**: Auto\\n> - **Repository**: [waelhe/Engineering-System](<https://github.com/waelhe/Engineering-System>)\\n> - **Branch**: [fix/readonly-app-scopes-and-partial-governance-audit](<https://github.com/waelhe/Engineering-System/tree/fix%2Freadonly-app-scopes-and-partial-governance-audit>)\\n> - **File**: [.coderabbit.yaml](<https://github.com/wae",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T20:17:59Z",
+  "updated_at": "2026-12-01T20:17:59Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-7324331367",
+  "source_id": "github_comment-7324331367",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-12-01T20:14:56Z",
+  "source_updated_at": "2026-12-01T20:17:57Z",
+  "event_action": "workflow_run",
+  "payload_digest": "6c950cf29e2af7f174064afbf09f38c5974f86ee6ae96b27caa8ac0a3376cae1",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/77#issuecomment-7324331367",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 77,
+      "captured_at": "2026-12-01T20:17:59Z",
+      "excerpt_sha256": "a2db3c107896a84afc2573245c80e6b93f2433c51b8ad10e6d373f51fabbef7f",
+      "source_id": "github_comment-7324331367",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-01T20:14:56Z",
+      "source_updated_at": "2026-12-01T20:17:57Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "relations": []
+}
