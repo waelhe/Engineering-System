@@ -214,6 +214,11 @@ def source_payload(repo: str, project_id: str, pr: dict[str, Any], item: dict[st
 
 def collect_one_pr(repo: str, project_id: str, token: str, number: int,
                    event_action: str) -> dict[str, int]:
+    # NOTE: inside the sweep loop this function runs under per-PR fault
+    # isolation (see main), so a base-repository mismatch on one swept PR only
+    # skips that PR. The explicit --pr-number path resolves before that loop
+    # and still aborts the run: an explicitly requested cross-repository PR is
+    # a caller error, not a listing anomaly.
     pr = api_request("GET", f"/repos/{repo}/pulls/{number}", token)
     if pr.get("base", {}).get("repo", {}).get("full_name", "").lower() != repo.lower():
         raise IntakeError(f"PR #{number} is not based in {repo}")
@@ -348,7 +353,8 @@ def dispatch_intake_validation(
     }
 
 
-def publish_batch(repo: str, token: str, branch: str, base_branch: str) -> dict[str, Any] | None:
+def publish_batch(repo: str, token: str, branch: str, base_branch: str,
+                   failed_prs: list[dict[str, Any]] | None = None) -> dict[str, Any] | None:
     """Publish generated inbox/index data on a fresh branch based on trusted main."""
     stage_generated_paths()
     staged = git("diff", "--cached", "--quiet", check=False)
@@ -376,13 +382,27 @@ def publish_batch(repo: str, token: str, branch: str, base_branch: str) -> dict[
             stage_generated_paths()
     git("commit", "-m", "Capture trusted GitHub review signals")
     git_push(branch, token)
+    body = ("## Automated intake batch\n\n"
+            "Source-linked GitHub reviews/comments are stored as untrusted Signals. "
+            "No Finding, Pattern, Rule or closure is auto-approved.\n\n"
+            "This branch was created from the trusted default branch and contains only "
+            "generated intake data. Review and merge only through normal protections.")
+    if failed_prs:
+        # Report per-PR collection failures to the merging human; error text is
+        # provider-side/API-side messages, redacted defensively and flattened to a
+        # single line so no embedded newline can inject markdown structure.
+        notes = "\n".join(
+            f"- PR #{entry.get('pr')}: "
+            + " ".join(redact_excerpt(str(entry.get('error', '')), maximum=400).split())
+            for entry in failed_prs
+        )
+        body += ("\n\n## Collection notes\n\n"
+                 "Collection of these source PRs did not complete in this round; items "
+                 "collected before the failure may already be present in this batch. "
+                 "The next sweep retries them:\n\n" + notes)
     pr = api_request("POST", f"/repos/{repo}/pulls", token, {
         "title": "Engineering knowledge intake sync", "head": branch, "base": base_branch,
-        "body": ("## Automated intake batch\n\n"
-                 "Source-linked GitHub reviews/comments are stored as untrusted Signals. "
-                 "No Finding, Pattern, Rule or closure is auto-approved.\n\n"
-                 "This branch was created from the trusted default branch and contains only "
-                 "generated intake data. Review and merge only through normal protections."),
+        "body": body,
         "draft": True,
     })
     validation = dispatch_intake_validation(repo, token, pr, branch, base_branch)
@@ -418,18 +438,41 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         branch, base_branch = prepare_branch(repo, token, args.run_id, args.run_attempt)
         totals = {"created": 0, "duplicate": 0, "objects": 0, "prs": 0}
+        failed_prs: list[dict[str, Any]] = []
         for number in numbers:
-            counts = collect_one_pr(repo, args.project_id, token, number, args.event_name)
+            try:
+                counts = collect_one_pr(repo, args.project_id, token, number, args.event_name)
+            except (IntakeError, KnowledgeError) as exc:
+                # Per-PR fault isolation (Goldfish B3): untrusted per-source
+                # content or a per-source API error must not void the whole
+                # round. The failure is recorded, reported in the intake PR
+                # body, and retried by the next scheduled sweep.
+                failed_prs.append({"pr": number, "error": str(exc)})
+                continue
             totals["prs"] += 1
             for key in ("created", "duplicate", "objects"):
                 totals[key] += counts[key]
+        if not totals["prs"]:
+            # Every selected PR failed: a systemic condition. Fail loudly and
+            # publish nothing instead of reporting an empty successful round.
+            print(json.dumps(
+                {"selected_prs": numbers, "failed_prs": failed_prs}, ensure_ascii=False
+            ), file=sys.stderr)
+            return 1
+        # Data-shape validation of the generated branch runs here, from trusted
+        # default-branch code. The full test suite is decoupled from collection
+        # liveness: it runs on the intake PR (required check and dispatched
+        # validation) before any merge, so a code-test failure on main cannot
+        # block signal collection (Goldfish B3).
         run_trusted_python("tools/egm_knowledge.py", "validate")
         run_trusted_python("tools/validate_migration.py")
         run_trusted_python("tools/egm_knowledge.py", "index")
         run_trusted_python("tools/egm_knowledge.py", "validate-receipts")
-        run_trusted_python("-m", "pytest", "-q")
-        published = publish_batch(repo, token, branch, base_branch)
-        print(json.dumps({"selected_prs": numbers, "totals": totals, "publication": published}, ensure_ascii=False))
+        published = publish_batch(repo, token, branch, base_branch, failed_prs)
+        output = {"selected_prs": numbers, "totals": totals, "publication": published}
+        if failed_prs:
+            output["failed_prs"] = failed_prs
+        print(json.dumps(output, ensure_ascii=False))
         return 0
     except (IntakeError, KnowledgeError, OSError, ValueError, subprocess.CalledProcessError, json.JSONDecodeError) as exc:
         print(str(exc), file=sys.stderr)
