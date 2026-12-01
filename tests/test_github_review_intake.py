@@ -671,3 +671,52 @@ def test_cap_deferral_preserves_failed_prs_in_the_run_output(monkeypatch):
     assert result["deferred"] is True
     assert result["reason"] == "open_intake_pr_cap_reached"
     assert not any(args and args[0] in {"commit", "push"} for args in calls)
+
+
+def test_idle_sweep_still_runs_branch_cleanup(monkeypatch, tmp_path, capsys):
+    """CodeRabbit finding: idle sweeps must not leave stale branches untouched."""
+    root = tmp_path / "checkout"
+    root.mkdir(parents=True)
+    event_file = root / "event.json"
+    event_file.write_text("{}", encoding="utf-8")
+    monkeypatch.chdir(root)
+    monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
+    monkeypatch.setenv("GITHUB_TOKEN", "destination-write-token")
+    monkeypatch.setenv("EGM_PROJECT_ID", "sample-project")
+    deleted = []
+
+    def fake_api_pages(path, token):
+        if path == "/repos/owner/repo/git/matching-refs/heads/automation/knowledge-intake-":
+            return [
+                {"ref": "refs/heads/automation/knowledge-intake-1-1"},
+                {"ref": "refs/heads/automation/knowledge-intake-2-1"},
+            ]
+        if path.startswith("/repos/owner/repo/pulls?"):
+            return []  # no open PRs: an idle sweep
+        raise AssertionError(f"unexpected API page: {path}")
+
+    def fake_git_with_token(args, token):
+        if args[:3] == ["push", "origin", "--delete"]:
+            deleted.append(args[3])
+            return None
+        return None
+
+    monkeypatch.setattr(intake, "api_pages", fake_api_pages)
+    monkeypatch.setattr(intake, "git_with_token", fake_git_with_token)
+
+    result = intake.main([
+        "--event-file", str(event_file), "--event-name", "schedule",
+        "--run-id", "12345", "--run-attempt", "1",
+    ])
+
+    assert result == 0
+    output = json.loads(capsys.readouterr().out)
+    assert "No recently updated PRs" in output["message"]
+    assert output["branch_cleanup"]["deleted_branches"] == [
+        "automation/knowledge-intake-1-1",
+        "automation/knowledge-intake-2-1",
+    ]
+    assert deleted == [
+        "refs/heads/automation/knowledge-intake-1-1",
+        "refs/heads/automation/knowledge-intake-2-1",
+    ]

@@ -517,7 +517,17 @@ def main(argv: list[str] | None = None) -> int:
         numbers = resolve_pr_numbers(repo, token, args.event_name, payload,
                                      args.pr_number, args.since_days, args.max_prs)
         if not numbers:
-            print(json.dumps({"message": "No recently updated PRs selected; no changes made."}))
+            # Idle sweep: still run the bounded branch hygiene so stale
+            # automation branches do not survive quiet periods (CodeRabbit finding).
+            idle_branch = f"{INTAKE_BRANCH_PREFIX}{args.run_id}-{args.run_attempt}"
+            try:
+                idle_cleanup = cleanup_intake_branches(repo, token, idle_branch)
+            except IntakeError as exc:
+                idle_cleanup = {"error": str(exc)}
+            print(json.dumps({
+                "message": "No recently updated PRs selected; no changes made.",
+                "branch_cleanup": idle_cleanup,
+            }, ensure_ascii=False))
             return 0
         branch, base_branch = prepare_branch(repo, token, args.run_id, args.run_attempt)
         totals = {"created": 0, "duplicate": 0, "objects": 0, "prs": 0}
@@ -567,6 +577,14 @@ def main(argv: list[str] | None = None) -> int:
         }
         if failed_prs:
             output["failed_prs"] = failed_prs
+        if (
+            isinstance(published, dict)
+            and published.get("reason") == "open_intake_pr_cap_reached"
+        ):
+            # CodeRabbit finding: cap-deferred Signals exist only in this ephemeral
+            # workspace. Once their source PR closes, only a manual dispatch with
+            # that PR number can recover them, so name the affected PRs here.
+            output["unpublished_collected_prs"] = numbers
         print(json.dumps(output, ensure_ascii=False))
         return 0
     except (IntakeError, KnowledgeError, OSError, ValueError, subprocess.CalledProcessError, json.JSONDecodeError) as exc:
