@@ -1,0 +1,35 @@
+{
+  "id": "sig-d0b9a16c05a9c129cea5dd96",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #71 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\\n<!-- This is an auto-generated comment: skip review by coderabbit.ai -->\\n\\n> [!IMPORTANT]\\n> - [ ] <!-- {\\\"checkboxId\\\":\\\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\\\"} --> Trigger review\\n> \\n> This repository does not receive automatic reviews because it has fewer than 10 stars.\\n> \\n> <details>\\n> <summary><strong><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Run configuration</strong></summary>\\n> <dl>\\n> <dd>\\n> <br>\\n> \\n> - **Source mode**: Auto\\n> - **Repository**: [waelhe/Engineering-System](<https://github.com/waelhe/Engineering-System>)\\n> - **Branch**: [fix/goldfish-b6-per-record-index](<https://github.com/waelhe/Engineering-System/tree/fix%2Fgoldfish-b6-per-record-index>)\\n> - **File**: [.coderabbit.yaml](<https://github.com/waelhe/Engineering-System/blob/d167849ebca4",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/71#issuecomment-7319753506",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 71,
+      "captured_at": "2026-12-01T18:00:13Z",
+      "excerpt_sha256": "48f35f712b42fc81b23cc1706bad0f25bda56aac14c19173721e28346a98d516",
+      "source_id": "github_comment-7319753506",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-01T17:43:37Z",
+      "source_updated_at": "2026-12-01T17:59:42Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "path": "knowledge/inbox/sig-d0b9a16c05a9c129cea5dd96.json"
+}
