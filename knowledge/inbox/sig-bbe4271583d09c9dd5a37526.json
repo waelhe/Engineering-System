@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-bbe4271583d09c9dd5a37526",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #62 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Major** · **Data Integrity & Integration** · **Heavy lift**\\n\\n**Deferred review Signals are lost if their source PR closes first.**\\n\\nWhen `publish_batch` defers with `open_intake_pr_cap_reached`, the new Signal files are never committed or pushed. They exist only in the job's checkout. The collector workflows do not upload them as artifacts, and each run starts from a fresh default-branch checkout.\\n\\nLater runs cannot recover them automatically. Scheduled and `workflow_dispatch` sweeps select only open PRs updated within `since_days`. A `workflow_run` run selects only the PRs from its own capture run. After a source PR closes, no automatic run re-reads it, so its deferred review is never written to the knowledge store. Only a manual dispatch with that PR number recovers it, and the deferral output does not list the dropped PR numbers.\\n\\nBefore this change, every run with staged changes was published, so this loss is new. Choose how defe",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T17:18:27Z",
+  "updated_at": "2026-12-01T17:18:27Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4757987381",
+  "source_id": "github_comment-4757987381",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-12-01T17:13:44Z",
+  "source_updated_at": "2026-12-01T17:13:45Z",
+  "event_action": "workflow_run",
+  "payload_digest": "e8ef4b5c756a66379f8b84e9950327d5d4c4d6126ef7ebcf0e38b1da389437ba",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/62#discussion_r4757987381",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 62,
+      "commit_sha": "dd8087dfb678b08f2896fdf0189259e158648a7f",
+      "captured_at": "2026-12-01T17:18:27Z",
+      "excerpt_sha256": "ea49a1089a364a4d134c96e1b2f32f5c569521636120a9ac23335891f8665b72",
+      "source_id": "github_comment-4757987381",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-01T17:13:44Z",
+      "source_updated_at": "2026-12-01T17:13:45Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "relations": []
+}
