@@ -68,3 +68,21 @@ def test_repository_governance_audit_runs_sink_only_without_external_app():
     assert "python tools/audit_repository_governance.py --config registry/peos/repository-governance.json --sink-only" in workflow
     assert "EGM_SOURCE_GITHUB_TOKEN" in workflow
     assert "permission-metadata: read" in workflow
+
+
+
+def test_read_only_review_app_manifest_covers_all_workflows_without_write_permissions():
+    import json
+
+    manifest_path = ROOT / "docs" / "operations" / "egm-review-app-manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+    assert manifest["default_permissions"] == {
+        "contents": "read",
+        "pull_requests": "read",
+        "issues": "read",
+        "checks": "read",
+        "statuses": "read",
+    }
+    assert manifest["hook_attributes"]["active"] is False
+    assert manifest["public"] is False
