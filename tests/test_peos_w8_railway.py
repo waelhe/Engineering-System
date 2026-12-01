@@ -31,42 +31,82 @@ def _snapshot() -> dict:
 
 
 def test_current_railway_recheck_is_valid_and_does_not_claim_recovery():
+    payload = _snapshot()
+    assert payload["service"]["state"] == "online"
+    assert payload["recovery_proven"] is False
     assert validate_w8_railway_status(ROOT) == []
 
 
 def test_offline_zero_metrics_are_not_accepted_as_health_proof(tmp_path):
     payload = _snapshot()
-    payload["metrics"]["interpretation"] = "All metrics are zero, so the service is healthy."
+    payload["service"].update({
+        "state": "offline",
+        "status_text": "Offline",
+        "has_issues": True,
+        "active_deployments": [],
+        "replica_status": None,
+    })
+    payload["latest_deployment"]["status"] = "REMOVED"
+    payload["latest_deployment"]["id"] = "old-removed-deployment"
+    payload["metrics"] = {
+        "sample_count_per_series": 4,
+        "series": [
+            {"measurement": name, "current": 0, "average": 0, "min": 0, "max": 0, "sample_count": 4}
+            for name in ("CPU_USAGE", "CPU_LIMIT", "MEMORY_USAGE_GB", "MEMORY_LIMIT_GB")
+        ],
+        "interpretation": "All metric values are zero, so the service is healthy.",
+    }
     errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
     assert any("not proof of health" in error for error in errors)
 
 
 def test_removed_deployment_cannot_be_described_as_running(tmp_path):
     payload = _snapshot()
-    payload["service"]["state"] = "online"
+    payload["latest_deployment"]["status"] = "REMOVED"
     errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
     assert any("REMOVED latest deployment" in error for error in errors)
 
 
 def test_offline_service_cannot_have_an_active_deployment(tmp_path):
     payload = _snapshot()
-    payload["service"]["active_deployments"] = [{"id": "deployment"}]
+    payload["service"].update({
+        "state": "offline",
+        "status_text": "Offline",
+        "has_issues": True,
+        "replica_status": None,
+    })
     errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
-    assert any("must not be represented with an active deployment" in error for error in errors)
+    assert any("Offline service must not be represented with an active deployment" in error for error in errors)
 
 
 def test_historical_database_error_cannot_be_claimed_as_a_fresh_probe(tmp_path):
     payload = _snapshot()
-    payload["database_evidence"]["interpretation"] = "This is a current database probe."
+    payload["database_evidence"]["interpretation"] = "This historical message is a current database probe."
     errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
-    assert any("not be presented as a fresh probe" in error for error in errors)
+    assert any("Historical database error" in error for error in errors)
 
 
 def test_recovery_requires_online_successful_deployment_and_live_database_probe(tmp_path):
     payload = _snapshot()
     payload["recovery_proven"] = True
     errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
-    assert any("cannot be proven" in error for error in errors)
+    assert any("Recovery cannot be proven without" in error for error in errors)
+    assert any("W8 recovery requires" in error for error in errors)
+
+
+def test_database_probe_and_http_200_are_both_required_for_recovery(tmp_path):
+    payload = _snapshot()
+    payload["database_evidence"]["live_connection_probe_performed"] = True
+    payload["recovery_proven"] = True
+    errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
+    assert any("Recovery cannot be proven without" in error for error in errors)
+
+
+def test_zero_metric_samples_are_not_a_capacity_observation(tmp_path):
+    payload = _snapshot()
+    payload["metrics"]["interpretation"] = "The provider returned zero values; no capacity is inferred."
+    errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
+    assert any("not queried" in error for error in errors)
 
 
 def test_snapshot_rejects_secret_shaped_fields(tmp_path):
@@ -76,8 +116,8 @@ def test_snapshot_rejects_secret_shaped_fields(tmp_path):
     assert any("secret-bearing fields" in error for error in errors)
 
 
-def test_latest_deployment_sha_remains_bound_to_the_failed_backend_revision(tmp_path):
+def test_latest_deployment_sha_is_bound_to_deployed_sha(tmp_path):
     payload = _snapshot()
     payload["latest_deployment"]["commit_sha"] = "a" * 40
     errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
-    assert any("commit_sha" in error for error in errors)
+    assert any("deployed commit SHA" in error for error in errors)
