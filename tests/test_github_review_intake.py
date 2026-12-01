@@ -354,3 +354,189 @@ def test_git_push_scopes_token_to_temporary_askpass_environment(monkeypatch):
     assert captured["command"] == ["git", "push", "--set-upstream", "origin", "automation/knowledge-intake-9-1"]
     assert "GITHUB_TOKEN" not in captured["environment"]
     assert not captured["askpass"].exists()
+
+
+def _open_automation_pr(number, branch):
+    return {
+        "number": number,
+        "draft": True,
+        "base": {"ref": "main", "repo": {"full_name": "owner/repo"}},
+        "head": {"ref": branch, "repo": {"full_name": "owner/repo"}},
+    }
+
+
+def test_publish_batch_defers_when_open_intake_pr_cap_is_reached(monkeypatch):
+    """Goldfish B7: no new intake PR is created once the cap is reached."""
+    calls = []
+
+    def fake_git(*args, **kwargs):
+        calls.append(args)
+        if args[:3] == ("diff", "--cached", "--quiet"):
+            return subprocess.CompletedProcess(args, 1, stdout="", stderr="")
+        if args[:3] == ("diff", "--cached", "--name-only"):
+            return subprocess.CompletedProcess(
+                args, 0, stdout="knowledge/inbox/sig-fresh-snapshot.json\0", stderr=""
+            )
+        return subprocess.CompletedProcess(args, 0, stdout="", stderr="")
+
+    open_prs = [
+        _open_automation_pr(30 + i, f"automation/knowledge-intake-{100 + i}-1")
+        for i in range(intake.MAX_OPEN_INTAKE_PRS)
+    ]
+
+    def fake_api_pages(path, token):
+        if path.startswith("/repos/owner/repo/pulls?"):
+            return open_prs
+        if path.startswith("/repos/owner/repo/pulls/") and path.endswith("/files"):
+            return []
+        raise AssertionError(f"unexpected API page: {path}")
+
+    monkeypatch.setattr(intake, "git", fake_git)
+    monkeypatch.setattr(intake, "api_pages", fake_api_pages)
+
+    result = intake.publish_batch(
+        "owner/repo", "token", "automation/knowledge-intake-999-1", "main"
+    )
+
+    assert result["deferred"] is True
+    assert result["reason"] == "open_intake_pr_cap_reached"
+    assert result["open_intake_pr_count"] == intake.MAX_OPEN_INTAKE_PRS
+    assert not any(args and args[0] in {"commit", "push"} for args in calls)
+
+
+def test_publish_batch_publishes_below_the_open_intake_pr_cap(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "knowledge" / "inbox").mkdir(parents=True)
+    (tmp_path / "knowledge/inbox/sig-fresh.json").write_text("{}", encoding="utf-8")
+
+    def fake_git(*args, **kwargs):
+        if args[:3] == ("diff", "--cached", "--quiet"):
+            return subprocess.CompletedProcess(args, 1, stdout="", stderr="")
+        if args[:3] == ("diff", "--cached", "--name-only"):
+            return subprocess.CompletedProcess(
+                args, 0, stdout="knowledge/inbox/sig-fresh.json\0", stderr=""
+            )
+        return subprocess.CompletedProcess(args, 0, stdout="", stderr="")
+
+    open_prs = [
+        _open_automation_pr(30 + i, f"automation/knowledge-intake-{100 + i}-1")
+        for i in range(intake.MAX_OPEN_INTAKE_PRS - 1)
+    ]
+
+    def fake_api_pages(path, token):
+        if path.startswith("/repos/owner/repo/pulls?"):
+            return open_prs
+        if path.startswith("/repos/owner/repo/pulls/") and path.endswith("/files"):
+            return []
+        raise AssertionError(f"unexpected API page: {path}")
+
+    pushed = []
+    monkeypatch.setattr(intake, "git", fake_git)
+    monkeypatch.setattr(intake, "api_pages", fake_api_pages)
+    monkeypatch.setattr(intake, "run_trusted_python", lambda *args: None)
+    monkeypatch.setattr(intake, "git_push", lambda branch, token: pushed.append(branch))
+    def fake_api_request(method, path, token, payload=None):
+        if method == "POST" and path == "/repos/owner/repo/pulls":
+            return {
+                "number": 99, "html_url": "https://github.com/owner/repo/pull/99",
+                "head": {"ref": payload["head"], "sha": "c" * 40},
+                "base": {"ref": payload["base"]},
+            }
+        if method == "POST" and path.endswith(
+            "/actions/workflows/knowledge-validation.yml/dispatches"
+        ):
+            return None
+        raise AssertionError(f"unexpected API request: {method} {path}")
+
+    monkeypatch.setattr(intake, "api_request", fake_api_request)
+
+    result = intake.publish_batch(
+        "owner/repo", "token", "automation/knowledge-intake-999-1", "main"
+    )
+
+    assert result["number"] == 99
+    assert pushed == ["automation/knowledge-intake-999-1"]
+
+
+def test_cleanup_deletes_only_stale_automation_branches(monkeypatch):
+    """Goldfish B7: merged/closed/orphan automation branches go; open heads stay."""
+    matching_refs = [
+        {"ref": "refs/heads/automation/knowledge-intake-1-1"},
+        {"ref": "refs/heads/automation/knowledge-intake-2-1"},
+        {"ref": "refs/heads/automation/knowledge-intake-3-1"},
+        {"ref": "refs/heads/automation/knowledge-intake-4-1"},
+    ]
+    open_prs = [
+        _open_automation_pr(41, "automation/knowledge-intake-1-1"),
+        {"number": 42, "head": {"ref": "feature/unrelated", "repo": {"full_name": "owner/repo"}}},
+    ]
+
+    def fake_api_pages(path, token):
+        if path == "/repos/owner/repo/git/matching-refs/heads/automation/knowledge-intake-":
+            return matching_refs
+        if path.startswith("/repos/owner/repo/pulls?"):
+            return open_prs
+        raise AssertionError(f"unexpected API page: {path}")
+
+    deletions = []
+
+    def fake_git_with_token(args, token):
+        if args[:3] == ["push", "origin", "--delete"]:
+            deletions.append(args[3])
+            return None
+        raise AssertionError(f"unexpected git call: {args}")
+
+    monkeypatch.setattr(intake, "api_pages", fake_api_pages)
+    monkeypatch.setattr(intake, "git_with_token", fake_git_with_token)
+
+    result = intake.cleanup_intake_branches(
+        "owner/repo", "token", "automation/knowledge-intake-2-1"
+    )
+
+    # -1-1 is an open PR head (protected); -2-1 is the current run's branch;
+    # -3-1 and -4-1 are stale (merged/closed/orphan) and get deleted.
+    assert result["deleted_branches"] == [
+        "automation/knowledge-intake-3-1",
+        "automation/knowledge-intake-4-1",
+    ]
+    assert result["automation_branches_seen"] == 4
+    assert result["protected_open_heads"] == 1
+    assert result["deletions_remaining"] == 0
+    assert result["failed_deletions"] == []
+    assert deletions == [
+        "refs/heads/automation/knowledge-intake-3-1",
+        "refs/heads/automation/knowledge-intake-4-1",
+    ]
+
+
+def test_cleanup_is_bounded_and_reports_failed_deletions(monkeypatch):
+    matching_refs = [
+        {"ref": f"refs/heads/automation/knowledge-intake-{i}-1"} for i in range(15)
+    ]
+
+    def fake_api_pages(path, token):
+        if path == "/repos/owner/repo/git/matching-refs/heads/automation/knowledge-intake-":
+            return matching_refs
+        if path.startswith("/repos/owner/repo/pulls?"):
+            return []
+        raise AssertionError(f"unexpected API page: {path}")
+
+    def fake_git_with_token(args, token):
+        if args[:3] == ["push", "origin", "--delete"]:
+            if args[3].endswith("-3-1"):
+                raise intake.IntakeError("remote ref does not exist")
+            return None
+        raise AssertionError(f"unexpected git call: {args}")
+
+    monkeypatch.setattr(intake, "api_pages", fake_api_pages)
+    monkeypatch.setattr(intake, "git_with_token", fake_git_with_token)
+
+    result = intake.cleanup_intake_branches(
+        "owner/repo", "token", "automation/knowledge-intake-99-1"
+    )
+
+    assert len(result["deleted_branches"]) == intake.MAX_BRANCH_DELETIONS_PER_RUN - 1
+    assert result["deletions_remaining"] == 15 - intake.MAX_BRANCH_DELETIONS_PER_RUN
+    assert [item["branch"] for item in result["failed_deletions"]] == [
+        "automation/knowledge-intake-3-1"
+    ]

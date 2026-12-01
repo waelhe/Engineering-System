@@ -12,6 +12,12 @@ API = "https://api.github.com"
 API_VERSION = "2022-11-28"
 CAPTURE_WORKFLOW = "Review Signal Capture"
 MAX_SOURCE_BODY = 250_000
+INTAKE_BRANCH_PREFIX = "automation/knowledge-intake-"
+# Goldfish B7: bound the automation channel. Publication defers while this many
+# automation intake PRs are already open, and each run deletes at most this many
+# stale automation branches.
+MAX_OPEN_INTAKE_PRS = 5
+MAX_BRANCH_DELETIONS_PER_RUN = 10
 
 class IntakeError(Exception):
     pass
@@ -250,9 +256,72 @@ def prepare_branch(repo: str, token: str, run_id: str, run_attempt: str) -> tupl
     git_with_token(["fetch", "origin", base_branch, "--no-tags"], token)
     git("config", "user.name", "EGM Knowledge Intake Bot")
     git("config", "user.email", "egm-knowledge-intake@users.noreply.github.com")
-    branch = f"automation/knowledge-intake-{run_id}-{run_attempt}"
+    branch = f"{INTAKE_BRANCH_PREFIX}{run_id}-{run_attempt}"
     git("checkout", "-B", branch, f"refs/remotes/origin/{base_branch}")
     return branch, base_branch
+
+def open_intake_pulls(repo: str, token: str) -> list[dict[str, Any]]:
+    """Open PRs whose head is a collector automation branch in this repository."""
+    pulls = api_pages(
+        f"/repos/{repo}/pulls?state=open&sort=created&direction=desc",
+        token,
+    )
+    selected: list[dict[str, Any]] = []
+    for pull in pulls:
+        head = pull.get("head") or {}
+        if not str(head.get("ref") or "").startswith(INTAKE_BRANCH_PREFIX):
+            continue
+        if (head.get("repo") or {}).get("full_name", "").lower() != repo.lower():
+            continue
+        if isinstance(pull.get("number"), int):
+            selected.append(pull)
+    return selected
+
+
+def cleanup_intake_branches(repo: str, token: str, current_branch: str) -> dict[str, Any]:
+    """Delete remote automation intake branches that no open PR still needs.
+
+    Goldfish B7: the automation/knowledge-intake- namespace is owned by this
+    collector. Branches whose PR is merged or closed (or that never got a PR)
+    are disposable. The current run's branch and the head of every open PR are
+    always protected; deletions are bounded per run and reported.
+    """
+    refs = api_pages(f"/repos/{repo}/git/matching-refs/heads/{INTAKE_BRANCH_PREFIX}", token)
+    branch_names = [
+        str(ref.get("ref", ""))[len("refs/heads/"):] for ref in refs
+        if str(ref.get("ref", "")).startswith(f"refs/heads/{INTAKE_BRANCH_PREFIX}")
+    ]
+    protected: set[str] = {current_branch}
+    for pull in api_pages(
+        f"/repos/{repo}/pulls?state=open&sort=created&direction=desc", token
+    ):
+        head = pull.get("head") or {}
+        if (head.get("repo") or {}).get("full_name", "").lower() != repo.lower():
+            continue
+        head_ref = head.get("ref")
+        if isinstance(head_ref, str) and head_ref:
+            protected.add(head_ref)
+    stale = sorted(
+        name for name in set(branch_names)
+        if name != current_branch and name not in protected
+    )
+    deleted: list[str] = []
+    failed: list[dict[str, str]] = []
+    for name in stale[:MAX_BRANCH_DELETIONS_PER_RUN]:
+        try:
+            git_with_token(["push", "origin", "--delete", f"refs/heads/{name}"], token)
+            deleted.append(name)
+        except IntakeError as exc:
+            # A branch may already be gone (concurrent run); record and continue.
+            failed.append({"branch": name, "error": str(exc)})
+    return {
+        "automation_branches_seen": len(set(branch_names)),
+        "deleted_branches": deleted,
+        "protected_open_heads": len(set(branch_names) & protected - {current_branch}),
+        "deletions_remaining": max(0, len(stale) - MAX_BRANCH_DELETIONS_PER_RUN),
+        "failed_deletions": failed,
+    }
+
 
 def pending_intake_signal_paths(repo: str, token: str, base_branch: str) -> set[str]:
     """Return Signal paths already present in qualifying open, trusted intake PRs.
@@ -273,7 +342,7 @@ def pending_intake_signal_paths(repo: str, token: str, base_branch: str) -> set[
             continue
         if (base.get("repo") or {}).get("full_name", "").lower() != repo.lower():
             continue
-        if not str(head.get("ref") or "").startswith("automation/knowledge-intake-"):
+        if not str(head.get("ref") or "").startswith(INTAKE_BRANCH_PREFIX):
             continue
         if (head.get("repo") or {}).get("full_name", "").lower() != repo.lower():
             continue
@@ -380,6 +449,15 @@ def publish_batch(repo: str, token: str, branch: str, base_branch: str,
                 Path(path).unlink(missing_ok=True)
             run_trusted_python("tools/egm_knowledge.py", "index")
             stage_generated_paths()
+    # Goldfish B7: bound the open-PR channel before creating another one.
+    open_intake_prs = open_intake_pulls(repo, token)
+    if len(open_intake_prs) >= MAX_OPEN_INTAKE_PRS:
+        return {
+            "deferred": True,
+            "reason": "open_intake_pr_cap_reached",
+            "open_intake_pr_count": len(open_intake_prs),
+            "open_intake_pr_numbers": [pull["number"] for pull in open_intake_prs],
+        }
     git("commit", "-m", "Capture trusted GitHub review signals")
     git_push(branch, token)
     body = ("## Automated intake batch\n\n"
@@ -469,7 +547,13 @@ def main(argv: list[str] | None = None) -> int:
         run_trusted_python("tools/egm_knowledge.py", "index")
         run_trusted_python("tools/egm_knowledge.py", "validate-receipts")
         published = publish_batch(repo, token, branch, base_branch, failed_prs)
-        output = {"selected_prs": numbers, "totals": totals, "publication": published}
+        cleanup = cleanup_intake_branches(repo, token, branch)
+        output = {
+            "selected_prs": numbers,
+            "totals": totals,
+            "publication": published,
+            "branch_cleanup": cleanup,
+        }
         if failed_prs:
             output["failed_prs"] = failed_prs
         print(json.dumps(output, ensure_ascii=False))
