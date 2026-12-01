@@ -138,7 +138,7 @@ database error. No production mutation is claimed or performed from here.
 |---|---|
 | B9 percent-encoded branch proofs | **Closed** — Engineering-System #44 (squash `87d5abf`), CodeRabbit completed with no actionable comments. |
 | B10 intake-limit doc/code drift | **Closed** — Engineering-System #46 (squash `df3c93c`). CodeRabbit was rate-limited at review time (free tier); docs-only change, self-reviewed, `validate` green. |
-| B3 collector fault isolation | Queued — needs its own review cycle (trusted-collector behavior change). |
+| B3 collector fault isolation | **Closed** — per-PR fault isolation in `tools/github_review_intake.py` (recorded `failed_prs`, PR-body "Collection notes", loud all-failed exit); full pytest suite decoupled from collection and kept on the intake PR merge gate. |
 | B4 promotion-gate validators | **Closed** — promotion-gate validators in `tools/egm_knowledge.py` + schema scope requirement for approved rules; gates fire only on claimed promotions. |
 | B5 retention/tombstones | Owner decision — see D4 above. |
 | B6 index-conflict structural fix | Queued — needs design review (per-record index files). |
