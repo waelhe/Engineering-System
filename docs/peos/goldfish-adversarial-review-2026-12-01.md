@@ -91,6 +91,21 @@ Per the charter, related defects outside this PR's boundary are recorded and rep
 
 Closure update 2026-12-01 (later session): B9 closed by PR #44 (squash `87d5abf`) and B10 closed by PR #46 (squash `df3c93c`); the D2 owner-gated ruleset for `marketplace-admin` was executed with the paths-filter hazard removed first. Current status of every item: `docs/peos/owner-decision-brief-2026-12-01.md`.
 
+Closure update 2026-12-01 (B3 session): a fresh-context design-critic review of the B3
+change (per this policy's harness-isolation clause) returned **sound-with-findings**. Its
+adjudication: the Collection-notes wording no longer claims failed PRs are absent (partial
+collection before a failure is possible and now stated); note text is secret-redacted and
+flattened to a single line so no embedded newline can inject markdown; the trust-boundary
+doc now states that the PR-body note appears only when an intake PR is created (duplicates-only
+and deferred rounds carry the failure report in the run output only) and records the
+residual risk that a deterministically failing source PR (over the 100-page pagination
+limit) stays invisible behind green rounds with no escalation mechanism — an owner decision;
+the deliberate sweep-vs-explicit-mode asymmetry of the base-repository check is documented
+in code; tests added for KnowledgeError isolation, OSError non-isolation, note redaction
+and flattening, and failed_prs reporting on duplicates-only rounds. The ruleset's required
+`validate` check (strict) was live-verified, confirming the decoupled pytest still gates
+merges.
+
 ## Owner-gated items (not bypassed)
 
 - Cross-repository review intake and the scheduled governance audit remain disabled until the read-only source GitHub App is installed and `EGM_REVIEW_APP_CLIENT_ID`/`EGM_REVIEW_APP_PRIVATE_KEY` are configured.

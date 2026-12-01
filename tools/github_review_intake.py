@@ -214,6 +214,11 @@ def source_payload(repo: str, project_id: str, pr: dict[str, Any], item: dict[st
 
 def collect_one_pr(repo: str, project_id: str, token: str, number: int,
                    event_action: str) -> dict[str, int]:
+    # NOTE: inside the sweep loop this function runs under per-PR fault
+    # isolation (see main), so a base-repository mismatch on one swept PR only
+    # skips that PR. The explicit --pr-number path resolves before that loop
+    # and still aborts the run: an explicitly requested cross-repository PR is
+    # a caller error, not a listing anomaly.
     pr = api_request("GET", f"/repos/{repo}/pulls/{number}", token)
     if pr.get("base", {}).get("repo", {}).get("full_name", "").lower() != repo.lower():
         raise IntakeError(f"PR #{number} is not based in {repo}")
@@ -384,15 +389,17 @@ def publish_batch(repo: str, token: str, branch: str, base_branch: str,
             "generated intake data. Review and merge only through normal protections.")
     if failed_prs:
         # Report per-PR collection failures to the merging human; error text is
-        # provider-side/API-side messages, redacted defensively before display.
+        # provider-side/API-side messages, redacted defensively and flattened to a
+        # single line so no embedded newline can inject markdown structure.
         notes = "\n".join(
             f"- PR #{entry.get('pr')}: "
-            f"{redact_excerpt(str(entry.get('error', '')), maximum=400)}"
+            + " ".join(redact_excerpt(str(entry.get('error', '')), maximum=400).split())
             for entry in failed_prs
         )
         body += ("\n\n## Collection notes\n\n"
-                 "These source PRs could not be collected in this round and are absent "
-                 "here; the next sweep retries them:\n\n" + notes)
+                 "Collection of these source PRs did not complete in this round; items "
+                 "collected before the failure may already be present in this batch. "
+                 "The next sweep retries them:\n\n" + notes)
     pr = api_request("POST", f"/repos/{repo}/pulls", token, {
         "title": "Engineering knowledge intake sync", "head": branch, "base": base_branch,
         "body": body,

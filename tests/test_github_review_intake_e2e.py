@@ -206,9 +206,9 @@ def _collector_scenario(tmp_path, monkeypatch, open_prs, reviews_by_pr, failing_
     raises a provider-style IntakeError.
     """
     root = tmp_path / "checkout"
-    (root / "knowledge" / "projects").mkdir(parents=True)
+    (root / "knowledge" / "projects").mkdir(parents=True, exist_ok=True)
     schemas = root / "schemas"
-    schemas.mkdir()
+    schemas.mkdir(exist_ok=True)
     for name in (
         "knowledge-record.schema.json",
         "project-profile.schema.json",
@@ -385,3 +385,161 @@ def test_collector_fails_loudly_when_every_selected_pr_fails(tmp_path, monkeypat
     assert [entry["pr"] for entry in report["failed_prs"]] == [8]
     assert not observations["pushed"]
     assert not observations["pr_payloads"]
+
+def test_collection_notes_are_redacted_and_flattened(tmp_path, monkeypatch):
+    """Goldfish B3 review hardening: no secret or newline survives into the PR body."""
+    now = datetime.now(timezone.utc).isoformat()
+    open_prs = [
+        {"number": 7, "updated_at": now,
+         "base": {"ref": "main", "repo": {"full_name": "owner/repo"}},
+         "head": {"ref": "feature/7", "sha": "a" * 40}},
+        {"number": 8, "updated_at": now,
+         "base": {"ref": "main", "repo": {"full_name": "owner/repo"}},
+         "head": {"ref": "feature/8", "sha": "b" * 40}},
+    ]
+    review = {
+        "id": 501, "state": "APPROVED", "body": "One review.",
+        "html_url": "https://github.com/owner/repo/pull/7#pullrequestreview-501",
+        "user": {"login": "reviewer"}, "author_association": "MEMBER",
+        "submitted_at": now, "created_at": now, "updated_at": now,
+        "commit_id": "a" * 40,
+    }
+    event_file, observations = _collector_scenario(
+        tmp_path, monkeypatch, open_prs, {7: [review]},
+    )
+    original_request = intake.api_request
+
+    # Built by concatenation so no literal credential ever appears in source.
+    fake_token = "ghp" + "_" + "a1b2c3d4e5f6g7h8i9j0k1l2"
+
+    def failing_detail(method, path, token, payload=None):
+        if method == "GET" and path == "/repos/owner/repo/pulls/8":
+            raise intake.IntakeError(
+                "GitHub API GET /repos/owner/repo/pulls/8 returned HTTP 418: "
+                "detail with " + fake_token + " and\na newline\nand more text"
+            )
+        return original_request(method, path, token, payload)
+
+    monkeypatch.setattr(intake, "api_request", failing_detail)
+
+    result = intake.main([
+        "--event-file", str(event_file),
+        "--event-name", "workflow_dispatch",
+        "--run-id", "12345",
+        "--run-attempt", "1",
+    ])
+
+    assert result == 0
+    body = observations["pr_payloads"][0]["body"]
+    assert "Collection notes" in body
+    assert "ghp_" not in body
+    assert "[REDACTED_GITHUB_TOKEN]" in body
+    assert "did not complete" in body
+    note_line = next(line for line in body.splitlines() if line.startswith("- PR #8:"))
+    assert "newline" in note_line  # content survives, flattened to one line
+
+
+def test_knowledge_error_from_one_pr_is_isolated_and_oserror_aborts(tmp_path, monkeypatch, capsys):
+    """Goldfish B3 review: the isolated exception set is exactly (IntakeError, KnowledgeError)."""
+    now = datetime.now(timezone.utc).isoformat()
+    open_prs = [
+        {"number": 7, "updated_at": now,
+         "base": {"ref": "main", "repo": {"full_name": "owner/repo"}},
+         "head": {"ref": "feature/7", "sha": "a" * 40}},
+        {"number": 8, "updated_at": now,
+         "base": {"ref": "main", "repo": {"full_name": "owner/repo"}},
+         "head": {"ref": "feature/8", "sha": "b" * 40}},
+    ]
+    review = {
+        "id": 501, "state": "APPROVED", "body": "One review.",
+        "html_url": "https://github.com/owner/repo/pull/7#pullrequestreview-501",
+        "user": {"login": "reviewer"}, "author_association": "MEMBER",
+        "submitted_at": now, "created_at": now, "updated_at": now,
+        "commit_id": "a" * 40,
+    }
+
+    # Scenario A: a KnowledgeError on PR 8 isolates per PR; PR 7 still publishes.
+    event_file, observations = _collector_scenario(
+        tmp_path, monkeypatch, open_prs, {7: [review]},
+    )
+    original_request = intake.api_request
+
+    def knowledge_error_detail(method, path, token, payload=None):
+        if method == "GET" and path == "/repos/owner/repo/pulls/8":
+            raise knowledge.KnowledgeError("missing non-empty intake fields: body")
+        return original_request(method, path, token, payload)
+
+    monkeypatch.setattr(intake, "api_request", knowledge_error_detail)
+    result = intake.main([
+        "--event-file", str(event_file), "--event-name", "workflow_dispatch",
+        "--run-id", "12345", "--run-attempt", "1",
+    ])
+    assert result == 0
+    output = json.loads(capsys.readouterr().out)
+    assert output["totals"]["prs"] == 1
+    assert [entry["pr"] for entry in output["failed_prs"]] == [8]
+
+    # Scenario B: an OSError inside collection is NOT isolated; the run aborts.
+    event_file, observations = _collector_scenario(
+        tmp_path, monkeypatch, open_prs, {7: [review]},
+    )
+
+    def oserror_detail(method, path, token, payload=None):
+        if method == "GET" and path == "/repos/owner/repo/pulls/7":
+            raise OSError("simulated trusted-side I/O failure")
+        return original_request(method, path, token, payload)
+
+    monkeypatch.setattr(intake, "api_request", oserror_detail)
+    result = intake.main([
+        "--event-file", str(event_file), "--event-name", "workflow_dispatch",
+        "--run-id", "12345", "--run-attempt", "1",
+    ])
+    assert result == 1
+    assert not observations["pushed"]
+
+
+def test_failed_prs_are_reported_when_nothing_is_publishable(tmp_path, monkeypatch, capsys):
+    """Goldfish B3 review: duplicates-only rounds still report failed_prs in the output."""
+    now = datetime.now(timezone.utc).isoformat()
+    open_prs = [
+        {"number": 7, "updated_at": now,
+         "base": {"ref": "main", "repo": {"full_name": "owner/repo"}},
+         "head": {"ref": "feature/7", "sha": "a" * 40}},
+        {"number": 8, "updated_at": now,
+         "base": {"ref": "main", "repo": {"full_name": "owner/repo"}},
+         "head": {"ref": "feature/8", "sha": "b" * 40}},
+    ]
+    review = {
+        "id": 501, "state": "APPROVED", "body": "One review.",
+        "html_url": "https://github.com/owner/repo/pull/7#pullrequestreview-501",
+        "user": {"login": "reviewer"}, "author_association": "MEMBER",
+        "submitted_at": now, "created_at": now, "updated_at": now,
+        "commit_id": "a" * 40,
+    }
+    event_file, observations = _collector_scenario(
+        tmp_path, monkeypatch, open_prs, {7: [review]}, failing_prs=(8,),
+    )
+    monkeypatch.setattr(
+        intake, "receive_signal",
+        lambda payload: ("duplicate", Path("knowledge/inbox/duplicate.json")),
+    )
+    original_git = intake.git
+
+    def no_staged_changes(*args, check=True):
+        if args[:3] == ("diff", "--cached", "--quiet"):
+            return subprocess.CompletedProcess(args, 0, stdout="", stderr="")
+        return original_git(*args, check=check)
+
+    monkeypatch.setattr(intake, "git", no_staged_changes)
+
+    result = intake.main([
+        "--event-file", str(event_file), "--event-name", "workflow_dispatch",
+        "--run-id", "12345", "--run-attempt", "1",
+    ])
+
+    assert result == 0
+    output = json.loads(capsys.readouterr().out)
+    assert output["publication"] is None
+    assert [entry["pr"] for entry in output["failed_prs"]] == [8]
+    assert not observations["pushed"], "duplicates-only rounds publish nothing"
+
