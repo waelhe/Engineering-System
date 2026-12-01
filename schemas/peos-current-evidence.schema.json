@@ -1,0 +1,675 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PEOS current evidence snapshot",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "snapshot_date",
+    "sources",
+    "records",
+    "anomalies",
+    "assessment"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "enum": [
+        "w5_backend_commerce_snapshot",
+        "w6_client_delivery_snapshot",
+        "w7_operations_snapshot",
+        "w3_pr_queue_snapshot",
+        "w3_pr_check_snapshot"
+      ]
+    },
+    "snapshot_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "system",
+          "capture_method"
+        ],
+        "properties": {
+          "system": {
+            "type": "string",
+            "minLength": 1
+          },
+          "repository": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "commit_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capture_method": {
+            "type": "string",
+            "minLength": 10
+          }
+        },
+        "additionalProperties": true,
+        "anyOf": [
+          {
+            "required": [
+              "repository"
+            ]
+          },
+          {
+            "required": [
+              "reference"
+            ]
+          }
+        ]
+      }
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "assessment"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 4
+          },
+          "assessment": {
+            "type": "string",
+            "minLength": 10
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "anomalies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assessment": {
+      "type": "string",
+      "minLength": 20
+    }
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "w3_pr_queue_snapshot"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "open_pr_count",
+          "special_rules"
+        ],
+        "properties": {
+          "open_pr_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "records": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "pr_number",
+                "base_branch",
+                "base_sha",
+                "head_sha",
+                "base_relation",
+                "category",
+                "merge_policy",
+                "assessment"
+              ],
+              "properties": {
+                "pr_number": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "base_branch": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "base_sha": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                },
+                "head_sha": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                },
+                "base_relation": {
+                  "enum": [
+                    "base_matches_current_main",
+                    "base_behind_current_main",
+                    "base_diverged_from_current_main",
+                    "base_ahead_of_current_main",
+                    "non_main_base_requires_adjudication",
+                    "stacked_base_behind_candidate",
+                    "stacked_base_matches_candidate"
+                  ]
+                },
+                "base_comparison": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "required": [
+                    "base_sha",
+                    "current_main_sha",
+                    "status",
+                    "ahead_by",
+                    "behind_by"
+                  ],
+                  "properties": {
+                    "base_sha": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{40}$"
+                    },
+                    "current_main_sha": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{40}$"
+                    },
+                    "status": {
+                      "enum": [
+                        "ahead",
+                        "behind",
+                        "diverged",
+                        "identical"
+                      ]
+                    },
+                    "ahead_by": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "behind_by": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "merge_base_sha": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "compare_url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "base_relation": {
+                        "const": "base_matches_current_main"
+                      }
+                    },
+                    "required": [
+                      "base_relation"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "base_comparison": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "const": "identical"
+                          },
+                          "ahead_by": {
+                            "const": 0
+                          },
+                          "behind_by": {
+                            "const": 0
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "base_relation": {
+                        "const": "base_behind_current_main"
+                      }
+                    },
+                    "required": [
+                      "base_relation"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "base_comparison": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "const": "ahead"
+                          },
+                          "ahead_by": {
+                            "minimum": 1
+                          },
+                          "behind_by": {
+                            "const": 0
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "base_relation": {
+                        "const": "base_diverged_from_current_main"
+                      }
+                    },
+                    "required": [
+                      "base_relation"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "base_comparison": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "const": "diverged"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "additionalProperties": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "w3_pr_check_snapshot"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "captured_at",
+          "open_pr_count"
+        ],
+        "properties": {
+          "captured_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "open_pr_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "records": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "pr_number",
+                "state",
+                "draft",
+                "base_sha",
+                "head_sha",
+                "check_runs",
+                "commit_statuses",
+                "reviews",
+                "check_summary",
+                "assessment"
+              ],
+              "properties": {
+                "pr_number": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "state": {
+                  "const": "open"
+                },
+                "draft": {
+                  "type": "boolean"
+                },
+                "base_sha": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                },
+                "head_sha": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                },
+                "changed_files": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "check_runs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "name",
+                      "status",
+                      "conclusion",
+                      "head_sha"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "app_slug": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "status": {
+                        "enum": [
+                          "queued",
+                          "in_progress",
+                          "completed"
+                        ]
+                      },
+                      "conclusion": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "head_sha": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{40}$"
+                      },
+                      "html_url": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "details_url": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "started_at": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "completed_at": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "commit_statuses": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "context",
+                      "state",
+                      "queried_sha"
+                    ],
+                    "properties": {
+                      "context": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "state": {
+                        "enum": [
+                          "pending",
+                          "error",
+                          "failure",
+                          "success"
+                        ]
+                      },
+                      "target_url": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "description": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "updated_at": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "creator": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "queried_sha": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{40}$"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "reviews": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "author",
+                      "state",
+                      "commit_id",
+                      "is_current_head",
+                      "has_processed_file_declaration"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "author": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "author_type": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "author_association": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "state": {
+                        "enum": [
+                          "APPROVED",
+                          "CHANGES_REQUESTED",
+                          "COMMENTED",
+                          "DISMISSED",
+                          "PENDING"
+                        ]
+                      },
+                      "commit_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^[0-9a-f]{40}$"
+                      },
+                      "is_current_head": {
+                        "type": "boolean"
+                      },
+                      "submitted_at": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "html_url": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "has_processed_file_declaration": {
+                        "type": "boolean"
+                      },
+                      "processed_file_count": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 1
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "check_summary": {
+                  "type": "object",
+                  "required": [
+                    "check_run_count",
+                    "check_run_states",
+                    "pending_check_run_count",
+                    "commit_status_count",
+                    "commit_status_states",
+                    "current_head_review_count",
+                    "current_head_approval_count",
+                    "current_head_changes_requested_count",
+                    "current_head_coderabbit_review_count",
+                    "current_head_coderabbit_file_declaration_count",
+                    "latest_current_head_coderabbit_state"
+                  ],
+                  "properties": {
+                    "check_run_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "check_run_states": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "pending_check_run_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "commit_status_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "commit_status_states": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "current_head_review_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "current_head_approval_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "current_head_changes_requested_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "current_head_coderabbit_review_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "current_head_coderabbit_file_declaration_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "latest_current_head_coderabbit_state": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        }
+      }
+    }
+  ]
+}

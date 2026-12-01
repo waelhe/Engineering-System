@@ -6,7 +6,7 @@ The system combines EGM's context-rich design and fresh-context review workflow 
 
 ## Current status
 
-**Early implementation baseline. Not production-ready.** The repository has a pinned EGM submodule, initial architecture and governance policies, JSON Schemas, a knowledge CLI, local skills, and a CI workflow. Native harness and remote CI verification are still required before operational adoption.
+**Implementation baseline — 2026-12-01. Not merged or production-ready.** EGM foundation PR #1 remains open on `873e26268aa53fb223192c18bd00d02fe949c0a6`; its exact-head CI run [#45123180932](https://github.com/waelhe/Engineering-System/actions/runs/45123180932) passed 80 Python tests and both runtime package builds. Its 72 inline review threads are resolved, but historical `CHANGES_REQUESTED` review state remains and a fresh independent approval/native fresh-context Goldfish verification is not recorded. PEOS PR #2 remains an open Draft stacked on PR #1 at `2ae624a9f25897b81fc694f20acea02a44982424`; exact-head CI run [#46607567847](https://github.com/waelhe/Engineering-System/actions/runs/46607567847) succeeded on 2026-12-01 with 155 Python tests and both integrated runtime package builds. PR #2 is not merge-authorized while PR #1 remains unaccepted. Cross-repository intake remains disabled until its source GitHub App installation and credentials are configured. Main-branch Rulesets are verified only for the backend; Admin and Engineering-System still have policy gaps, and the private mobile repository is plan-limited. Railway's 2026-12-01 read-only recheck reports production `app-java-v3` Offline, with no active deployment and the latest deployment REMOVED. PostgreSQL SQLSTATE 53000 remains the last confirmed direct database error from 2026-11-22; no fresh database probe or production recovery is claimed.
 
 ## Architecture
 
@@ -21,6 +21,32 @@ The system combines EGM's context-rich design and fresh-context review workflow 
 - [Migration plan](docs/operations/migration-from-defect-knowledge.md)
 - [Pinned migration manifest](migration/app-java-v3-2026-11-13.manifest.json)
 - [ADR-0001: one EGM-based system](docs/adr/0001-single-egm-system.md)
+
+## Platform Engineering Operating System (PEOS)
+
+PEOS is the platform engineering control plane; EGM remains the single canonical knowledge, review, verification and learning engine. PEOS does not add a separate database or production service.
+
+- [PEOS operating model](docs/peos/operating-model.md)
+- [W3 current pull-request queue — 2026-11-29](docs/peos/w3-pr-queue-2026-11-29.md) — 25 open PRs; all 24 PRs targeting `main` are synchronized to its captured SHA; PR #837 remains separately evidenced as stacked.
+- [W3 exact-head check and review evidence — 2026-11-29](docs/peos/w3-pr-check-evidence-2026-11-29.md) — 527 Check Runs plus commit statuses and reviews on the exact current head of all 25 open PRs; queued, skipped, neutral and old-head evidence remain distinct.
+- W3 exact-head read-only recapture: `EGM_SOURCE_GITHUB_TOKEN=... python tools/capture_w3_pr_checks.py --token-env EGM_SOURCE_GITHUB_TOKEN` (`--write` records the snapshot; `--check` detects stale evidence).
+- Scheduled/manual W3 evidence capture workflow: `.github/workflows/w3-pr-check-evidence.yml` (requires the read-only source App installation and four repository read permissions).
+- [PR #1 CodeRabbit review disposition — 2026-11-29](docs/peos/pr1-coderabbit-review-disposition-2026-11-29.md) — five historical findings mapped to current-code evidence; fresh independent review remains outstanding.
+- [W3 historical capture — 2026-11-21](docs/peos/w3-pr-queue-2026-11-21.md)
+- Read-only W3 recapture: `GITHUB_TOKEN=... python tools/capture_w3_pr_queue.py` (add `--check` to compare or `--write` to replace the snapshot after review).
+- [W5 backend and commerce evidence — 2026-11-21](docs/peos/w5-backend-commerce-2026-11-21.md)
+- [W6 client evidence — 2026-11-21](docs/peos/w6-client-delivery-2026-11-21.md)
+- [W7 operational evidence — 2026-11-21](docs/peos/w7-operational-recheck-2026-11-21.md)
+- [W8 production PostgreSQL quota incident — 2026-11-23](docs/peos/w8-production-postgresql-quota-incident-2026-11-23.md) — original read-only failure evidence and chronological provider rechecks.
+- [W8 Railway production status recheck — 2026-12-01](docs/peos/w8-railway-status-recheck-2026-12-01.md) — service Offline, no active deployment, latest deployment REMOVED; zero metric values are explicitly not treated as health evidence.
+- [W8 Railway status schema and validator](schemas/peos-w8-railway-current.schema.json) (`python tools/peos_w8_railway_validate.py`) — fail-closed validation that prevents an Offline/REMOVED service or historical database error from being represented as recovered.
+- [W8 machine-checked recovery gates](registry/peos/w8-recovery-gates.json) — fail-closed proof sequence; a recovery claim is rejected until every gate has its required evidence.
+- [Cross-repository review intake](docs/peos/cross-repository-review-intake.md) — implemented with a separate read-only source App token; remains disabled until owner credentials/install are configured.
+- [Main-branch repository governance audit](docs/peos/repository-governance-audit.md) — read-only audit; Admin and Engineering-System rulesets are still absent, mobile is plan-limited.
+- [Cross-repository intake workflow](.github/workflows/cross-repository-review-intake.yml) and [read-only governance audit workflow](.github/workflows/repository-governance-audit.yml).
+- [W8/W9 operating-model extension](docs/peos/operating-model.md) — production incident evidence, external review intake and repository governance.
+
+W0-W4 remain dated historical snapshots. W5-W7 are separately captured and SHA-bound evidence. W8 preserves the external PostgreSQL quota incident and appends the 2026-12-01 Railway status recheck without rewriting the original failure evidence. W9 adds read-only cross-repository review intake and repository-governance auditing. Neither the collector nor the audit mutates source repositories or authorizes merge/deployment. Cross-repository intake remains disabled until the App installation gate is satisfied.
 
 ## Upstream EGM baseline
 

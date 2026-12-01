@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "w8_railway_production_status",
+  "capture_date": "2026-12-01",
+  "source": {
+    "provider": "railway",
+    "project_id": "c8985750-82a2-42eb-8431-ee0f49352818",
+    "environment_id": "c324c1a0-e4db-4a9a-8dc0-30ca1f3935d0",
+    "service_id": "43b1b64b-9087-45d4-88ca-358a40c5a583",
+    "capture_method": "Read-only Railway environment status, deployment history, service metrics and deploy-log queries."
+  },
+  "service": {
+    "name": "app-java-v3",
+    "state": "offline",
+    "status_text": "Offline",
+    "has_issues": true,
+    "critical_issue_count": 1,
+    "warning_issue_count": 0,
+    "recent_failures_24h": 0,
+    "active_deployments": [],
+    "pending_work_count": 0,
+    "replica_status": null
+  },
+  "latest_deployment": {
+    "id": "b76e73fd-5ad7-469d-8aa5-e68f7b09ab3f",
+    "status": "REMOVED",
+    "created_at": "2026-11-22T07:57:55.608Z",
+    "updated_at": "2026-11-23T08:07:10.870Z",
+    "branch": "main",
+    "commit_sha": "9b5e29afd0a5a344a8ac04a51a51da32fe134d10"
+  },
+  "metrics": {
+    "sample_count_per_series": 289,
+    "series": [
+      { "measurement": "CPU_USAGE", "current": 0, "average": 0, "min": 0, "max": 0, "sample_count": 289 },
+      { "measurement": "CPU_LIMIT", "current": 0, "average": 0, "min": 0, "max": 0, "sample_count": 289 },
+      { "measurement": "MEMORY_USAGE_GB", "current": 0, "average": 0, "min": 0, "max": 0, "sample_count": 289 },
+      { "measurement": "MEMORY_LIMIT_GB", "current": 0, "average": 0, "min": 0, "max": 0, "sample_count": 289 }
+    ],
+    "interpretation": "The provider returned zero values while the service was Offline and had no active deployment. These samples are not proof of health, available capacity, database connectivity or successful recovery."
+  },
+  "logs": {
+    "scope": "service",
+    "status": "REMOVED",
+    "deployment_id": "b76e73fd-5ad7-469d-8aa5-e68f7b09ab3f",
+    "returned_entries": 0
+  },
+  "database_evidence": {
+    "live_connection_probe_performed": false,
+    "last_confirmed_error": {
+      "observed_at": "2026-11-22T08:03:08.696763259Z",
+      "sql_state": "53000",
+      "message": "Your account or project has exceeded the quota. Upgrade your plan to increase limits."
+    },
+    "interpretation": "SQLSTATE 53000 is the last confirmed direct PostgreSQL refusal from 2026-11-22. No new database connection was possible to verify on 2026-12-01 because the Railway service was Offline; this historical error is not represented as a fresh probe."
+  },
+  "recovery_proven": false,
+  "assessment": "At the 2026-12-01 read-only recheck, app-java-v3 is Offline with no active deployment, no pending Railway work and one critical issue. The last deployment is REMOVED. Zero-valued metrics are non-live observations and do not establish recovery. The PostgreSQL quota refusal remains the last confirmed direct database error, not a newly repeated test. No production, billing, database or credential changes were made."
+}
