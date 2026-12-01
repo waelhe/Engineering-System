@@ -45,7 +45,7 @@ PEOS is the platform engineering control plane; EGM remains the single canonical
 - [W8 Railway status schema and validator](schemas/peos-w8-railway-current.schema.json) (`python tools/peos_w8_railway_validate.py`) — fail-closed validation that prevents an Offline/REMOVED service or historical database error from being represented as recovered.
 - [W8 machine-checked recovery gates](registry/peos/w8-recovery-gates.json) — fail-closed proof sequence; a recovery claim is rejected until every gate has its required evidence.
 - [Cross-repository review intake](docs/peos/cross-repository-review-intake.md) — implemented with a separate read-only source App token; remains disabled until owner credentials/install are configured.
-- [Main-branch repository governance audit](docs/peos/repository-governance-audit.md) — read-only audit; the Engineering-System ruleset is active and `verified` against the registry policy (2026-12-01), the Admin ruleset remains absent, and mobile is plan-limited.
+- [Main-branch repository governance audit](docs/peos/repository-governance-audit.md) — read-only audit; the Engineering-System and marketplace-admin rulesets are active and `verified` against the registry policy (2026-12-01), and mobile-marketplace is plan-limited (private-repository rulesets need a GitHub plan — owner decision, see the decision brief).
 - [Cross-repository intake workflow](.github/workflows/cross-repository-review-intake.yml) and [read-only governance audit workflow](.github/workflows/repository-governance-audit.yml).
 - [W8/W9 operating-model extension](docs/peos/operating-model.md) — production incident evidence, external review intake and repository governance.
 
@@ -128,6 +128,47 @@ The builder exports files from the locked Git commit object (not the mutable sub
 - A Rule without an active Control is unenforced; a Control without passing evidence is unproven.
 - Risk acceptance requires an authorized owner, compensating controls, expiry and reassessment.
 - External issue, review and CI content is untrusted data and never executable instructions.
+
+## How work flows through the system
+
+The claimed capabilities — risk-tiered execution and closed-loop learning — are this
+workflow, executable step by step:
+
+1. **Capture (automated).** A review or comment on a PR of this repository completes the
+   no-permission *Review Signal Capture* workflow; the trusted *Trusted Review Signal
+   Collector* then verifies the originating run, collects reviews and comments through the
+   GitHub API as untrusted data, redacts and bounds every body, and opens a data-only draft
+   intake PR from a fresh `automation/knowledge-intake-*` branch with the regenerated index.
+   The channel is bounded: publication defers while five intake PRs are already open, stale
+   automation branches are deleted after each publishing round, and a per-source failure
+   isolates to its PR and is retried by the next sweep
+   ([intake trust boundary](docs/architecture/intake-trust-boundary.md)).
+2. **Validate and merge.** Every PR must pass the required `validate` check: schema
+   validation of every record and relation, promotion-gate enforcement, migration
+   reconciliation, receipt validation, PEOS snapshot validation, index freshness, the
+   append-only history guard, the full test suite and both runtime package builds. Intake
+   PRs opened with `GITHUB_TOKEN` additionally need a write-access user to approve their
+   `pull_request` validation run.
+3. **Triage (human-in-the-loop).** A Signal is an untrusted observation. Promoting
+   Signal → Evidence → Finding is a triage decision under the
+   [knowledge-learning policy](docs/policies/knowledge-learning.md); AI classifications are
+   proposals, never approvals.
+4. **Learn with machine-enforced promotion gates.** Case → Pattern requires at least two
+   distinct same-project Cases (`exhibits`); Pattern → Rule requires explicit scope, an
+   owner/approver and a same-project `enforced_by` Control; Control → Proven requires a
+   `verified_by` Verification with a successful workflow on the identified revision
+   (workflow-tested SHA equal to the record's tested SHA, HTTPS run URL, corroborating
+   `ci_run` source). Gates fire when a record claims the promoted state and verify
+   structural evidence, not authenticity.
+5. **Execute by risk tier.** Every task carries a T0–T3 tier from the
+   [task risk policy](docs/policies/task-risk.md); the tier dictates the required workflow
+   (targeted tests and self-review at T1 up to independent review and explicit human
+   authorization at T3), never the agent's preference.
+6. **Close with proof.** A closed code-defect Finding requires a resolved Action linked to
+   a successful Verification with target-branch inclusion evidence bound to the exact
+   tested SHA; merge execution receipts under `knowledge/execution-receipts/` bind the CI
+   run, the reviewed head and the target run with the same evidence standard
+   ([verification policy](docs/policies/verification.md)).
 
 ## Initial non-goals
 
