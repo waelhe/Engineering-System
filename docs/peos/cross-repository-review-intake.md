@@ -45,7 +45,7 @@ The union is required because the same App supports three separately scoped work
 Each workflow creates a short-lived installation token scoped to only its own required permissions and repositories:
 - Cross-repository review intake: `pull-requests:read` and `issues:read` on the three registered repositories.
 - W3 exact-head capture: `contents:read`, `pull-requests:read`, `checks:read`, and `commit-statuses:read` on `app-java-v3` only.
-- Governance audit: `metadata:read` on the three registered repositories; the public repository rules API is read-only.
+- Governance audit: `contents:read` plus `metadata:read` on the three registered repositories; branch metadata requires Contents read, while repository rulesets require Metadata read. Both are read-only.
 
 The workflows use the official `actions/create-github-app-token` action pinned to the verified v3.4.0 commit `f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc`. Tokens expire after one hour and are revoked by the action's post step. The Engineering-System sink continues to use only its own workflow token.
 
