@@ -1,6 +1,6 @@
 {
   "index_version": 1,
-  "record_count": 327,
+  "record_count": 336,
   "records": [
     {
       "id": "case-e-01",
@@ -6979,6 +6979,41 @@
       "path": "knowledge/inbox/sig-236db8d81eecdf923b7d8881.json"
     },
     {
+      "id": "sig-251e5baf2efad7c8e037cfd1",
+      "type": "signal",
+      "project_id": "egm-engineering-system",
+      "title": "PR #52 review comment (comment) by coderabbitai[bot]",
+      "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\\n<!-- This is an auto-generated comment: rate limited by coderabbit.ai -->\\n\\n> [!WARNING]\\n> ## Review limit reached\\n> \\n> You've used all free OSS reviews for now. Wait for the free limit to reset to keep reviewing this public repository.\\n> \\n> **Next included review available in 4 minutes.**\\n> \\n> [Check out review usage here](https://app.coderabbit.ai/dashboard/review-capacity?orgId=13dd4605-65c7-45de-8d87-84ac6f1f0b16).\\n> \\n> <details>\\n> <summary><strong>View limit details</strong></summary>\\n> <dl>\\n> <dd>\\n> <br>\\n> \\n> **Limit details:** You’ve used the included review currently available.\\n> \\n> [Learn how review limits work](https://docs.coderabbit.ai/management/rate-limits).\\n> \\n> **Review configuration:**\\n> \\n> <details>\\n> <summary><strong><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"ab",
+      "assessment": "observed",
+      "lifecycle": "untriaged",
+      "approval": "not_required",
+      "tags": [
+        "github",
+        "review",
+        "untrusted-source"
+      ],
+      "scope": {},
+      "relations": [],
+      "sources": [
+        {
+          "kind": "github_comment",
+          "uri": "https://github.com/waelhe/Engineering-System/pull/52#issuecomment-7316956954",
+          "repository": "waelhe/Engineering-System",
+          "pr_number": 52,
+          "captured_at": "2026-12-01T16:14:08Z",
+          "excerpt_sha256": "74c1283aefe0db1ace1b347e3213ccb685551dd4933dd56709ee033d6414542b",
+          "source_id": "github_comment-7316956954",
+          "trust_level": "untrusted_source",
+          "actor_login": "coderabbitai[bot]",
+          "author_association": "NONE",
+          "source_created_at": "2026-12-01T16:03:14Z",
+          "source_updated_at": "2026-12-01T16:14:01Z",
+          "event_action": "workflow_run"
+        }
+      ],
+      "path": "knowledge/inbox/sig-251e5baf2efad7c8e037cfd1.json"
+    },
+    {
       "id": "sig-27d787a71a04ff882bb17478",
       "type": "signal",
       "project_id": "egm-engineering-system",
@@ -7728,6 +7763,41 @@
       "path": "knowledge/inbox/sig-4497eeaa276618e71129a5bb.json"
     },
     {
+      "id": "sig-4506842b144225880a287b6d",
+      "type": "signal",
+      "project_id": "egm-engineering-system",
+      "title": "PR #52 review comment (comment) by coderabbitai[bot]",
+      "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated reply by CodeRabbit -->\\n<!-- CodeRabbit review command invocation: v2:a8452c621f30468f48895d3744252ebb43c803f6c1a1c72869429f6d28f55f5a -->\\n<details>\\n<summary>Action not completed</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nReview rate limited.\\n\\n> Note: CodeRabbit is an incremental review system and does not re-review already reviewed commits. This command is applicable only when automatic reviews are paused.\\n\\n</dd>\\n</dl>\\n</details>\",\"path\":null,\"line\":null,\"original_line\":null,\"diff_hunk\":null,\"commit_id\":null,\"created_at\":\"2026-12-01T16:03:36Z\",\"updated_at\":\"2026-12-01T16:03:44Z\",\"author_login\":\"coderabbitai[bot]\",\"author_association\":\"NONE\"}",
+      "assessment": "observed",
+      "lifecycle": "untriaged",
+      "approval": "not_required",
+      "tags": [
+        "github",
+        "review",
+        "untrusted-source"
+      ],
+      "scope": {},
+      "relations": [],
+      "sources": [
+        {
+          "kind": "github_comment",
+          "uri": "https://github.com/waelhe/Engineering-System/pull/52#issuecomment-7316967092",
+          "repository": "waelhe/Engineering-System",
+          "pr_number": 52,
+          "captured_at": "2026-12-01T16:10:41Z",
+          "excerpt_sha256": "89dee43d14c2897a23c1cac0cc5e48b409c092f0e24f5b2afdda83efde1e6941",
+          "source_id": "github_comment-7316967092",
+          "trust_level": "untrusted_source",
+          "actor_login": "coderabbitai[bot]",
+          "author_association": "NONE",
+          "source_created_at": "2026-12-01T16:03:36Z",
+          "source_updated_at": "2026-12-01T16:03:44Z",
+          "event_action": "workflow_run"
+        }
+      ],
+      "path": "knowledge/inbox/sig-4506842b144225880a287b6d.json"
+    },
+    {
       "id": "sig-45e3757bc116cd17db68748a",
       "type": "signal",
       "project_id": "egm-engineering-system",
@@ -7834,6 +7904,41 @@
         }
       ],
       "path": "knowledge/inbox/sig-4a20d34c8317b3441ea578f7.json"
+    },
+    {
+      "id": "sig-4bcad6cdef4518907e05ee53",
+      "type": "signal",
+      "project_id": "egm-engineering-system",
+      "title": "PR #52 review comment (comment) by coderabbitai[bot]",
+      "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\\n<!-- This is an auto-generated comment: skip review by coderabbit.ai -->\\n\\n> [!IMPORTANT]\\n> - [ ] <!-- {\\\"checkboxId\\\":\\\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\\\"} --> Trigger review\\n> \\n> This repository does not receive automatic reviews because it has fewer than 10 stars.\\n> \\n> <details>\\n> <summary><strong><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Run configuration</strong></summary>\\n> <dl>\\n> <dd>\\n> <br>\\n> \\n> - **Source mode**: Auto\\n> - **Repository**: [waelhe/Engineering-System](<https://github.com/waelhe/Engineering-System>)\\n> - **Branch**: [fix/goldfish-b4-promotion-gate-validators](<https://github.com/waelhe/Engineering-System/tree/fix%2Fgoldfish-b4-promotion-gate-validators>)\\n> - **File**: [.coderabbit.yaml](<https://github.com/waelhe/Engineering-System",
+      "assessment": "observed",
+      "lifecycle": "untriaged",
+      "approval": "not_required",
+      "tags": [
+        "github",
+        "review",
+        "untrusted-source"
+      ],
+      "scope": {},
+      "relations": [],
+      "sources": [
+        {
+          "kind": "github_comment",
+          "uri": "https://github.com/waelhe/Engineering-System/pull/52#issuecomment-7316956954",
+          "repository": "waelhe/Engineering-System",
+          "pr_number": 52,
+          "captured_at": "2026-12-01T16:41:39Z",
+          "excerpt_sha256": "d87bc0cbbdfbccd6436cec92914c151a9716e22c5fbbc2a792be5adbe14f9522",
+          "source_id": "github_comment-7316956954",
+          "trust_level": "untrusted_source",
+          "actor_login": "coderabbitai[bot]",
+          "author_association": "NONE",
+          "source_created_at": "2026-12-01T16:03:14Z",
+          "source_updated_at": "2026-12-01T16:41:08Z",
+          "event_action": "workflow_run"
+        }
+      ],
+      "path": "knowledge/inbox/sig-4bcad6cdef4518907e05ee53.json"
     },
     {
       "id": "sig-50ddb249130e8b1617af8a2b",
@@ -9150,6 +9255,76 @@
       "path": "knowledge/inbox/sig-854641ff57a9cd052eb9cffc.json"
     },
     {
+      "id": "sig-8576d7f4bbed6873210ee5fb",
+      "type": "signal",
+      "project_id": "egm-engineering-system",
+      "title": "PR #52 review comment (comment) by coderabbitai[bot]",
+      "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated reply by CodeRabbit -->\\n<!-- CodeRabbit review command invocation: v2:c3a3e37caecd62ef3dd5192aaa63d100291c63de1778a057765f93d70a515103 -->\\n<details>\\n<summary>Action not completed</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nReview rate limited.\\n\\n> Note: CodeRabbit is an incremental review system and does not re-review already reviewed commits. This command is applicable only when automatic reviews are paused.\\n\\n</dd>\\n</dl>\\n</details>\",\"path\":null,\"line\":null,\"original_line\":null,\"diff_hunk\":null,\"commit_id\":null,\"created_at\":\"2026-12-01T16:13:55Z\",\"updated_at\":\"2026-12-01T16:14:03Z\",\"author_login\":\"coderabbitai[bot]\",\"author_association\":\"NONE\"}",
+      "assessment": "observed",
+      "lifecycle": "untriaged",
+      "approval": "not_required",
+      "tags": [
+        "github",
+        "review",
+        "untrusted-source"
+      ],
+      "scope": {},
+      "relations": [],
+      "sources": [
+        {
+          "kind": "github_comment",
+          "uri": "https://github.com/waelhe/Engineering-System/pull/52#issuecomment-7317254024",
+          "repository": "waelhe/Engineering-System",
+          "pr_number": 52,
+          "captured_at": "2026-12-01T16:14:08Z",
+          "excerpt_sha256": "aec5c4283c6bc1c1f8f68dcd66d6e49b71373cb487042b4277e307ec0d4fc4cf",
+          "source_id": "github_comment-7317254024",
+          "trust_level": "untrusted_source",
+          "actor_login": "coderabbitai[bot]",
+          "author_association": "NONE",
+          "source_created_at": "2026-12-01T16:13:55Z",
+          "source_updated_at": "2026-12-01T16:14:03Z",
+          "event_action": "workflow_run"
+        }
+      ],
+      "path": "knowledge/inbox/sig-8576d7f4bbed6873210ee5fb.json"
+    },
+    {
+      "id": "sig-87a9dbe2414af521360e224d",
+      "type": "signal",
+      "project_id": "egm-engineering-system",
+      "title": "PR #55 review comment (comment) by waelhe",
+      "summary": "{\"state\":null,\"body\":\"@coderabbitai review\",\"path\":null,\"line\":null,\"original_line\":null,\"diff_hunk\":null,\"commit_id\":null,\"created_at\":\"2026-12-01T16:07:07Z\",\"updated_at\":\"2026-12-01T16:07:07Z\",\"author_login\":\"waelhe\",\"author_association\":\"OWNER\"}",
+      "assessment": "observed",
+      "lifecycle": "untriaged",
+      "approval": "not_required",
+      "tags": [
+        "github",
+        "review",
+        "untrusted-source"
+      ],
+      "scope": {},
+      "relations": [],
+      "sources": [
+        {
+          "kind": "github_comment",
+          "uri": "https://github.com/waelhe/Engineering-System/pull/55#issuecomment-7317064234",
+          "repository": "waelhe/Engineering-System",
+          "pr_number": 55,
+          "captured_at": "2026-12-01T16:10:37Z",
+          "excerpt_sha256": "54d4a1fc21ebf72c486110f59a8a57fc03b53557ea69b4046fe72726aefb098f",
+          "source_id": "github_comment-7317064234",
+          "trust_level": "untrusted_source",
+          "actor_login": "waelhe",
+          "author_association": "OWNER",
+          "source_created_at": "2026-12-01T16:07:07Z",
+          "source_updated_at": "2026-12-01T16:07:07Z",
+          "event_action": "workflow_run"
+        }
+      ],
+      "path": "knowledge/inbox/sig-87a9dbe2414af521360e224d.json"
+    },
+    {
       "id": "sig-87b878999aea891df5502627",
       "type": "signal",
       "project_id": "egm-engineering-system",
@@ -9790,6 +9965,41 @@
       "path": "knowledge/inbox/sig-9fdf79eb7f1129d1a5cb5687.json"
     },
     {
+      "id": "sig-9ff212b3a4a719f84aba4abf",
+      "type": "signal",
+      "project_id": "egm-engineering-system",
+      "title": "PR #55 review comment (comment) by coderabbitai[bot]",
+      "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\\n<!-- This is an auto-generated comment: rate limited by coderabbit.ai -->\\n\\n> [!WARNING]\\n> ## Review limit reached\\n> \\n> You've used all free OSS reviews for now. Wait for the free limit to reset to keep reviewing this public repository.\\n> \\n> **Next included review available in 11 minutes.**\\n> \\n> [Check out review usage here](https://app.coderabbit.ai/dashboard/review-capacity?orgId=13dd4605-65c7-45de-8d87-84ac6f1f0b16).\\n> \\n> <details>\\n> <summary><strong>View limit details</strong></summary>\\n> <dl>\\n> <dd>\\n> <br>\\n> \\n> **Limit details:** You’ve used the included review currently available.\\n> \\n> [Learn how review limits work](https://docs.coderabbit.ai/management/rate-limits).\\n> \\n> **Review configuration:**\\n> \\n> <details>\\n> <summary><strong><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"a",
+      "assessment": "observed",
+      "lifecycle": "untriaged",
+      "approval": "not_required",
+      "tags": [
+        "github",
+        "review",
+        "untrusted-source"
+      ],
+      "scope": {},
+      "relations": [],
+      "sources": [
+        {
+          "kind": "github_comment",
+          "uri": "https://github.com/waelhe/Engineering-System/pull/55#issuecomment-7317067082",
+          "repository": "waelhe/Engineering-System",
+          "pr_number": 55,
+          "captured_at": "2026-12-01T16:10:37Z",
+          "excerpt_sha256": "5b9a03ee146c64128759da02a073dc341567d9b26f8bad019ec367ec7c38120d",
+          "source_id": "github_comment-7317067082",
+          "trust_level": "untrusted_source",
+          "actor_login": "coderabbitai[bot]",
+          "author_association": "NONE",
+          "source_created_at": "2026-12-01T16:07:13Z",
+          "source_updated_at": "2026-12-01T16:07:36Z",
+          "event_action": "workflow_run"
+        }
+      ],
+      "path": "knowledge/inbox/sig-9ff212b3a4a719f84aba4abf.json"
+    },
+    {
       "id": "sig-a1f667cce6968dda1735eb4e",
       "type": "signal",
       "project_id": "egm-engineering-system",
@@ -9929,6 +10139,41 @@
         }
       ],
       "path": "knowledge/inbox/sig-aa3f1476d4474ef237ec54b6.json"
+    },
+    {
+      "id": "sig-ac1156237c0b4b1545366632",
+      "type": "signal",
+      "project_id": "egm-engineering-system",
+      "title": "PR #52 review comment (comment) by waelhe",
+      "summary": "{\"state\":null,\"body\":\"@coderabbitai review\",\"path\":null,\"line\":null,\"original_line\":null,\"diff_hunk\":null,\"commit_id\":null,\"created_at\":\"2026-12-01T16:13:27Z\",\"updated_at\":\"2026-12-01T16:13:27Z\",\"author_login\":\"waelhe\",\"author_association\":\"OWNER\"}",
+      "assessment": "observed",
+      "lifecycle": "untriaged",
+      "approval": "not_required",
+      "tags": [
+        "github",
+        "review",
+        "untrusted-source"
+      ],
+      "scope": {},
+      "relations": [],
+      "sources": [
+        {
+          "kind": "github_comment",
+          "uri": "https://github.com/waelhe/Engineering-System/pull/52#issuecomment-7317241488",
+          "repository": "waelhe/Engineering-System",
+          "pr_number": 52,
+          "captured_at": "2026-12-01T16:14:08Z",
+          "excerpt_sha256": "d6c10b445dffa5f27ec5057729546df40acd25f4de3cc0339f732eba40f67de7",
+          "source_id": "github_comment-7317241488",
+          "trust_level": "untrusted_source",
+          "actor_login": "waelhe",
+          "author_association": "OWNER",
+          "source_created_at": "2026-12-01T16:13:27Z",
+          "source_updated_at": "2026-12-01T16:13:27Z",
+          "event_action": "workflow_run"
+        }
+      ],
+      "path": "knowledge/inbox/sig-ac1156237c0b4b1545366632.json"
     },
     {
       "id": "sig-b0109236d00b5536699d0dfb",
@@ -10960,6 +11205,41 @@
       "path": "knowledge/inbox/sig-d574078d628a8b356adc0c9e.json"
     },
     {
+      "id": "sig-d7f17a72b46a082c6b37ee7b",
+      "type": "signal",
+      "project_id": "egm-engineering-system",
+      "title": "PR #55 review comment (comment) by coderabbitai[bot]",
+      "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated reply by CodeRabbit -->\\n<!-- CodeRabbit review command invocation: v2:932624504ca9d1ef36f33be162769bdb861ec9d52c049a8f5552eebc16f5ef9c -->\\n<details>\\n<summary>Action not completed</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nReview rate limited.\\n\\n> Note: CodeRabbit is an incremental review system and does not re-review already reviewed commits. This command is applicable only when automatic reviews are paused.\\n\\n</dd>\\n</dl>\\n</details>\",\"path\":null,\"line\":null,\"original_line\":null,\"diff_hunk\":null,\"commit_id\":null,\"created_at\":\"2026-12-01T16:07:30Z\",\"updated_at\":\"2026-12-01T16:07:38Z\",\"author_login\":\"coderabbitai[bot]\",\"author_association\":\"NONE\"}",
+      "assessment": "observed",
+      "lifecycle": "untriaged",
+      "approval": "not_required",
+      "tags": [
+        "github",
+        "review",
+        "untrusted-source"
+      ],
+      "scope": {},
+      "relations": [],
+      "sources": [
+        {
+          "kind": "github_comment",
+          "uri": "https://github.com/waelhe/Engineering-System/pull/55#issuecomment-7317074872",
+          "repository": "waelhe/Engineering-System",
+          "pr_number": 55,
+          "captured_at": "2026-12-01T16:10:37Z",
+          "excerpt_sha256": "f79b8493097921576f7555d1a2107c001ca22ccc174cfd39dbc7140a13982abd",
+          "source_id": "github_comment-7317074872",
+          "trust_level": "untrusted_source",
+          "actor_login": "coderabbitai[bot]",
+          "author_association": "NONE",
+          "source_created_at": "2026-12-01T16:07:30Z",
+          "source_updated_at": "2026-12-01T16:07:38Z",
+          "event_action": "workflow_run"
+        }
+      ],
+      "path": "knowledge/inbox/sig-d7f17a72b46a082c6b37ee7b.json"
+    },
+    {
       "id": "sig-d99db8afae45f98ef3906e7b",
       "type": "signal",
       "project_id": "egm-engineering-system",
@@ -11527,6 +11807,41 @@
         }
       ],
       "path": "knowledge/inbox/sig-eb9e44f7197da6a3e01a9d0a.json"
+    },
+    {
+      "id": "sig-ec0cc12c5fe317defec6e00d",
+      "type": "signal",
+      "project_id": "egm-engineering-system",
+      "title": "PR #55 review comment (comment) by coderabbitai[bot]",
+      "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\\n<!-- This is an auto-generated comment: skip review by coderabbit.ai -->\\n\\n> [!IMPORTANT]\\n> - [ ] <!-- {\\\"checkboxId\\\":\\\"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe\\\"} --> Trigger review\\n> \\n> This repository does not receive automatic reviews because it has fewer than 10 stars.\\n> \\n> <details>\\n> <summary><strong><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Run configuration</strong></summary>\\n> <dl>\\n> <dd>\\n> <br>\\n> \\n> - **Source mode**: Auto\\n> - **Repository**: [waelhe/Engineering-System](<https://github.com/waelhe/Engineering-System>)\\n> - **Branch**: [fix/goldfish-b3-collector-fault-isolation](<https://github.com/waelhe/Engineering-System/tree/fix%2Fgoldfish-b3-collector-fault-isolation>)\\n> - **File**: [.coderabbit.yaml](<https://github.com/waelhe/Engineering-System",
+      "assessment": "observed",
+      "lifecycle": "untriaged",
+      "approval": "not_required",
+      "tags": [
+        "github",
+        "review",
+        "untrusted-source"
+      ],
+      "scope": {},
+      "relations": [],
+      "sources": [
+        {
+          "kind": "github_comment",
+          "uri": "https://github.com/waelhe/Engineering-System/pull/55#issuecomment-7317067082",
+          "repository": "waelhe/Engineering-System",
+          "pr_number": 55,
+          "captured_at": "2026-12-01T16:46:29Z",
+          "excerpt_sha256": "a0bf0fe26cd950496e674acb1ef7f49275cc557ac9fd94c5b9fb1d395e9ebadb",
+          "source_id": "github_comment-7317067082",
+          "trust_level": "untrusted_source",
+          "actor_login": "coderabbitai[bot]",
+          "author_association": "NONE",
+          "source_created_at": "2026-12-01T16:07:13Z",
+          "source_updated_at": "2026-12-01T16:45:58Z",
+          "event_action": "workflow_run"
+        }
+      ],
+      "path": "knowledge/inbox/sig-ec0cc12c5fe317defec6e00d.json"
     },
     {
       "id": "sig-f1096ffbbaee6a7a6242c0cd",
