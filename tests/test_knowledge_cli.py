@@ -1053,3 +1053,133 @@ def test_malformed_receipt_nested_fields_are_reported_without_crashing(tmp_path,
     errors = knowledge.validate_receipts()
     assert errors
     assert any("target_inclusion" in item["error"] or "required" in item["error"] for item in errors)
+
+
+def test_approved_pattern_requires_two_distinct_same_project_cases(tmp_path, monkeypatch):
+    root = isolate_store(tmp_path, monkeypatch)
+    pattern = _minimal_record(
+        "pattern-gate-test", "pattern", [], approval="approved",
+        summary="A confirmed cross-case mechanism.",
+    )
+    (root / "knowledge/patterns/pattern-gate-test.json").write_text(json.dumps(pattern), encoding="utf-8")
+
+    case_one = sample_case("case-gate-one")
+    case_two = sample_case("case-gate-two")
+    for case in (case_one, case_two):
+        case["relations"] = [{"type": "exhibits", "target_id": "pattern-gate-test"}]
+    (root / "knowledge/cases/case-gate-one.json").write_text(json.dumps(case_one), encoding="utf-8")
+
+    errors = knowledge.validate_all()
+    assert any("Case -> Pattern promotion gate" in item["error"] for item in errors)
+
+    (root / "knowledge/cases/case-gate-two.json").write_text(json.dumps(case_two), encoding="utf-8")
+    errors = knowledge.validate_all()
+    assert not any("Case -> Pattern promotion gate" in item["error"] for item in errors)
+
+    # A third case from another project must not inflate the same-project count.
+    other_project = {
+        "schema_version": 1,
+        "project_id": "another-project",
+        "name": "Another Project",
+        "repositories": [{"name": "owner/other", "default_branch": "main"}],
+        "technology": [],
+        "module_map": [],
+        "source_of_truth": ["README.md"],
+    }
+    (root / "knowledge/projects/another-project.json").write_text(json.dumps(other_project), encoding="utf-8")
+    (root / "knowledge/cases/case-gate-two.json").unlink()
+    foreign_case = sample_case("case-gate-two")
+    foreign_case["project_id"] = "another-project"
+    foreign_case["relations"] = [{"type": "exhibits", "target_id": "pattern-gate-test"}]
+    (root / "knowledge/cases/case-gate-two.json").write_text(json.dumps(foreign_case), encoding="utf-8")
+    errors = knowledge.validate_all()
+    assert any("Case -> Pattern promotion gate" in item["error"] for item in errors)
+
+
+def test_approved_rule_requires_explicit_scope_and_enforced_control(tmp_path, monkeypatch):
+    root = isolate_store(tmp_path, monkeypatch)
+    rule = _minimal_record(
+        "rule-gate-test", "rule", [], approval="approved",
+        owner="engineer", approver="lead", scope={},
+        summary="An approved rule must be enforceable and scoped.",
+    )
+    rule_path = root / "knowledge/rules/rule-gate-test.json"
+    rule_path.write_text(json.dumps(rule), encoding="utf-8")
+
+    errors = knowledge.validate_all()
+    assert any(
+        "approved Rule requires a non-empty scope" in item["error"] for item in errors
+    )
+    assert any("enforced_by relation" in item["error"] for item in errors)
+
+    rule["scope"] = {"repositories": ["owner/repo"]}
+    rule["relations"] = [{"type": "enforced_by", "target_id": "control-gate-test"}]
+    rule_path.write_text(json.dumps(rule), encoding="utf-8")
+
+    errors = knowledge.validate_all()
+    assert not any("non-empty scope" in item["error"] for item in errors)
+    assert any("enforced_by relation" in item["error"] for item in errors)
+
+    control = _minimal_record("control-gate-test", "control", [])
+    (root / "knowledge/controls/control-gate-test.json").write_text(json.dumps(control), encoding="utf-8")
+    errors = knowledge.validate_all()
+    assert not any("Pattern -> Rule promotion gate" in item["error"] for item in errors)
+
+    # A control from another project does not satisfy the same-project gate.
+    (root / "knowledge/projects/another-project.json").write_text(json.dumps({
+        "schema_version": 1,
+        "project_id": "another-project",
+        "name": "Another Project",
+        "repositories": [{"name": "owner/other", "default_branch": "main"}],
+        "technology": [],
+        "module_map": [],
+        "source_of_truth": ["README.md"],
+    }), encoding="utf-8")
+    control["project_id"] = "another-project"
+    (root / "knowledge/controls/control-gate-test.json").write_text(json.dumps(control), encoding="utf-8")
+    errors = knowledge.validate_all()
+    assert any("enforced_by relation" in item["error"] for item in errors)
+
+
+def test_control_assessed_verified_requires_successful_verification(tmp_path, monkeypatch):
+    root = isolate_store(tmp_path, monkeypatch)
+    tested_sha = "a" * 40
+    control = _minimal_record(
+        "control-proven-test", "control",
+        [{"type": "verified_by", "target_id": "verification-proven-test"}],
+        assessment="verified",
+    )
+    control_path = root / "knowledge/controls/control-proven-test.json"
+
+    # No verification record at all: the relation target is unresolved, and the
+    # promotion gate must fail independently of the relation resolution error.
+    control_path.write_text(json.dumps(control), encoding="utf-8")
+    errors = knowledge.validate_all()
+    assert any("Control -> Proven promotion gate" in item["error"] for item in errors)
+
+    verification = _minimal_record(
+        "verification-proven-test", "verification", [],
+        tested_sha=tested_sha,
+        workflow={
+            "name": "validation",
+            "run_id": "12345",
+            "conclusion": "failure",
+            "tested_sha": tested_sha,
+            "url": "https://github.com/owner/repo/actions/runs/12345",
+        },
+    )
+    verification_path = root / "knowledge/verifications/verification-proven-test.json"
+    verification_path.write_text(json.dumps(verification), encoding="utf-8")
+    errors = knowledge.validate_all()
+    assert any("Control -> Proven promotion gate" in item["error"] for item in errors)
+
+    verification["workflow"]["conclusion"] = "success"
+    verification_path.write_text(json.dumps(verification), encoding="utf-8")
+    errors = knowledge.validate_all()
+    assert not any("Control -> Proven promotion gate" in item["error"] for item in errors)
+
+    # A control that does not claim Proven is not gated.
+    control["assessment"] = "observed"
+    control_path.write_text(json.dumps(control), encoding="utf-8")
+    errors = knowledge.validate_all()
+    assert not any("Control -> Proven promotion gate" in item["error"] for item in errors)

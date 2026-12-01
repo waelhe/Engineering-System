@@ -139,7 +139,7 @@ database error. No production mutation is claimed or performed from here.
 | B9 percent-encoded branch proofs | **Closed** — Engineering-System #44 (squash `87d5abf`), CodeRabbit completed with no actionable comments. |
 | B10 intake-limit doc/code drift | **Closed** — Engineering-System #46 (squash `df3c93c`). CodeRabbit was rate-limited at review time (free tier); docs-only change, self-reviewed, `validate` green. |
 | B3 collector fault isolation | Queued — needs its own review cycle (trusted-collector behavior change). |
-| B4 promotion-gate validators | Queued — schema/validator extension, T2 change requiring fresh-context review. |
+| B4 promotion-gate validators | **Closed** — promotion-gate validators in `tools/egm_knowledge.py` + schema scope requirement for approved rules; gates fire only on claimed promotions. |
 | B5 retention/tombstones | Owner decision — see D4 above. |
 | B6 index-conflict structural fix | Queued — needs design review (per-record index files). |
 | B7 intake branch cleanup / open-PR cap | Queued — trusted-collector change, own review cycle. |
