@@ -652,8 +652,14 @@
       "then": {
         "required": [
           "owner",
-          "approver"
-        ]
+          "approver",
+          "scope"
+        ],
+        "properties": {
+          "scope": {
+            "minProperties": 1
+          }
+        }
       }
     },
     {
