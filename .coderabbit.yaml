@@ -1,0 +1,13 @@
+# CodeRabbit configuration
+# Reference: https://docs.coderabbit.ai/reference/configuration
+reviews:
+  auto_review:
+    # Data-only knowledge-intake PRs are opened by the trusted collector
+    # (github-actions[bot]) and are validated by tools/validate_intake_pr.py
+    # through the trusted knowledge-validation workflow, not by code review.
+    # Skipping them here stops the bot-to-bot signal loop:
+    # intake PR -> coderabbit summary comment -> captured signal -> intake PR.
+    ignore_usernames:
+      - "github-actions[bot]"
+    ignore_title_keywords:
+      - "Engineering knowledge intake sync"
