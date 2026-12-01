@@ -58,3 +58,13 @@ def test_w3_exact_head_evidence_workflow_uses_read_only_source_permissions():
     assert "python tools/capture_w3_pr_queue.py --token-env GITHUB_TOKEN --write" in workflow
     assert "registry/peos/app-java-v3.w3-pr-queue.json" in workflow
     assert "registry/peos/app-java-v3.w3-pr-checks.json" in workflow
+
+
+
+def test_repository_governance_audit_runs_sink_only_without_external_app():
+    workflow = (ROOT / ".github" / "workflows" / "repository-governance-audit.yml").read_text(encoding="utf-8")
+    assert "if: ${{ steps.app-config.outputs.enabled == 'true' }}" in workflow
+    assert "if: ${{ steps.app-config.outputs.enabled != 'true' }}" in workflow
+    assert "python tools/audit_repository_governance.py --config registry/peos/repository-governance.json --sink-only" in workflow
+    assert "EGM_SOURCE_GITHUB_TOKEN" in workflow
+    assert "permission-metadata: read" in workflow
