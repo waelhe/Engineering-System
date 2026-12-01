@@ -1,0 +1,65 @@
+{
+  "id": "evidence-source-saleor-shards-2026-11-13",
+  "type": "evidence",
+  "project_id": "app-java-v3",
+  "title": "SALEOR-SHARDS-2026-11-13 — Six current review shards",
+  "summary": "Snapshot of review activity; comments require adjudication and deduplication.",
+  "assessment": "observed",
+  "lifecycle": "investigating",
+  "approval": "not_required",
+  "tags": [
+    "legacy-migration",
+    "app-java-v3"
+  ],
+  "scope": {
+    "repositories": [
+      "waelhe/app-java-v3"
+    ]
+  },
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_pr",
+      "uri": "https://github.com/waelhe/app-java-v3/pull/806",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z",
+      "pr_number": 806
+    },
+    {
+      "kind": "github_pr",
+      "uri": "https://github.com/waelhe/app-java-v3/pull/807",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z",
+      "pr_number": 807
+    },
+    {
+      "kind": "github_pr",
+      "uri": "https://github.com/waelhe/app-java-v3/pull/808",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z",
+      "pr_number": 808
+    },
+    {
+      "kind": "github_pr",
+      "uri": "https://github.com/waelhe/app-java-v3/pull/809",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z",
+      "pr_number": 809
+    },
+    {
+      "kind": "github_pr",
+      "uri": "https://github.com/waelhe/app-java-v3/pull/810",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z",
+      "pr_number": 810
+    },
+    {
+      "kind": "github_pr",
+      "uri": "https://github.com/waelhe/app-java-v3/pull/811",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z",
+      "pr_number": 811
+    }
+  ],
+  "path": "knowledge/evidence/app-java-v3-evidence-2026-11-13.jsonl"
+}

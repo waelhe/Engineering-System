@@ -1,0 +1,36 @@
+{
+  "id": "sig-3c49011247d8630243ee3dff",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<details>\\n<summary>Analysis chain</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nScript executed:\\n\\n```shell\\n#!/bin/bash\\nprintf '%s\\\\n' '--- revision ---'\\ngit rev-parse HEAD\\nprintf '%s\\\\n' '--- instructions and thread policy ---'\\nfd -H -t f '^(AGENTS\\\\.md|CLAUDE\\\\.md)$' . -E upstream -E .git\\nrg -n -i -C2 'resolv(e|ing|ed|ution).{0,60}(thread|comment)|(thread|comment).{0,60}resolv(e|ing|ed|ution)' README.md docs/policies docs/operations extensions 2>/dev/null || true\\nprintf '%s\\\\n' '--- validator outline and implementation ---'\\nast-grep outline tools/egm_knowledge.py --match validate_receipts --view expanded\\nrg -n -C10 'parsed_evidence_url|actions_run|run_id' tools/egm_knowledge.py | tail -n 150\\nprintf '%s\\\\n' '--- receipt schema ---'\\nrg -n -C8 'github|actions/runs|run_id|443' schemas/execution-receipt.schema.json\\nprintf '%s\\\\n' '--- test outline and test ---'\\nast-grep outline tests/test_knowledge_cli.py --match test_verified_receipt_requires_tested_sha_to_equal_head_sha --view expanded\\nrg -n -C18 'test_verified_receipt_requires_tested_sha_to_equal_head_sha|github\\\\.com:443|99999' tests/test_knowledge_cli.py\\n```\\n\\nLength",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4641288509",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "d834244ad8b93c969195a905742f11f445549644",
+      "captured_at": "2026-12-01T09:35:00Z",
+      "excerpt_sha256": "b53a80dd96b54cf32b3fd99ff7f89c425c993aaea550f4f6f2fdd41dca55ff4f",
+      "source_id": "github_comment-4641288509",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-20T10:24:39Z",
+      "source_updated_at": "2026-11-20T10:24:39Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-3c49011247d8630243ee3dff.json"
+}

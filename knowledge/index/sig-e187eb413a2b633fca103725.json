@@ -1,0 +1,36 @@
+{
+  "id": "sig-e187eb413a2b633fca103725",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Major** · **Functional Correctness** · **Heavy lift**\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Supported by static analysis</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nScript executed:\\n\\n```bash\\ncat upstream/egm/.claude-plugin/plugin.json 2>/dev/null | head -60\\nls upstream/egm/.claude-plugin 2>/dev/null\\nsed -n '95,135p' tools/build_plugin.py\\n```\\n\\nRepository: waelhe/Engineering-System\\n\\nLength of output: 2209\\n\\n---\\n\\nScript executed:\\n\\n```bash\\nset -u\\necho \\\"== lock ==\\\"\\ncat egm.lock.json 2>/dev/null || echo \\\"egm.lock.json unavailable\\\"\\necho \\\"== agent references in build_plugin.py ==\\\"\\nrg -n -F -e 'agents' -e 'up",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4570132084",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "873e26268aa53fb223192c18bd00d02fe949c0a6",
+      "captured_at": "2026-12-01T09:34:56Z",
+      "excerpt_sha256": "4c4b1e7cc104b059aded6914c7e5ad71b5e8f88a7de33ecaa2e81c895607f2fe",
+      "source_id": "github_comment-4570132084",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-14T00:15:04Z",
+      "source_updated_at": "2026-11-14T07:39:02Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-e187eb413a2b633fca103725.json"
+}

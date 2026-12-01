@@ -1,0 +1,30 @@
+{
+  "id": "finding-issue-775",
+  "type": "finding",
+  "project_id": "app-java-v3",
+  "title": "ISSUE-775 — Order discount mutations and Saleor-style proportional discount allocation are not implemented/proven; currency quantization and remainder behavior remain gaps.",
+  "summary": "Order discount mutations and Saleor-style proportional discount allocation are not implemented/proven; currency quantization and remainder behavior remain gaps.",
+  "assessment": "observed",
+  "lifecycle": "investigating",
+  "approval": "proposed",
+  "tags": [
+    "legacy-migration",
+    "app-java-v3"
+  ],
+  "scope": {
+    "repositories": [
+      "waelhe/app-java-v3"
+    ]
+  },
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_issue",
+      "uri": "https://github.com/waelhe/app-java-v3/issues/775",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z",
+      "issue_number": 775
+    }
+  ],
+  "path": "knowledge/findings/app-java-v3-findings-2026-11-13.jsonl"
+}

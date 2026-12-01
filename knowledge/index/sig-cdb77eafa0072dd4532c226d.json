@@ -1,0 +1,36 @@
+{
+  "id": "sig-cdb77eafa0072dd4532c226d",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Major** · **Data Integrity & Integration** · **Quick win**\\n\\n**Update bundled Claude references when changing the plugin namespace.**\\n\\nThe build renames the plugin to `egm-engineering-system`, but bundles the unchanged `docs/claude.md`. That guide still specifies `/egm:egm-review` and `egm:egm-synthesizer`. The upstream skills explicitly load this guide. ([raw.githubusercontent.com](https://raw.githubusercontent.com/google/elephant-goldfish-model/dea7761de06ce5b51c177ebb9bba0469f24af5a4/docs/claude.md))\\n\\nClaude namespaces components under the manifest's `name`. With only this package installed, those references do not identify its components. If upstream EGM is also installed, they identify the other plugin instead. ([code.claude.com](https://code.claude.com/docs/en/plugins/manifest-reference))\\n\\nOverlay the Claude guide with the new namespace before packaging. Add an assertion that bundled invocation and reviewer references match the ",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4585534511",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "1e4eff3ccd579900b4c66a46057df00669017771",
+      "captured_at": "2026-12-01T09:34:59Z",
+      "excerpt_sha256": "1faab60119ec8acd8e0ce2f4fe3039f94daf1b61d29e1755303ff12cf1a936a6",
+      "source_id": "github_comment-4585534511",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-16T12:10:39Z",
+      "source_updated_at": "2026-11-19T20:58:57Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-cdb77eafa0072dd4532c226d.json"
+}

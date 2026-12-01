@@ -1,0 +1,36 @@
+{
+  "id": "sig-565e73ac7576475274fbe729",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"تم تعديل فقرة Intake في `docs/architecture/knowledge-lifecycle.md` على الرأس الحالي لتقييد ضمان تغيّر `updated_at` بحجم الحمولة المتسلسلة: إذا تجاوزت 250,000 حرف، يقطعها `github_review_intake.source_payload()` قبل أن تصل إلى `receive_signal()` وتحسب بصمتها؛ لذلك قد يقع `updated_at` خارج الجزء المحتفظ به ولا يغيّر digest. النص الآن يذكر صراحةً هذا الحد وحالة timestamp-only التي قد تعيد Signal القائمة. لم أغيّر سلوك الالتقاط أو طريقة البصمة؛ التعديل يوثّق العقد الفعلي كما هو.\",\"path\":\"docs/architecture/knowledge-lifecycle.md\",\"line\":null,\"original_line\":29,\"diff_hunk\":\"@@ -0,0 +1,52 @@\\n+# Knowledge Lifecycle and Closed-Loop Learning\\n+\\n+~~~mermaid\\n+flowchart TD\\n+  A[External source or agent observation] --> B[Signal inbox]\\n+  B --> C[Normalize and deduplicate identical source snapshots]\\n+  C --> D[Triage: relevant, duplicate, noise, security]\\n+  D --> E[Evidence record]\\n+  E --> F[Finding investigation]\\n+  F --> G{Claim supported?}\\n+  G -->|No| H[Refute or keep suspected]\\n+  G -->|Yes| I[Reconstruct Case]\\n+  I --> J[Search sibling paths and historical cases]\\n+  J --> K[Propose Pattern, Rule and Actions]\\n+  K --> L[Independent review and human appro",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4641273862",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "77d7686bf247278684c440528bdcefecbbfa0664",
+      "captured_at": "2026-12-01T09:35:00Z",
+      "excerpt_sha256": "6230d747645b65ecfab7a5f0620714d30cecb99a8a8458dc8690e3a6fdc45082",
+      "source_id": "github_comment-4641273862",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-11-20T10:23:14Z",
+      "source_updated_at": "2026-11-20T10:23:14Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-565e73ac7576475274fbe729.json"
+}

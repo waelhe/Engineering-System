@@ -1,0 +1,36 @@
+{
+  "id": "sig-feca9977c356625565c8e323",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Major** · **Functional Correctness** · **Quick win**\\n\\n**Do not defer new Signals because one Signal is already pending.**\\n\\nIf a pending intake PR contains Signal A and the next collection stages A and new Signal B, this intersection contains A. The collector then returns without publishing B. Repeated collections remain blocked while A stays pending.\\n\\nSuppress only the overlapping Signals and publish the remaining Signals with a consistent index. Add a regression test with one pending Signal and one new Signal.\\n\\n<!-- ai-agent-prompt:start -->\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Prompt for AI Agents</summary>\\n<dl>\\n<dd>\\n\\n`",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4572338905",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "7955a007574f10529669b43e2e54910afaddab83",
+      "captured_at": "2026-12-01T09:34:57Z",
+      "excerpt_sha256": "97f04798a6d9ef3fcfc6f6b96e5a4f5331756cc562f56fde6846eababc9dc1db",
+      "source_id": "github_comment-4572338905",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-14T07:46:48Z",
+      "source_updated_at": "2026-11-14T11:19:18Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-feca9977c356625565c8e323.json"
+}

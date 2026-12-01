@@ -1,0 +1,30 @@
+{
+  "id": "evidence-repair-pr-819",
+  "type": "evidence",
+  "project_id": "app-java-v3",
+  "title": "PR #819 repair review reconciliation",
+  "summary": "Null GraphQL error detail fallback addressed; PR itself remains open.",
+  "assessment": "observed",
+  "lifecycle": "investigating",
+  "approval": "not_required",
+  "tags": [
+    "legacy-migration",
+    "app-java-v3"
+  ],
+  "scope": {
+    "repositories": [
+      "waelhe/app-java-v3"
+    ]
+  },
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_pr",
+      "uri": "https://github.com/waelhe/app-java-v3/pull/819",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z",
+      "pr_number": 819
+    }
+  ],
+  "path": "knowledge/evidence/app-java-v3-evidence-2026-11-13.jsonl"
+}

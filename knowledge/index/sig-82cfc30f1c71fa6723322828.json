@@ -1,0 +1,35 @@
+{
+  "id": "sig-82cfc30f1c71fa6723322828",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"@coderabbitai full review\\n\\nPlease perform a fresh, review-only full review of the current PR head `1e4eff3ccd579900b4c66a46057df00669017771`. The prior 40 inline threads are resolved and CI is green (49 tests; OpenAI and Claude package builds). Review the complete current diff, including the latest security and migration changes. Do not apply edits; report findings and any files you could not review.\",\"path\":null,\"line\":null,\"original_line\":null,\"diff_hunk\":null,\"commit_id\":null,\"created_at\":\"2026-11-16T11:52:21Z\",\"updated_at\":\"2026-11-16T11:52:21Z\",\"author_login\":\"waelhe\",\"author_association\":\"OWNER\"}",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#issuecomment-6915644260",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "captured_at": "2026-12-01T09:35:03Z",
+      "excerpt_sha256": "d01489c3d26ca3cdaeb95e8bada728fd73afc4f68b9600100035f731a9e3abcc",
+      "source_id": "github_comment-6915644260",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-11-16T11:52:21Z",
+      "source_updated_at": "2026-11-16T11:52:21Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-82cfc30f1c71fa6723322828.json"
+}

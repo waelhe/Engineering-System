@@ -1,0 +1,35 @@
+{
+  "id": "sig-58bce882c474ba05b43083e3",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"@coderabbitai full review\\n\\nPlease perform a fresh full review of the entire current PR diff at head `8039ed89ed69db3cce69e3bda705b78a052db7e9`, not merely the commits since the previous scan. All 78 changed files are in scope, including files omitted from earlier coverage. Re-check all previously raised findings against the current implementation and tests, with particular attention to:\\n- verification schema and closure semantics (`code_defect` vs `alternate_proof`);\\n- target-branch inclusion proof binding to the exact tested SHA and source provenance;\\n- GitHub intake deduplication across draft and ready-for-review PRs, removed paths, partial overlap and generated-index consistency;\\n- migration manifest source SHA, artifact blob provenance and no-loss reconciliation;\\n- GitHub Actions trust boundaries, permissions and untrusted-content handling;\\n- EGM upstream pin and OpenAI/Claude package assembly.\\n\\nReport a completed verdict and all remaining actionable findings. If a full pass cannot run, state the exact provider/coverage limitation rather than reusing an earlier review result. Passing CI and resolved threads are not substitutes for independent cod",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#issuecomment-6876481777",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "captured_at": "2026-12-01T09:35:02Z",
+      "excerpt_sha256": "0c82c693528e0406de375f64fa25472a1725bb7835ddac412d469e45e998a911",
+      "source_id": "github_comment-6876481777",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-11-14T11:18:29Z",
+      "source_updated_at": "2026-11-14T11:18:29Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-58bce882c474ba05b43083e3.json"
+}

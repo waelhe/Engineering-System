@@ -44,9 +44,11 @@ def test_write_index_rejects_symlinked_destination_without_touching_external_fil
     root = tmp_path / "repo"
     knowledge_dir = root / "knowledge"
     knowledge_dir.mkdir(parents=True)
-    external = tmp_path / "external-index.json"
+    external_directory = tmp_path / "external-index"
+    external_directory.mkdir()
+    external = external_directory / "fragment.json"
     external.write_text("keep-this-content", encoding="utf-8")
-    (knowledge_dir / "index.json").symlink_to(external)
+    (knowledge_dir / "index").symlink_to(external_directory)
 
     monkeypatch.setattr(egm_knowledge, "ROOT", root)
     monkeypatch.setattr(egm_knowledge, "KNOWLEDGE", knowledge_dir)

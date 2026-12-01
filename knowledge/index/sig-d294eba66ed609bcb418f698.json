@@ -1,0 +1,36 @@
+{
+  "id": "sig-d294eba66ed609bcb418f698",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Minor** · **Data Integrity & Integration** · **Quick win**\\n\\n**Preserve the identifier in `legacy_id`.**\\n\\nThe migration validator requires `legacy_id` on each migrated record. It does not use `legacy_ids` for its inventory check. Following this instruction alone therefore produces records that fail migration validation. Align it with the conversion policy. ([raw.githubusercontent.com](https://raw.githubusercontent.com/waelhe/Engineering-System/9b5219b08c87e01bed0b60e82f9debf73fb14927/tools/validate_migration.py))\\n\\n<!-- ai-agent-prompt:start -->\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Prompt for AI Agents</summary>\\n<dl>\\n<dd>\\n\\n``",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4570637330",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "6b64630780e5b34d0807cac4a59f20e587305a70",
+      "captured_at": "2026-12-01T09:34:57Z",
+      "excerpt_sha256": "3ac22fcda884e266606f6bfe0db19258c5244d59c339f26444895dad2aa198d4",
+      "source_id": "github_comment-4570637330",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-14T01:39:32Z",
+      "source_updated_at": "2026-11-14T07:39:20Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-d294eba66ed609bcb418f698.json"
+}

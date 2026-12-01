@@ -1,0 +1,44 @@
+{
+  "id": "case-e-29",
+  "type": "case",
+  "project_id": "app-java-v3",
+  "title": "OpenRewrite catalog job turns Dependabot PRs into manual-only failures [VERIFIED]",
+  "summary": "OpenRewrite catalog job turns Dependabot PRs into manual-only failures [VERIFIED]",
+  "assessment": "observed",
+  "lifecycle": "resolved_pending_proof",
+  "approval": "proposed",
+  "tags": [
+    "legacy-migration",
+    "app-java-v3",
+    "p14"
+  ],
+  "scope": {
+    "repositories": [
+      "waelhe/app-java-v3"
+    ]
+  },
+  "relations": [
+    {
+      "type": "exhibits",
+      "target_id": "pattern-p14",
+      "note": "Legacy pattern-catalog association; retained for independent review."
+    }
+  ],
+  "sources": [
+    {
+      "kind": "document",
+      "uri": "https://github.com/waelhe/app-java-v3/blob/f49bd15d186cf8be50c04e848b197faab3dfb47d/docs/governance/defect-knowledge/evidence-ledger.md#L333-L340",
+      "repository": "waelhe/app-java-v3",
+      "commit_sha": "f49bd15d186cf8be50c04e848b197faab3dfb47d",
+      "captured_at": "2026-11-13T22:00:00Z"
+    },
+    {
+      "kind": "github_pr",
+      "uri": "https://github.com/waelhe/app-java-v3/pull/770",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z",
+      "pr_number": 770
+    }
+  ],
+  "path": "knowledge/cases/app-java-v3-cases-2026-11-13.jsonl"
+}

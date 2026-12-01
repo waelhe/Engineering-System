@@ -1,0 +1,30 @@
+{
+  "id": "evidence-source-adv-2026-11-12",
+  "type": "evidence",
+  "project_id": "app-java-v3",
+  "title": "ADV-2026-11-12 — Adversarial follow-up",
+  "summary": "W7 fixed by #813; W8 has an operational workaround but no structural repair verified.",
+  "assessment": "observed",
+  "lifecycle": "investigating",
+  "approval": "not_required",
+  "tags": [
+    "legacy-migration",
+    "app-java-v3"
+  ],
+  "scope": {
+    "repositories": [
+      "waelhe/app-java-v3"
+    ]
+  },
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_pr",
+      "uri": "https://github.com/waelhe/app-java-v3/pull/826",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z",
+      "pr_number": 826
+    }
+  ],
+  "path": "knowledge/evidence/app-java-v3-evidence-2026-11-13.jsonl"
+}

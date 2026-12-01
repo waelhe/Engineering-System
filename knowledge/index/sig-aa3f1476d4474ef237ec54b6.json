@@ -1,0 +1,35 @@
+{
+  "id": "sig-aa3f1476d4474ef237ec54b6",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"## Review remediation — verified current heads\\n\\nThe 11 inline threads from the 2026-11-17 review have been addressed in code, tests or explicit provenance disclosure and are now resolved.\\n\\nChanges on EGM head `77d7686bf247278684c440528bdcefecbbfa0664`:\\n- Signal IDs now bind project ID + provider/repository/source ID + body digest; the trusted intake validator enforces the same identity.\\n- Signal snapshots are staged in the destination directory, flushed, and published with a no-overwrite hard link; concurrent duplicate intake returns the already-published complete snapshot. Regression coverage exercises concurrent writers.\\n- Successful Execution Receipt checks require an exact tested SHA and an HTTPS evidence URL. GitHub Actions run URLs additionally require a matching numeric run ID.\\n- T2/T3 Goldfish completion is accepted only when `reviewed_sha` equals the receipt `head_sha`.\\n- The intake validator is invoked as `python -m tools.validate_intake_pr`; a CLI-entrypoint test covers this module invocation.\\n- Policy/runtime guidance and migration provenance statements now match the enforced schemas and actual available source evidence.\\n\\nValidation on ",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#issuecomment-6944417529",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "captured_at": "2026-12-01T09:35:03Z",
+      "excerpt_sha256": "da5e246d9a7da48a2cada6b812aa3103e0d3ec224c3bd783c943e22dd5b62485",
+      "source_id": "github_comment-6944417529",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-11-17T09:43:33Z",
+      "source_updated_at": "2026-11-17T09:43:33Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-aa3f1476d4474ef237ec54b6.json"
+}

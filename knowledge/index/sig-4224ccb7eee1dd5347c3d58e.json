@@ -1,0 +1,36 @@
+{
+  "id": "sig-4224ccb7eee1dd5347c3d58e",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Minor** · **Functional Correctness** · **Quick win**\\n\\n**Compare against the merge base, not the base branch tip.**\\n\\n`changed_paths` uses `base...HEAD`, which diffs from the merge base. Line 52 reads the \\\"before\\\" content from `base:path`, which is the current tip of the base branch. Assume `main` has appended `e3` to `knowledge/evidence/history.jsonl` after the PR branched. Assume the PR appends `e4` to the same file, and the PR head is checked out without the merge. `changed_paths` reports the file as `M`. `before` then contains `e3` and `after` does not. `len(after) < len(before)` returns False and the guard reports an append-only violation for a valid append. If both sides appended a different record, the prefix comparison fails in the same way.\\n\\nCompute `git merge-base base HEAD` once and use it for the \\\"before\\\" side. Add a test where the base branch advances after branching.\\n\\n<details>\\n<summary>Proposed fix</summary>\\n<dl>\\n",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4585534533",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "1e4eff3ccd579900b4c66a46057df00669017771",
+      "captured_at": "2026-12-01T09:34:59Z",
+      "excerpt_sha256": "1576a1508685b932e264bfb2498f668a4ade2c86ea5d96255a73f8243f93fb89",
+      "source_id": "github_comment-4585534533",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-16T12:10:39Z",
+      "source_updated_at": "2026-11-16T12:46:13Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-4224ccb7eee1dd5347c3d58e.json"
+}

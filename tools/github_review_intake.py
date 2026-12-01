@@ -376,7 +376,7 @@ def staged_signal_paths() -> set[str]:
 def stage_generated_paths() -> None:
     """Stage only generated paths that exist in this checkout."""
     paths = [
-        path for path in ("knowledge/inbox", "knowledge/index.json")
+        path for path in ("knowledge/inbox", "knowledge/index")
         if Path(path).exists()
     ]
     if paths:

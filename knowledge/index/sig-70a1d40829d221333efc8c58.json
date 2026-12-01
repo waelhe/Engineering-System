@@ -1,0 +1,36 @@
+{
+  "id": "sig-70a1d40829d221333efc8c58",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Minor** · **Data Integrity & Integration** · **Quick win**\\n\\n**Correct the provenance claim for Evidence records.**\\n\\n`evidence-source-cr-2026-10-25-26` links to a branch URL without a line anchor. It does not have the exact line permalink claimed here. A reviewer cannot use that URL to verify the imported snapshot after the branch changes. Record the pinned source section, or identify this provenance gap as outstanding. ([raw.githubusercontent.com](https://raw.githubusercontent.com/waelhe/Engineering-System/27bc224cf52d1181b3e5ea33623f39e03828d9d6/knowledge/evidence/app-java-v3-evidence-2026-11-13.jsonl))\\n\\n<!-- ai-agent-prompt:start -->\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot.svg\\\" width=\\\"16\\\" height=\\",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4597069331",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "27bc224cf52d1181b3e5ea33623f39e03828d9d6",
+      "captured_at": "2026-12-01T09:34:59Z",
+      "excerpt_sha256": "b77503a56b5ff2ad39aa53e7eb8b493b8a72e6f71058626e422b188543a1b1a4",
+      "source_id": "github_comment-4597069331",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-17T08:29:52Z",
+      "source_updated_at": "2026-11-19T20:58:43Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-70a1d40829d221333efc8c58.json"
+}

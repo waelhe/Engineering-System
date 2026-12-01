@@ -1,0 +1,30 @@
+{
+  "id": "finding-issue-780",
+  "type": "finding",
+  "project_id": "app-java-v3",
+  "title": "ISSUE-780 — Tax-class and configuration behavior is split between NOT_STARTED and BLOCKED_BY_DECISION under D-TAX-001.",
+  "summary": "Tax-class and configuration behavior is split between NOT_STARTED and BLOCKED_BY_DECISION under D-TAX-001.",
+  "assessment": "observed",
+  "lifecycle": "investigating",
+  "approval": "proposed",
+  "tags": [
+    "legacy-migration",
+    "app-java-v3"
+  ],
+  "scope": {
+    "repositories": [
+      "waelhe/app-java-v3"
+    ]
+  },
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_issue",
+      "uri": "https://github.com/waelhe/app-java-v3/issues/780",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z",
+      "issue_number": 780
+    }
+  ],
+  "path": "knowledge/findings/app-java-v3-findings-2026-11-13.jsonl"
+}

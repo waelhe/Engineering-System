@@ -1,0 +1,30 @@
+{
+  "id": "evidence-repair-pr-829",
+  "type": "evidence",
+  "project_id": "app-java-v3",
+  "title": "PR #829 repair review reconciliation",
+  "summary": "All 12 CodeRabbit threads resolved before the A2 repair merged; E-33..E-42 record the mechanisms.",
+  "assessment": "observed",
+  "lifecycle": "investigating",
+  "approval": "not_required",
+  "tags": [
+    "legacy-migration",
+    "app-java-v3"
+  ],
+  "scope": {
+    "repositories": [
+      "waelhe/app-java-v3"
+    ]
+  },
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_pr",
+      "uri": "https://github.com/waelhe/app-java-v3/pull/829",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z",
+      "pr_number": 829
+    }
+  ],
+  "path": "knowledge/evidence/app-java-v3-evidence-2026-11-13.jsonl"
+}

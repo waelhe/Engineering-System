@@ -1,0 +1,29 @@
+{
+  "id": "evidence-pr834-copilot-review-attempt",
+  "type": "evidence",
+  "project_id": "app-java-v3",
+  "title": "PR #834 Copilot review attempt was not created",
+  "summary": "GitHub reported that the actor has no Copilot license including code review, or code review is disabled by organization policy. No Copilot review or review comments were created.",
+  "assessment": "observed",
+  "lifecycle": "investigating",
+  "approval": "not_required",
+  "tags": [
+    "legacy-migration",
+    "app-java-v3"
+  ],
+  "scope": {
+    "repositories": [
+      "waelhe/app-java-v3"
+    ]
+  },
+  "relations": [],
+  "sources": [
+    {
+      "kind": "other",
+      "uri": "https://github.com/waelhe/app-java-v3/actions/runs/43405862376",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z"
+    }
+  ],
+  "path": "knowledge/evidence/app-java-v3-evidence-2026-11-13.jsonl"
+}

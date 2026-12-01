@@ -1,0 +1,35 @@
+{
+  "id": "sig-cb2317406e91231af9ea5cd3",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"Verification on the final PR #1 head `2037431663b075bb49e796e96394257bf08dcf4f`:\\n\\n- CI [#44996291770](https://github.com/waelhe/Engineering-System/actions/runs/44996291770) completed **success** on this exact SHA: **80 passed in 3.75s**, knowledge/migration/receipt/index/append-only checks passed, and OpenAI + Claude runtime packages built successfully.\\n- The cross-repository intake proposal now includes the exact least-privilege GitHub App token configuration from the official action and GitHub API permission docs.\\n- No GitHub App was installed, no secrets were created, and no source-repository permissions were changed.\\n\\nThe 72 existing inline threads remain resolved. Fresh independent review and human approval are still required; historical CodeRabbit review submissions remain `CHANGES_REQUESTED`.\",\"path\":null,\"line\":null,\"original_line\":null,\"diff_hunk\":null,\"commit_id\":null,\"created_at\":\"2026-11-22T07:03:32Z\",\"updated_at\":\"2026-11-22T07:03:32Z\",\"author_login\":\"waelhe\",\"author_association\":\"OWNER\"}",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#issuecomment-7075686285",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "captured_at": "2026-12-01T09:35:04Z",
+      "excerpt_sha256": "87e5b0b785d9420647da547954374ac8bd3bcc517b056d0673ae5470b8a51be1",
+      "source_id": "github_comment-7075686285",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-11-22T07:03:32Z",
+      "source_updated_at": "2026-11-22T07:03:32Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-cb2317406e91231af9ea5cd3.json"
+}

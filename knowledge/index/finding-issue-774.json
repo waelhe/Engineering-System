@@ -1,0 +1,30 @@
+{
+  "id": "finding-issue-774",
+  "type": "finding",
+  "project_id": "app-java-v3",
+  "title": "ISSUE-774 — Discount/voucher semantics are not fully proven: manual discount precedence, voucher suppression/restoration, shipping-voucher exceptions and manual line discounts.",
+  "summary": "Discount/voucher semantics are not fully proven: manual discount precedence, voucher suppression/restoration, shipping-voucher exceptions and manual line discounts.",
+  "assessment": "observed",
+  "lifecycle": "investigating",
+  "approval": "proposed",
+  "tags": [
+    "legacy-migration",
+    "app-java-v3"
+  ],
+  "scope": {
+    "repositories": [
+      "waelhe/app-java-v3"
+    ]
+  },
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_issue",
+      "uri": "https://github.com/waelhe/app-java-v3/issues/774",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z",
+      "issue_number": 774
+    }
+  ],
+  "path": "knowledge/findings/app-java-v3-findings-2026-11-13.jsonl"
+}

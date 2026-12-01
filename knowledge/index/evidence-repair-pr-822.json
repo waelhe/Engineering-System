@@ -1,0 +1,30 @@
+{
+  "id": "evidence-repair-pr-822",
+  "type": "evidence",
+  "project_id": "app-java-v3",
+  "title": "PR #822 repair review reconciliation",
+  "summary": "Spring Boot unresolved-placeholder fail-fast and URI query/fragment rejection; PR remains open.",
+  "assessment": "observed",
+  "lifecycle": "investigating",
+  "approval": "not_required",
+  "tags": [
+    "legacy-migration",
+    "app-java-v3"
+  ],
+  "scope": {
+    "repositories": [
+      "waelhe/app-java-v3"
+    ]
+  },
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_pr",
+      "uri": "https://github.com/waelhe/app-java-v3/pull/822",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z",
+      "pr_number": 822
+    }
+  ],
+  "path": "knowledge/evidence/app-java-v3-evidence-2026-11-13.jsonl"
+}
