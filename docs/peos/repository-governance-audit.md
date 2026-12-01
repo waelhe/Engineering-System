@@ -1,6 +1,6 @@
 # Main-branch repository governance audit
 
-**Capture date:** 2026-12-01  
+**Capture date:** 2026-12-01 (backend main SHA refreshed after PR #850 merge)  
 **Capture method:** direct, read-only GitHub REST API GET requests for each repository's `main` branch metadata, active repository rulesets, and exact matching ruleset definitions.  
 **Policy registry:** `registry/peos/repository-governance.json`.  
 **Write boundary:** this audit does not create, modify, or delete rulesets.
@@ -9,7 +9,7 @@
 
 | Repository | Main SHA | Branch protected | Rulesets API | Active ruleset | Required check |
 |---|---|---:|---|---|---|
-| `waelhe/app-java-v3` | `9b5e29a` | true | Readable | #22305466 | Build & Test (JDK 25), Full Integration Test (JDK 25), CodeQL Analyze (Java 25), Container Image Scan (Docker), CodeRabbit, CodeRabbit Gate |
+| `waelhe/app-java-v3` | `5969f00` | true | Readable | #22305466 | Build & Test (JDK 25), Full Integration Test (JDK 25), CodeQL Analyze (Java 25), Container Image Scan (Docker), CodeRabbit, CodeRabbit Gate |
 | `waelhe/marketplace-admin` | `2bbab24` | true | Readable | #28488563 | Materialize pinned Dashboard, apply overlay, type-check and build |
 | `waelhe/Engineering-System` | `7dcf514` | true | Readable | #28460263 | validate |
 | `waelhe/mobile-marketplace` | `3e2357a` | false | HTTP 403 — plan-limited | Not inspectable | Not inspectable |
