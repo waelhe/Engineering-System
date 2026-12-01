@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "sig-7c7a7e5592ec35c66c70223c",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #20 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\\n<!-- This is an auto-generated comment: skip review by coderabbit.ai -->\\n\\n> [!IMPORTANT]\\n> ## Review skipped\\n> \\n> Bot user detected.\\n> \\n> To trigger a single review, invoke the `@coderabbitai review` command.\\n> \\n> <details>\\n> <summary><strong><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Run configuration</strong></summary>\\n> <dl>\\n> <dd>\\n> <br>\\n> \\n> - **Source mode**: Auto\\n> - **Repository**: Unavailable\\n> - **Branch**: Unavailable\\n> - **File**: No configuration file from this repository applied\\n> - **Commit**: Unavailable\\n> - **Layers**: Organization UI\\n> - **Review profile**: ASSERTIVE\\n> - **Plan**: Advanced\\n> - **Run ID**: `b1801a56-2f89-4830-9498-94776a347ed7`\\n> \\n> </dd>\\n> </dl>\\n> </details>\\n> \\n> You can disable this status message by setting",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:51:26Z",
+  "updated_at": "2026-12-01T09:51:26Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-7307300514",
+  "source_id": "github_comment-7307300514",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-12-01T09:51:11Z",
+  "source_updated_at": "2026-12-01T09:51:11Z",
+  "event_action": "workflow_run",
+  "payload_digest": "522bc749798ad135e16ed3b501c59e1cf3b0f89f6c1255b68075d9ec66f7f934",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/20#issuecomment-7307300514",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 20,
+      "captured_at": "2026-12-01T09:51:26Z",
+      "excerpt_sha256": "5a11a5692befc19156633b4ce8ca043df558313411e1d19fecfdf4189749f2c1",
+      "source_id": "github_comment-7307300514",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-01T09:51:11Z",
+      "source_updated_at": "2026-12-01T09:51:11Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "relations": []
+}
