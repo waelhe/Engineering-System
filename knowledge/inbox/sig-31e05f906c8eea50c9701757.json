@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "sig-31e05f906c8eea50c9701757",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #68 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated reply by CodeRabbit -->\\n<!-- CodeRabbit review command invocation: v2:1b96c46627cdaf86944521ee71482b2ebed15493c8b580d5bd0c40cfd089678f -->\\n<details>\\n<summary>Action not completed</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nReview rate limited.\\n\\n> Note: CodeRabbit is an incremental review system and does not re-review already reviewed commits. This command is applicable only when automatic reviews are paused.\\n\\n</dd>\\n</dl>\\n</details>\",\"path\":null,\"line\":null,\"original_line\":null,\"diff_hunk\":null,\"commit_id\":null,\"created_at\":\"2026-12-01T17:31:49Z\",\"updated_at\":\"2026-12-01T17:31:56Z\",\"author_login\":\"coderabbitai[bot]\",\"author_association\":\"NONE\"}",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T17:32:57Z",
+  "updated_at": "2026-12-01T17:32:57Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-7319443761",
+  "source_id": "github_comment-7319443761",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-12-01T17:31:49Z",
+  "source_updated_at": "2026-12-01T17:31:56Z",
+  "event_action": "workflow_run",
+  "payload_digest": "fd73b755bf601768d35a927e2153ab601b916a11871d58b5187c2bf914368321",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/68#issuecomment-7319443761",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 68,
+      "captured_at": "2026-12-01T17:32:57Z",
+      "excerpt_sha256": "fd73b755bf601768d35a927e2153ab601b916a11871d58b5187c2bf914368321",
+      "source_id": "github_comment-7319443761",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-01T17:31:49Z",
+      "source_updated_at": "2026-12-01T17:31:56Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "relations": []
+}
