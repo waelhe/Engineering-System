@@ -36,6 +36,7 @@ def test_governance_audit_has_separate_sink_and_read_only_source_tokens():
     assert "EGM_SOURCE_GITHUB_TOKEN" in workflow
     assert "GITHUB_TOKEN: ${{ github.token }}" in workflow
     assert "permission-metadata: read" in workflow
+    assert "permission-contents: read" in workflow
     assert "permission-pull-requests: read" not in workflow
     assert "permission-issues: read" not in workflow
     assert "permission-administration: write" not in workflow
@@ -69,6 +70,7 @@ def test_repository_governance_audit_runs_sink_only_without_external_app():
     assert "python tools/audit_repository_governance.py --config registry/peos/repository-governance.json --sink-only" in workflow
     assert "EGM_SOURCE_GITHUB_TOKEN" in workflow
     assert "permission-metadata: read" in workflow
+    assert "permission-contents: read" in workflow
 
 
 
