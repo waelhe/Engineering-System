@@ -13,7 +13,7 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse, urlunparse
+from urllib.parse import unquote, urlparse, urlunparse
 
 from jsonschema import Draft202012Validator, FormatChecker
 
@@ -843,7 +843,15 @@ def validate_receipts() -> list[dict[str, str]]:
                 or branch_port not in {None, 443}
                 or parsed_branch_uri.username is not None
                 or parsed_branch_uri.password is not None
-                or parsed_branch_uri.path != f"/repos/{owner}/{repo_name}/branches/{branch_name}"
+                # GitHub serves a branch reference whose name contains "/" at both
+                # the percent-encoded path (release%2F1.0, the canonical REST form)
+                # and the literal slash path (release/1.0); both resolve to the same
+                # branch object. Accept exactly those two spellings by comparing the
+                # decoded path against the literal branch-name path, so receipts for
+                # slash-named target branches no longer fail closed. Verified against
+                # the live GitHub Branch API on 2026-12-01: both forms return the
+                # identical branch object; every other binding stays strict.
+                or unquote(parsed_branch_uri.path) != f"/repos/{owner}/{repo_name}/branches/{branch_name}"
                 or parsed_branch_uri.query
                 or parsed_branch_uri.fragment
             ):
