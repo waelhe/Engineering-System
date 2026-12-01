@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-22a4cd52c2fe530a27cd5f64",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Minor** · **Stability & Availability** · **Quick win**\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Supported by static analysis</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nScript executed:\\n\\n```bash\\nset -u\\necho \\\"== workflows referencing the intake collector ==\\\"\\nrg -n -F -e 'github_review_intake' -- .github/ || test \\\"$?\\\" -eq 1\\necho\\necho \\\"== token sources in the intake workflow(s) ==\\\"\\nfor f in $(rg -l -F -e 'github_review_intake' -- .github/ 2>/dev/null); do\\n  echo \\\"--- $f ---\\\"\\n  cat -n \\\"$f\\\"\\ndone\\necho\\necho \\\"== knowledge-validation workflow triggers and jobs ==\\\"\\ntest -f .github/workflows/knowledge-validation.y",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:34:59Z",
+  "updated_at": "2026-12-01T09:34:59Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4585534523",
+  "source_id": "github_comment-4585534523",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-11-16T12:10:39Z",
+  "source_updated_at": "2026-11-16T12:10:42Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "be07066874c47961da4cdfb7c8ce975b6b3bcad7881c87caaf4d3cad13698c58",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4585534523",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "1e4eff3ccd579900b4c66a46057df00669017771",
+      "captured_at": "2026-12-01T09:34:59Z",
+      "excerpt_sha256": "2d862de88b7d49749c68b5cb2a8b47922a60e9d7df148d134c4d8332b3a6f47e",
+      "source_id": "github_comment-4585534523",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-16T12:10:39Z",
+      "source_updated_at": "2026-11-16T12:10:42Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

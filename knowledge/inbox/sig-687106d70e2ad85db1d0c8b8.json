@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-687106d70e2ad85db1d0c8b8",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Minor** · **Data Integrity & Integration** · **Quick win**\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Supported by static analysis</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nScript executed:\\n\\n```bash\\nrg -n -F -e 'def receive_signal' -e 'sha256' -e 'digest' -e 'MAX_SOURCE_BODY' -- tools/egm_knowledge.py tools/github_review_intake.py || test \\\"$?\\\" -eq 1\\nrg -n -C 12 -F -e 'def receive_signal' -- tools/egm_knowledge.py || test \\\"$?\\\" -eq 1\\n```\\n\\nRepository: waelhe/Engineering-System\\n\\nLength of output: 2845\\n\\n---\\n\\nWeb query:\\n\\n`GitHub REST API pull request review comments diff_hunk maximum size limit large single-line dif",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:35:00Z",
+  "updated_at": "2026-12-01T09:35:00Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4635147043",
+  "source_id": "github_comment-4635147043",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-11-19T21:09:36Z",
+  "source_updated_at": "2026-11-21T11:49:29Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "9bbd29da015cff0cc2205b38c5027a701b0745dd8761f90613e488c607a61073",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4635147043",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "77d7686bf247278684c440528bdcefecbbfa0664",
+      "captured_at": "2026-12-01T09:35:00Z",
+      "excerpt_sha256": "5f9a86fa99af89876a929ff80a478f810c2d321a704a7b7dc67b14813a78f1e0",
+      "source_id": "github_comment-4635147043",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-19T21:09:36Z",
+      "source_updated_at": "2026-11-21T11:49:29Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

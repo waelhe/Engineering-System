@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-566e96531e8b98bb3a89dfd6",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Major** · **Data Integrity & Integration** · **Heavy lift**\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Supported by static analysis</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nScript executed:\\n\\n```bash\\n# Locate the validator, receipt schema, and completion policy text that mention the SHA fields.\\nrg -n -F --glob '!**/node_modules/**' -e 'reviewed_sha' -e 'tested_sha' -e 'head_sha' -- . || test \\\"$?\\\" -eq 1\\necho \\\"---- validator window ----\\\"\\ncat -n tools/egm_knowledge.py | sed -n '619,720p'\\n```\\n\\nRepository: waelhe/Engineering-System\\n\\nLength of output: 21821\\n\\n---\\n\\nScript executed:\\n\\n```bash\\nrg -n -F -e 'allOf' -e '",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:35:00Z",
+  "updated_at": "2026-12-01T09:35:00Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4635147067",
+  "source_id": "github_comment-4635147067",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-11-19T21:09:36Z",
+  "source_updated_at": "2026-11-21T11:50:16Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "652b8fe1a2bbf58424e8273d64929428f7c503c4826c1ce6e9b15264f5f3393a",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4635147067",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "873e26268aa53fb223192c18bd00d02fe949c0a6",
+      "captured_at": "2026-12-01T09:35:00Z",
+      "excerpt_sha256": "340a34b16e5bc57a52028375270a14de1d39266cab8244b64d6d5bd5f8645eff",
+      "source_id": "github_comment-4635147067",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-19T21:09:36Z",
+      "source_updated_at": "2026-11-21T11:50:16Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-1b431ea7a11a23b0a8eaaad5",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Minor** · **Functional Correctness** · **Quick win**\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Supported by static analysis</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nScript executed:\\n\\n```bash\\nset -u\\ncat -n extensions/resources/execution_instructions.md | sed -n '1,40p'\\necho '--- egm-implement and source-editing references ---'\\nrg -n -F -e 'egm-implement' -e 'only local source' -e 'source-editing' -e 'write allowlist' -e 'T1' -- extensions/ . || test \\\"$?\\\" -eq 1\\n```\\n\\nRepository: waelhe/Engineering-System\\n\\nLength of output: 7373\\n\\n---\\n\\nScript executed:\\n\\n```bash\\nset -u\\ncat -n extensions/skills/egm-implement/SKIL",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:34:59Z",
+  "updated_at": "2026-12-01T09:34:59Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4597069353",
+  "source_id": "github_comment-4597069353",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-11-17T08:29:52Z",
+  "source_updated_at": "2026-11-19T20:58:46Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "df25a8ff20d188fe80d21ebd0d4d513cad4fc23678469b92f32379d6c3ed3a7d",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4597069353",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "27bc224cf52d1181b3e5ea33623f39e03828d9d6",
+      "captured_at": "2026-12-01T09:34:59Z",
+      "excerpt_sha256": "549116715a168e7e236e4d9ad7f3e3b5445c5c4ed8328e5d5cd18ea527d14e09",
+      "source_id": "github_comment-4597069353",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-17T08:29:52Z",
+      "source_updated_at": "2026-11-19T20:58:46Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

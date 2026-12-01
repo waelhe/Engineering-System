@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "sig-0fa9e314f431f303f735335c",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"Follow-up on the current PR #1 head `2037431663b075bb49e796e96394257bf08dcf4f`:\\n\\n- Added candidate project profiles for `waelhe/marketplace-admin` and the private `waelhe/mobile-marketplace`, each with a point-in-time source SHA, pinned source-file permalinks, empty module maps, and explicit `candidate` status. These profiles make the projects addressable by the canonical knowledge store; they do not certify feature or journey completion.\\n- Added `docs/designs/cross-repository-github-review-intake.md`, documenting the same-repository collector limitation and a two-token architecture: source-only GitHub App token, destination-only repository `GITHUB_TOKEN`.\\n- Tightened the proposal with a concrete `actions/create-github-app-token` v3.4.0 SHA pin and an explicit repository allowlist. The source token is scoped to exactly `app-java-v3`, `marketplace-admin`, and `mobile-marketplace`, with only metadata/pull-requests/issues read permissions; no source write/contents/actions permissions are requested.\\n- CI [#44996291770](https://github.com/waelhe/Engineering-System/actions/runs/44996291770) succeeded on this exact head: 80 tests passed, knowledge/migration/rece",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:35:04Z",
+  "updated_at": "2026-12-01T09:35:04Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-7075675125",
+  "source_id": "github_comment-7075675125",
+  "source_actor": "waelhe",
+  "source_created_at": "2026-11-22T07:02:25Z",
+  "source_updated_at": "2026-11-22T07:02:25Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "8ebbb109a845758d53986cc55c5383e934e1acac34990dae21569be138054b2b",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#issuecomment-7075675125",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "captured_at": "2026-12-01T09:35:04Z",
+      "excerpt_sha256": "6e0eb029b82838fdcba1b88f30024eedb07fc0548fa8c96f6645eb3926d3fb8e",
+      "source_id": "github_comment-7075675125",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-11-22T07:02:25Z",
+      "source_updated_at": "2026-11-22T07:02:25Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

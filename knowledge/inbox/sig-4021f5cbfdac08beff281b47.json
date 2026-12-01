@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "sig-4021f5cbfdac08beff281b47",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"@coderabbitai full review\\n\\nPlease perform a fresh full review of the entire PR at exact head `6c452ffec952641c50c63252fafe726607980200`. The branch is now held stable for this review; do not stop merely because earlier review requests became stale.\\n\\nReview all 78 changed files, including files omitted from earlier coverage. Re-check prior findings against current code and tests. Focus on:\\n- verification proof semantics, including GitHub Compare `status`, `ahead_by`, `behind_by`, target SHA and matching source record;\\n- alternate proof closure for non-code/non-reproducible findings;\\n- GitHub review intake deduplication, removed paths, ready-for-review PRs, partial overlap and index consistency;\\n- migration IDs, pinned source artifact blob SHAs and candidate source revision;\\n- GitHub Actions privilege separation and full-SHA action pins;\\n- EGM v0.1.1 pinned export and OpenAI/Claude package manifests.\\n\\nReturn a completed verdict with remaining actionable findings on this exact head. Do not count green CI or resolved threads as independent approval. If full review is blocked by provider limits or coverage, state that directly.\",\"path\":null,\"line\":null,",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:35:03Z",
+  "updated_at": "2026-12-01T09:35:03Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-6876580527",
+  "source_id": "github_comment-6876580527",
+  "source_actor": "waelhe",
+  "source_created_at": "2026-11-14T11:27:23Z",
+  "source_updated_at": "2026-11-14T11:27:23Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "7633f0cf9b371093bb4809fac5771d38f02bcf75ba92e910267efbbfc92a6989",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#issuecomment-6876580527",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "captured_at": "2026-12-01T09:35:03Z",
+      "excerpt_sha256": "f60e0b570f17c78352a9ffc700f8b9b94731c95d59d1de432517e4630dada125",
+      "source_id": "github_comment-6876580527",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-11-14T11:27:23Z",
+      "source_updated_at": "2026-11-14T11:27:23Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

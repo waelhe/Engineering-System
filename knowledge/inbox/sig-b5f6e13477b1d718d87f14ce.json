@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-b5f6e13477b1d718d87f14ce",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Minor** · **Data Integrity & Integration** · **Quick win**\\n\\n**Map unmerged repairs to `open`.**\\n\\nE-43 through E-49 describe repairs on open PRs. E-50 through E-52 describe candidate-only repairs pending verification. These records instead use `lifecycle: \\\"investigating\\\"`. The migration policy explicitly maps these repair states to `open`. Correct the structured lifecycle without changing approval or claiming closure. Also reconcile E-26, whose excerpt says the structural repair remains open. ([raw.githubusercontent.com](https://raw.githubusercontent.com/waelhe/Engineering-System/6c452ffec952641c50c63252fafe726607980200/docs/operations/legacy-migration-policy.md))\\n\\n<!-- ai-agent-prompt:start -->\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:34:58Z",
+  "updated_at": "2026-12-01T09:34:58Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4573344207",
+  "source_id": "github_comment-4573344207",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-11-14T11:39:28Z",
+  "source_updated_at": "2026-11-16T11:52:36Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "635894a8a5e0bf51f2bb2f2411e605e812754e886791842db4194be04f3740b3",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4573344207",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "6c452ffec952641c50c63252fafe726607980200",
+      "captured_at": "2026-12-01T09:34:58Z",
+      "excerpt_sha256": "f392f88b819c47c70b1c09c0feb206e37748fce3809f13feb890fe19b01cbd73",
+      "source_id": "github_comment-4573344207",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-14T11:39:28Z",
+      "source_updated_at": "2026-11-16T11:52:36Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

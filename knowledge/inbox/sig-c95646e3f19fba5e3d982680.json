@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "sig-c95646e3f19fba5e3d982680",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated reply by CodeRabbit -->\\n<!-- CodeRabbit review command invocation: v2:c4a7dccfc68ec3c13061ce24c1df60a499af4e16ad5782bef4051d4eee9256a5 -->\\n<details>\\n<summary>Action not completed</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nHead commit changed.\\n\\n</dd>\\n</dl>\\n</details>\",\"path\":null,\"line\":null,\"original_line\":null,\"diff_hunk\":null,\"commit_id\":null,\"created_at\":\"2026-11-14T11:18:36Z\",\"updated_at\":\"2026-11-14T11:23:22Z\",\"author_login\":\"coderabbitai[bot]\",\"author_association\":\"NONE\"}",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:35:02Z",
+  "updated_at": "2026-12-01T09:35:02Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-6876483000",
+  "source_id": "github_comment-6876483000",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-11-14T11:18:36Z",
+  "source_updated_at": "2026-11-14T11:23:22Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "035a815e96fea5989bf650e714b8ffc1947eadc0a744388873e1c25ef664067f",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#issuecomment-6876483000",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "captured_at": "2026-12-01T09:35:02Z",
+      "excerpt_sha256": "035a815e96fea5989bf650e714b8ffc1947eadc0a744388873e1c25ef664067f",
+      "source_id": "github_comment-6876483000",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-14T11:18:36Z",
+      "source_updated_at": "2026-11-14T11:23:22Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

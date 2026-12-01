@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-584fa74deb28d1d00b489d47",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Major** · **Functional Correctness** · **Quick win**\\n\\n**Resolve project files from the target workspace.**\\n\\nThe plugin root is the installed plugin directory, not the project under review. ([code.claude.com](https://code.claude.com/docs/en/plugins-reference)) For a different target repository, this instruction directs the verifier to the wrong project files and standards. Resolve project paths from the target workspace and use the plugin root only for bundled resources. The same correction applies to the other two Claude adapters.\\n\\n<!-- ai-agent-prompt:start -->\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Prompt for AI Agents</summary",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:34:57Z",
+  "updated_at": "2026-12-01T09:34:57Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4570637366",
+  "source_id": "github_comment-4570637366",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-11-14T01:39:33Z",
+  "source_updated_at": "2026-11-14T07:39:34Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "9247edef8a23db193a00781302cff60a7de0eb7968a363463ba1e89401a68353",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4570637366",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "d5a55a4544fc0b8811cb01171267eb5b3f9e8d9d",
+      "captured_at": "2026-12-01T09:34:57Z",
+      "excerpt_sha256": "871f36c9d1637d28311e97dc934bf9558ddfc21d53ef0a2e0fda91e066548700",
+      "source_id": "github_comment-4570637366",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-14T01:39:33Z",
+      "source_updated_at": "2026-11-14T07:39:34Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-0fc33916f1b4d82ba4f4de34",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review (CHANGES_REQUESTED) by coderabbitai[bot]",
+  "summary": "{\"state\":\"CHANGES_REQUESTED\",\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**Actionable comments posted: 13**\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/message-square-off-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/message-square-off.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Additional comments: 1</summary><blockquote>\\n<dl>\\n<dd>\\n<br>\\n\\n<details>\\n<summary>extensions/skills/egm-verify/SKILL.md-23-23: 1</summary><blockquote>\\n<dl>\\n<dd>\\n<br>\\n\\n`23-23`: **<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Major** · **Functional Correctness** · **Quick win**\\n\\n<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-warning.svg\\\" width=\\\"20\\\" height=\\\"20\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> **Unverified finding**\\nVerification ran but could not confirm this finding. It is shown for review, not as a",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:34:54Z",
+  "updated_at": "2026-12-01T09:34:54Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_review-5919730648",
+  "source_id": "github_review-5919730648",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-11-16T12:10:42Z",
+  "source_updated_at": "2026-11-16T12:10:42Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "a452c9b721d1ec1ae79c5f0b697f7255158896b204fb60dc05385ead87400625",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_review",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#pullrequestreview-5919730648",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "1e4eff3ccd579900b4c66a46057df00669017771",
+      "captured_at": "2026-12-01T09:34:54Z",
+      "excerpt_sha256": "c5e353eccdc297f4d6def27ebda96f2ffec82c8bf79b6a5440a5517cda3a82cc",
+      "source_id": "github_review-5919730648",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-16T12:10:42Z",
+      "source_updated_at": "2026-11-16T12:10:42Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-fd9431a06dae055c50797997",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Minor** · **Data Integrity & Integration** · **Quick win**\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Supported by static analysis</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nScript executed:\\n\\n```bash\\ncat -n docs/policies/verification.md | sed -n '1,45p'\\necho '--- schema workflow/type references ---'\\nrg -n -F -e 'workflow' -e '\\\"verification\\\"' -e 'alternate_proof' -- schemas/knowledge-record.schema.json || test \\\"$?\\\" -eq 1\\necho '--- manual/operational wording in policies ---'\\nrg -n -i -e 'manual' -e 'operational' -e 'alternate_proof' -- docs/policies/ || test \\\"$?\\\" -eq 1\\n```\\n\\nRepository: waelhe/Engineering-System\\n\\nL",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:34:59Z",
+  "updated_at": "2026-12-01T09:34:59Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4597069344",
+  "source_id": "github_comment-4597069344",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-11-17T08:29:52Z",
+  "source_updated_at": "2026-11-19T20:58:45Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "6cd8c5c797dc32b01e52ba3618f6b2aa09a04cb5ddf688b744b95243b844e361",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4597069344",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "873e26268aa53fb223192c18bd00d02fe949c0a6",
+      "captured_at": "2026-12-01T09:34:59Z",
+      "excerpt_sha256": "acb276e6f17d34557abf0627f1f474ecd4460698d2691765b8d76bbf86a4dfd1",
+      "source_id": "github_comment-4597069344",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-17T08:29:52Z",
+      "source_updated_at": "2026-11-19T20:58:45Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

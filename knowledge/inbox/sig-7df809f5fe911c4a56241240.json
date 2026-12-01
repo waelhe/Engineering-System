@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-7df809f5fe911c4a56241240",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Major** · **Functional Correctness** · **Quick win**\\n\\n**Invoke the collector as a module in both branches.**\\n\\nPython 3.12 adds the script directory, `tools/`, to `sys.path`, not the repository root. The import at `tools/github_review_intake.py` Line 9 therefore cannot resolve the top-level `tools` package on a clean runner. ([docs.python.org](https://docs.python.org/3.12/library/sys_path_init.html?utm_source=openai))\\n\\nThe editable installation does not fix this: `pyproject.toml` explicitly sets `py-modules = []` and declares no packages. This disables automatic package discovery. ([raw.githubusercontent.com](https://raw.githubusercontent.com/waelhe/Engineering-System/9b5219b08c87e01bed0b60e82f9debf73fb14927/pyproject.toml))\\n\\nUse `python -m tools.github_review_intake` in both commands. Module execution adds the repository root to the search path and prevents collection from stopping with `ModuleNotFoundError`. ([docs.python.org](https",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:34:56Z",
+  "updated_at": "2026-12-01T09:34:56Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4570637304",
+  "source_id": "github_comment-4570637304",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-11-14T01:39:32Z",
+  "source_updated_at": "2026-11-14T07:39:22Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "fc9a9ccc67a92473ad2782f84a7dbd278c5c958043ba8d9bbbffd12ba8ce8a43",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4570637304",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "9b5219b08c87e01bed0b60e82f9debf73fb14927",
+      "captured_at": "2026-12-01T09:34:56Z",
+      "excerpt_sha256": "9bd42dfa8e834119e00cdcffe99bd2305a5781ad33b253c5439008db08eab718",
+      "source_id": "github_comment-4570637304",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-14T01:39:32Z",
+      "source_updated_at": "2026-11-14T07:39:22Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}

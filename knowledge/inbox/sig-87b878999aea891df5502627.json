@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "sig-87b878999aea891df5502627",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"T1 documentation and evidence update on the current PR #1 head `4f4e7cafe143687c318661f5b801b12f6de64dfc`:\\n\\n- Corrected the cross-repository intake design: candidate profiles for `marketplace-admin` and `mobile-marketplace` already exist under `knowledge/projects/`; both retain empty module maps and candidate status. The text no longer claims they are missing.\\n- Documented `knowledge/execution-receipts/` in the knowledge-store guide.\\n- Added execution receipt `sync-cross-repo-profile-inventory`, marked verified against implementation SHA `661e3a61d10119fc077205dbe55baeda308df85e` and CI run [#45037037882](https://github.com/waelhe/Engineering-System/actions/runs/45037037882).\\n- CI on the current PR #1 head passed: [run #45037319149](https://github.com/waelhe/Engineering-System/actions/runs/45037319149), **80 tests passed**, knowledge/migration/receipt/index/append-only checks passed, and both OpenAI and Claude runtime package builds passed.\\n\\nNo GitHub App, external token, repository permission or cross-repository intake workflow was enabled. The historical CodeRabbit `CHANGES_REQUESTED` review objects remain; 72 inline threads are resolved, but a fresh ",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T09:35:04Z",
+  "updated_at": "2026-12-01T09:35:04Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-7081190068",
+  "source_id": "github_comment-7081190068",
+  "source_actor": "waelhe",
+  "source_created_at": "2026-11-22T15:17:29Z",
+  "source_updated_at": "2026-11-22T15:17:29Z",
+  "event_action": "workflow_dispatch",
+  "payload_digest": "bccef90f76d8b7f0e305dff28cf753ecde60cb09873ae465351c4c07a9b2e4cc",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#issuecomment-7081190068",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "captured_at": "2026-12-01T09:35:04Z",
+      "excerpt_sha256": "13a24c0e0ce3bd3cb1b0a8182c66279dcc0673e4d7b9e3e363093debbcb6a8c8",
+      "source_id": "github_comment-7081190068",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-11-22T15:17:29Z",
+      "source_updated_at": "2026-11-22T15:17:29Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "relations": []
+}
