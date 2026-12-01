@@ -1,0 +1,14 @@
+{
+  "name": "EGM Review Signal Collector (read-only)",
+  "url": "https://github.com/waelhe/Engineering-System",
+  "description": "Read-only review-signal source for the EGM Engineering-System knowledge intake. Reads pull requests and issues on the waelhe source repositories only; no write permission, no webhooks used.",
+  "hook_attributes": {
+    "url": "https://github.com/waelhe/Engineering-System",
+    "active": false
+  },
+  "public": false,
+  "default_permissions": {
+    "pull_requests": "read",
+    "issues": "read"
+  }
+}
