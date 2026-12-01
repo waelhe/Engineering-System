@@ -86,6 +86,9 @@ jobs:
       - name: Validate PEOS platform inventory snapshots
         run: python tools/peos_validate.py
 
+      - name: Validate W8 Railway production status snapshot
+        run: python tools/peos_w8_railway_validate.py
+
       - name: Verify generated knowledge index
         run: python tools/egm_knowledge.py index --check
 
