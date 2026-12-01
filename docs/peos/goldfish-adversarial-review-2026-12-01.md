@@ -89,6 +89,8 @@ All eight checks passed at `497f3c3` (commands, link contract, policy path refer
 
 Per the charter, related defects outside this PR's boundary are recorded and reported: B3 (collector fault isolation), B4 (promotion-gate validators), B5 (retention/tombstones — owner decision), B6 (index-conflict structural fix), B7 (intake branch cleanup/cap), B9 (percent-encoded branch proofs), B10 (intake limit doc/code alignment), A12 (workflow-oriented README section).
 
+Closure update 2026-12-01 (later session): B9 closed by PR #44 (squash `87d5abf`) and B10 closed by PR #46 (squash `df3c93c`); the D2 owner-gated ruleset for `marketplace-admin` was executed with the paths-filter hazard removed first. Current status of every item: `docs/peos/owner-decision-brief-2026-12-01.md`.
+
 ## Owner-gated items (not bypassed)
 
 - Cross-repository review intake and the scheduled governance audit remain disabled until the read-only source GitHub App is installed and `EGM_REVIEW_APP_CLIENT_ID`/`EGM_REVIEW_APP_PRIVATE_KEY` are configured.
