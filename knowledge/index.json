@@ -6950,6 +6950,41 @@
       "path": "knowledge/inbox/sig-368144bc30d742394770623a.json"
     },
     {
+      "id": "sig-36fa829257b3934e3989f606",
+      "type": "signal",
+      "project_id": "egm-engineering-system",
+      "title": "PR #9 review comment (comment) by coderabbitai[bot]",
+      "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\\n<!-- This is an auto-generated comment: skip review by coderabbit.ai -->\\n\\n> [!IMPORTANT]\\n> ## Review skipped\\n> \\n> Bot user detected.\\n> \\n> To trigger a single review, invoke the `@coderabbitai review` command.\\n> \\n> <details>\\n> <summary><strong><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Run configuration</strong></summary>\\n> <dl>\\n> <dd>\\n> <br>\\n> \\n> - **Source mode**: Auto\\n> - **Repository**: Unavailable\\n> - **Branch**: Unavailable\\n> - **File**: No configuration file from this repository applied\\n> - **Commit**: Unavailable\\n> - **Layers**: Organization UI\\n> - **Review profile**: ASSERTIVE\\n> - **Plan**: Advanced\\n> - **Run ID**: `6f8c1f21-bddd-4fba-86f1-668360afe2e8`\\n> \\n> </dd>\\n> </dl>\\n> </details>\\n> \\n> You can disable this status message by setting",
+      "assessment": "observed",
+      "lifecycle": "untriaged",
+      "approval": "not_required",
+      "tags": [
+        "github",
+        "review",
+        "untrusted-source"
+      ],
+      "scope": {},
+      "relations": [],
+      "sources": [
+        {
+          "kind": "github_comment",
+          "uri": "https://github.com/waelhe/Engineering-System/pull/9#issuecomment-7307023671",
+          "repository": "waelhe/Engineering-System",
+          "pr_number": 9,
+          "captured_at": "2026-12-01T09:40:01Z",
+          "excerpt_sha256": "1ce10c2c233653d5f506ede6f1f59a861579db335d463216a645a3ddb272e55b",
+          "source_id": "github_comment-7307023671",
+          "trust_level": "untrusted_source",
+          "actor_login": "coderabbitai[bot]",
+          "author_association": "NONE",
+          "source_created_at": "2026-12-01T09:39:46Z",
+          "source_updated_at": "2026-12-01T09:39:46Z",
+          "event_action": "workflow_run"
+        }
+      ],
+      "path": "knowledge/inbox/sig-36fa829257b3934e3989f606.json"
+    },
+    {
       "id": "sig-38f322d82c6c9ce51972d71a",
       "type": "signal",
       "project_id": "egm-engineering-system",
