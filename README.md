@@ -86,7 +86,7 @@ Set up the local tooling:
     python tools/egm_knowledge.py index --check
     python -m pytest
 
-The generated index is deterministic. Canonical records are stored in knowledge/; knowledge/index.json is generated and must not be edited manually.
+The generated index is deterministic. Canonical records are stored in knowledge/; knowledge/index/ holds one generated JSON fragment per record (named by record id) and must not be edited manually - the per-record layout keeps concurrent intake PRs conflict-free.
 
 ## Retrieve project knowledge
 

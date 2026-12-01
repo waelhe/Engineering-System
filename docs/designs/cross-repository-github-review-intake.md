@@ -99,7 +99,7 @@ If event-driven capture is later required, install a separate zero-permission ca
 5. Convert source objects into redacted, immutable Signals using the existing project-scoped source identity and payload digest.
 6. Preserve partial failures explicitly. If a configured source cannot be read or validated, do not publish a batch that silently omits it.
 7. Rebuild the index and run knowledge, migration, receipt and append-only validation from trusted destination code.
-8. Stage only `knowledge/inbox/*.json` and `knowledge/index.json`; do not checkout or execute source repository branches.
+8. Stage only `knowledge/inbox/*.json` and the per-record `knowledge/index/*.json` fragments; do not checkout or execute source repository branches.
 9. Use the destination token to publish the data-only draft PR and dispatch trusted validation against the exact returned head ref and SHA.
 10. Require ordinary human review and repository protections. Never auto-promote Signals to Findings or merge the intake PR.
 

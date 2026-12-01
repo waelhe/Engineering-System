@@ -2,6 +2,7 @@ import hashlib
 import json
 import subprocess
 import sys
+from pathlib import PurePosixPath
 from pathlib import Path
 
 import pytest
@@ -64,22 +65,30 @@ def test_intake_validator_package_module_exposes_cli_from_repository_root():
     assert "--head-sha" in result.stdout
 
 
-def test_intake_change_contract_accepts_only_new_signals_and_generated_index():
+def test_intake_change_contract_accepts_only_new_signals_and_matching_fragments():
     path, _ = sample_signal()
-    signals, index_path = validate_change_set([
+    fragment = "knowledge/index/" + PurePosixPath(path).name
+    signals, fragments = validate_change_set([
         ("A", path),
-        ("M", "knowledge/index.json"),
+        ("A", fragment),
     ])
     assert signals == [path]
-    assert index_path == "knowledge/index.json"
+    assert fragments == [fragment]
 
 
 @pytest.mark.parametrize("changes", [
-    [("M", "knowledge/inbox/sig-" + "a" * 24 + ".json"), ("M", "knowledge/index.json")],
-    [("A", "knowledge/inbox/not-a-signal.json"), ("M", "knowledge/index.json")],
-    [("A", "knowledge/inbox/sig-" + "a" * 24 + ".json"), ("A", "src/untrusted.py"), ("M", "knowledge/index.json")],
-    [("A", "knowledge/inbox/sig-" + "a" * 24 + ".json"), ("D", "knowledge/index.json")],
+    [("M", "knowledge/inbox/sig-" + "a" * 24 + ".json"), ("A", "knowledge/index/sig-" + "a" * 24 + ".json")],
+    [("A", "knowledge/inbox/not-a-signal.json"), ("A", "knowledge/index/sig-" + "a" * 24 + ".json")],
+    [("A", "knowledge/inbox/sig-" + "a" * 24 + ".json"), ("A", "src/untrusted.py"), ("A", "knowledge/index/sig-" + "a" * 24 + ".json")],
+    [("A", "knowledge/inbox/sig-" + "a" * 24 + ".json"), ("D", "knowledge/index/sig-" + "a" * 24 + ".json")],
+    # A signal without its index fragment.
     [("A", "knowledge/inbox/sig-" + "a" * 24 + ".json")],
+    # An index fragment without its signal.
+    [("A", "knowledge/index/sig-" + "a" * 24 + ".json")],
+    # A fragment for a different record than any added signal.
+    [("A", "knowledge/inbox/sig-" + "a" * 24 + ".json"), ("A", "knowledge/index/sig-" + "b" * 24 + ".json")],
+    # The legacy single-file index is no longer an accepted intake change.
+    [("A", "knowledge/inbox/sig-" + "a" * 24 + ".json"), ("M", "knowledge/index.json")],
 ])
 def test_intake_change_contract_rejects_mutations_or_code(changes):
     with pytest.raises(IntakeValidationError):
@@ -162,7 +171,8 @@ def test_validate_intake_pr_enforces_append_only_guard_before_materializing_data
         if args[0] == "rev-parse":
             return head_sha
         if args[0] == "diff":
-            return f"A\0{signal_path}\0M\0knowledge/index.json\0"
+            fragment = "knowledge/index/" + PurePosixPath(signal_path).name
+            return f"A\0{signal_path}\0A\0{fragment}\0"
         raise AssertionError(f"unexpected git command before append-only rejection: {args}")
 
     monkeypatch.setattr(intake_validation, "git", fake_git)

@@ -1,0 +1,36 @@
+{
+  "id": "sig-b5e66b8c5e84d07246ab788e",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #62 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n@waelhe Thanks for fixing cleanup on idle sweeps. I understand that failed rounds skip cleanup by design.\\n\\nI’m not marking the full finding as addressed because cleanup on failed rounds remains outside the change.\\n\\n---\\n\\n<details>\\n<summary>Learnings added</summary>\\n<dl>\\n<dd>\\n<br>\\n\\n```\\nLearnt from: waelhe\\nRepo: waelhe/Engineering-System PR: 62\\nFile: tools/github_review_intake.py:0-0\\nTimestamp: 2026-12-01T17:27:54.591Z\\nLearning: Within repository \\\"waelhe/Engineering-System\\\", only for files matching one of [\\\"tools/github_review_intake.py\\\"]: In tools/github_review_intake.py, bounded stale-branch cleanup is intended to run on successful and idle collector runs, but not on failed rounds. A later successful or idle run resumes cleanup. Do not require cleanup on failed rounds solely to make it run after every invocation.\\n```\\n\\n> Note: Learnings are effective only in the context of similar code segments. To apply general coding guidelines, please configure [review instructions](https://docs.coderabbit.ai/guides/review-instructions). You can manage existing learnings in the [app](https://app.coderabbit.ai/lear",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/62#discussion_r4758171540",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 62,
+      "commit_sha": "a63ce9a8bef5126baa5109e121a770ad6724c8c5",
+      "captured_at": "2026-12-01T17:28:07Z",
+      "excerpt_sha256": "a44846d1ddf0ad46f444272c237f9c859753db1a1f19171d4d25051f142f2138",
+      "source_id": "github_comment-4758171540",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-01T17:27:59Z",
+      "source_updated_at": "2026-12-01T17:27:59Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "path": "knowledge/inbox/sig-b5e66b8c5e84d07246ab788e.json"
+}

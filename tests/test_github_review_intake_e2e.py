@@ -175,10 +175,11 @@ def test_workflow_dispatch_collects_validates_and_publishes_one_data_only_signal
     assert stored["source_id"] == "github_review-501"
     assert stored["sources"][0]["commit_sha"] == "a" * 40
     assert stored["lifecycle"] == "untriaged"
-    assert (root / "knowledge/index.json").is_file()
+    assert (root / "knowledge/index").is_dir()
+    assert len(list((root / "knowledge/index").glob("*.json"))) == 1
 
     staged = next(args for args in git_calls if args and args[0] == "add")
-    assert staged == ("add", "--", "knowledge/inbox", "knowledge/index.json")
+    assert staged == ("add", "--", "knowledge/inbox", "knowledge/index")
     assert pushed == ["automation/knowledge-intake-12345-2"]
     assert len(dispatched) == 1
     assert dispatched[0] == {

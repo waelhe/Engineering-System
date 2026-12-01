@@ -1,0 +1,29 @@
+{
+  "id": "evidence-source-cr-2026-10-25-26",
+  "type": "evidence",
+  "project_id": "app-java-v3",
+  "title": "CR-2026-10-25-26 — CodeRabbit repository scans",
+  "summary": "Five exports 35+46+41+54+29. Fingerprint reconciliation is required; not 205 unique defects.",
+  "assessment": "observed",
+  "lifecycle": "investigating",
+  "approval": "not_required",
+  "tags": [
+    "legacy-migration",
+    "app-java-v3"
+  ],
+  "scope": {
+    "repositories": [
+      "waelhe/app-java-v3"
+    ]
+  },
+  "relations": [],
+  "sources": [
+    {
+      "kind": "other",
+      "uri": "https://github.com/waelhe/app-java-v3/blob/integration/saleor-full-commerce-20261021/docs/governance/coderabbit-agent-findings-2026-10-26.md",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z"
+    }
+  ],
+  "path": "knowledge/evidence/app-java-v3-evidence-2026-11-13.jsonl"
+}

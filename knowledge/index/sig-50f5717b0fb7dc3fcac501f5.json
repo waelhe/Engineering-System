@@ -1,0 +1,35 @@
+{
+  "id": "sig-50f5717b0fb7dc3fcac501f5",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"Updated PR #1 receipt validation against the five current CodeRabbit findings.\\n\\nChanges now on the current PR head:\\n- The policy and schema require a captured `target_branch_proof` using the GitHub Branch API. The validator binds the declared branch name and repository URL to the exact `target_sha`.\\n- Both Compare API proof URLs are parsed and checked against the GitHub API origin, receipt repository and exact ordered SHA pair.\\n- `identical` is accepted only when the two compared SHAs are equal and `ahead_by=0`; `ahead` requires different SHAs and a positive ahead count. Both comparisons retain `behind_by=0`.\\n- Target Actions URL is checked against the receipt repository and recorded run ID, in addition to matching the target `ci_run` source and target SHA.\\n- Schema-invalid receipts are reported and skipped before semantic checks, so malformed nested objects cannot crash the receipt scan.\\n\\nRegression tests now cover the branch-ref proof, hostile proof origins, SHA/status mismatches, target workflow URL mismatch and malformed nested receipt data.\\n\\nThe latest head is `2aa6baf42aec14fad02928e2196defdb870715c1`. I am not claiming CI success yet: the exa",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#issuecomment-7062303586",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "captured_at": "2026-12-01T09:35:03Z",
+      "excerpt_sha256": "d971167110896b356d5737711ce569554d35c1931622770876ad0b31998dfed6",
+      "source_id": "github_comment-7062303586",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-11-21T12:03:39Z",
+      "source_updated_at": "2026-11-21T12:03:39Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-50f5717b0fb7dc3fcac501f5.json"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "sig-70258af1900088ede6a8e0ed",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Major** · **Data Integrity & Integration** · **Quick win**\\n\\n**Tie the profile candidate SHA to the migration source SHA.**\\n\\nIf `project_profiles[0].source_candidate_sha` and the profile's `candidate_sha` change to another valid SHA, this check still passes. The later comparison only checks those two values against each other. Migrated records remain pinned to `source.candidate_sha`, so reconciliation can report PASS for inconsistent candidate provenance.\\n\\nRequire `source_candidate_sha` to equal `source_revision`. Add a regression case that changes both profile values but leaves the source and migrated records unchanged.\\n\\n<!-- ai-agent-prompt:start -->\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot.svg\\\" wid",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4572338907",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "873e26268aa53fb223192c18bd00d02fe949c0a6",
+      "captured_at": "2026-12-01T09:34:58Z",
+      "excerpt_sha256": "e531d736a3fad98b5e1e282609f3a54ac9841d817cad8224196b35af026f2091",
+      "source_id": "github_comment-4572338907",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-14T07:46:48Z",
+      "source_updated_at": "2026-11-14T08:13:21Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-70258af1900088ede6a8e0ed.json"
+}

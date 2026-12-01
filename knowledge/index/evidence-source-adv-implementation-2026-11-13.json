@@ -1,0 +1,30 @@
+{
+  "id": "evidence-source-adv-implementation-2026-11-13",
+  "type": "evidence",
+  "project_id": "app-java-v3",
+  "title": "ADV-IMPLEMENTATION-2026-11-13 — Adversarial review of defect-knowledge intake and evidence gate",
+  "summary": "Two confirmed defects were found in the new governance implementation itself: intake issue creation could race between issue_comment and a scheduled sweep, and fixed dispositions trusted an unverified workflow-run URL. Both corrections are in the current PR branch; final closure requires CI proof. G10 is a third confirmed defect: marker ownership was not verified, so human-authored lookalikes could hijack deduplication or managed-comment updates; its branch fix is pending CI.",
+  "assessment": "observed",
+  "lifecycle": "investigating",
+  "approval": "not_required",
+  "tags": [
+    "legacy-migration",
+    "app-java-v3"
+  ],
+  "scope": {
+    "repositories": [
+      "waelhe/app-java-v3"
+    ]
+  },
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_pr",
+      "uri": "https://github.com/waelhe/app-java-v3/pull/834",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z",
+      "pr_number": 834
+    }
+  ],
+  "path": "knowledge/evidence/app-java-v3-evidence-2026-11-13.jsonl"
+}

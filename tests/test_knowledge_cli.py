@@ -915,10 +915,17 @@ def test_jsonl_migration_batches_are_loaded_as_individual_records(tmp_path, monk
     loaded = knowledge.iter_records()
     assert [record["id"] for _, record in loaded] == ["case-migration-one", "case-migration-two"]
     knowledge.write_index()
-    index = json.loads((root / "knowledge/index.json").read_text(encoding="utf-8"))
-    assert index["record_count"] == 2
-    assert {item["path"] for item in index["records"]} == {"knowledge/cases/migration.jsonl"}
-    assert {item["id"] for item in index["records"]} == {"case-migration-one", "case-migration-two"}
+    index_directory = root / "knowledge/index"
+    fragments = sorted(path.name for path in index_directory.glob("*.json"))
+    assert fragments == ["case-migration-one.json", "case-migration-two.json"]
+    for name, record_id in (
+        ("case-migration-one.json", "case-migration-one"),
+        ("case-migration-two.json", "case-migration-two"),
+    ):
+        fragment = json.loads((index_directory / name).read_text(encoding="utf-8"))
+        assert fragment["id"] == record_id
+        assert fragment["path"] == "knowledge/cases/migration.jsonl"
+    assert knowledge.build_index()["record_count"] == 2
 
 def test_new_case_schema_does_not_require_legacy_excerpt_unless_migrated():
     schema = knowledge.load_schema(knowledge.RECORD_SCHEMA)
@@ -1314,3 +1321,31 @@ def test_pattern_gate_counts_distinct_cases_and_ignores_unpromoted_records(tmp_p
     )
     errors = knowledge.validate_all()
     assert any("Case -> Pattern promotion gate" in item["error"] for item in errors)
+
+
+def test_index_fragments_isolate_records_for_concurrent_merges(tmp_path, monkeypatch):
+    """Goldfish B6: adding a record touches only its own index fragment."""
+    root = isolate_store(tmp_path, monkeypatch)
+    case = sample_case("case-index-one")
+    (root / "knowledge/cases/case-index-one.json").write_text(json.dumps(case), encoding="utf-8")
+    knowledge.write_index()
+    assert knowledge.write_index(check=True)
+    first_fragment = (root / "knowledge/index/case-index-one.json").read_text(encoding="utf-8")
+
+    # A second record lands (as if from a concurrent intake PR): its own
+    # fragment appears and the first record's fragment stays byte-identical,
+    # so two PRs adding disjoint records never conflict on a shared index file.
+    other = sample_case("case-index-two")
+    (root / "knowledge/cases/case-index-two.json").write_text(json.dumps(other), encoding="utf-8")
+    knowledge.write_index()
+
+    assert (root / "knowledge/index/case-index-one.json").read_text(encoding="utf-8") == first_fragment
+    assert (root / "knowledge/index/case-index-two.json").is_file()
+    assert knowledge.write_index(check=True)
+
+    # A deferred-signal rebuild that removes a record also removes its fragment,
+    # so index --check fails closed on any drift.
+    (root / "knowledge/cases/case-index-two.json").unlink()
+    knowledge.write_index()
+    assert not (root / "knowledge/index/case-index-two.json").exists()
+    assert knowledge.write_index(check=True)

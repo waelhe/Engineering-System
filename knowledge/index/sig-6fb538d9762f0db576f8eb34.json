@@ -1,0 +1,36 @@
+{
+  "id": "sig-6fb538d9762f0db576f8eb34",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Major** · **Data Integrity & Integration** · **Quick win**\\n\\n**Bind both comparison URLs to the receipt repository.**\\n\\nA comparison URL for a different repository passes if its path ends with the expected SHA pair. The same suffix check is used for the target proof at Line 718. GitHub's Compare API identifies the repository in the endpoint path. Parse each URL and require the GitHub API origin, the receipt repository, and the exact SHA pair. Keep the repository-bound URLs in the passing fixtures valid. ([docs.github.com](https://docs.github.com/en/rest/commits/commits))\\n\\n<!-- ai-agent-prompt:start -->\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"><",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4652334908",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "bbb8b7cf13f8bcb93a46423a23b19bf3b7bb1fda",
+      "captured_at": "2026-12-01T09:35:00Z",
+      "excerpt_sha256": "c1f0930ec81ba237f1ff33ff154a2e47d6af7d51ac1303361bb9538264be01c2",
+      "source_id": "github_comment-4652334908",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-21T11:55:17Z",
+      "source_updated_at": "2026-11-21T11:55:19Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-6fb538d9762f0db576f8eb34.json"
+}

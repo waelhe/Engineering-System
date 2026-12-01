@@ -1,0 +1,30 @@
+{
+  "id": "control-d4",
+  "type": "control",
+  "project_id": "app-java-v3",
+  "title": "D4 — Modulith boundaries — `ModulithVerificationTest`.",
+  "summary": "D4: Modulith boundaries — `ModulithVerificationTest`.",
+  "assessment": "observed",
+  "lifecycle": "investigating",
+  "approval": "proposed",
+  "tags": [
+    "legacy-migration",
+    "app-java-v3"
+  ],
+  "scope": {
+    "repositories": [
+      "waelhe/app-java-v3"
+    ]
+  },
+  "relations": [],
+  "sources": [
+    {
+      "kind": "document",
+      "uri": "https://github.com/waelhe/app-java-v3/blob/f49bd15d186cf8be50c04e848b197faab3dfb47d/docs/governance/defect-knowledge/rulebook.md#L149-L149",
+      "repository": "waelhe/app-java-v3",
+      "commit_sha": "f49bd15d186cf8be50c04e848b197faab3dfb47d",
+      "captured_at": "2026-11-13T22:00:00Z"
+    }
+  ],
+  "path": "knowledge/controls/app-java-v3-controls-2026-11-13.jsonl"
+}

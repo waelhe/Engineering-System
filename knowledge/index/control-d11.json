@@ -1,0 +1,30 @@
+{
+  "id": "control-d11",
+  "type": "control",
+  "project_id": "app-java-v3",
+  "title": "D11 — Per-PR defect-knowledge receipt — .ci/check_defect_knowledge.py validates a structured receipt for every new code/runtime PR: governing authority, triggered rules, reviewed patterns, historical cases, invariants, affected doors, sibli",
+  "summary": "D11: Per-PR defect-knowledge receipt — .ci/check_defect_knowledge.py validates a structured receipt for every new code/runtime PR: governing authority, triggered rules, reviewed patterns, historical cases, invariants, affected doors, sibling search, executable tests, stable finding fingerprints and evidence-backed dispositions. The review-intake workflow captures review submissions/comments as untrusted signals; it does not classify them. A fixed finding requires a reachable fix commit and a passed GitHub verification run.",
+  "assessment": "observed",
+  "lifecycle": "investigating",
+  "approval": "proposed",
+  "tags": [
+    "legacy-migration",
+    "app-java-v3"
+  ],
+  "scope": {
+    "repositories": [
+      "waelhe/app-java-v3"
+    ]
+  },
+  "relations": [],
+  "sources": [
+    {
+      "kind": "document",
+      "uri": "https://github.com/waelhe/app-java-v3/blob/f49bd15d186cf8be50c04e848b197faab3dfb47d/docs/governance/defect-knowledge/rulebook.md#L157-L157",
+      "repository": "waelhe/app-java-v3",
+      "commit_sha": "f49bd15d186cf8be50c04e848b197faab3dfb47d",
+      "captured_at": "2026-11-13T22:00:00Z"
+    }
+  ],
+  "path": "knowledge/controls/app-java-v3-controls-2026-11-13.jsonl"
+}

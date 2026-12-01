@@ -1,0 +1,36 @@
+{
+  "id": "sig-b254ac9573d8c1b38900abd4",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Minor** · **Functional Correctness** · **Quick win**\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Supported by static analysis</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nScript executed:\\n\\n```bash\\n#!/bin/bash\\nset -eu\\n# A tracked inbox entry refutes the missing-directory precondition\\n# for this revision. Empty output requires checking earlier creation.\\ngit ls-tree -r --name-only \\\\\\n  6c452ffec952641c50c63252fafe726607980200 -- knowledge/inbox\\n\\nast-grep outline tools/egm_knowledge.py --match 'receive_signal|write_index'\\nrg -n -C3 'mkdir|knowledge/inbox' \\\\\\n  tools/github_review_intake.py tools/egm_knowledge.py \\\\\\n  tests/",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4573344293",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "6c452ffec952641c50c63252fafe726607980200",
+      "captured_at": "2026-12-01T09:34:58Z",
+      "excerpt_sha256": "f88bdab6ebbaa3f7986dea195dfa882ac8a54ec4978e16fadfbb67648ca18439",
+      "source_id": "github_comment-4573344293",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-14T11:39:28Z",
+      "source_updated_at": "2026-11-16T11:52:58Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-b254ac9573d8c1b38900abd4.json"
+}

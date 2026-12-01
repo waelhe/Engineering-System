@@ -1,0 +1,35 @@
+{
+  "id": "sig-135234f6d5a516ab91224685",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated reply by CodeRabbit -->\\n<!-- CodeRabbit review command invocation: v2:bab60a3b50394abdd1cf9f93f5b21937c73525092342a890ea8217f2eb3064a1 -->\\n<details>\\n<summary>Analysis chain</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nScript executed:\\n\\n```shell\\n#!/bin/bash\\nset -u\\nprintf '%s\\\\n' '--- Repository revision ---'\\ngit rev-parse HEAD\\nprintf '%s\\\\n' '--- Locate named files ---'\\nfd -HI -t f 'verification\\\\.md|execution-receipt\\\\.schema\\\\.json|egm_knowledge\\\\.py' .\\nprintf '%s\\\\n' '--- Validator outline ---'\\nast-grep outline tools/egm_knowledge.py --items all\\nprintf '%s\\\\n' '--- Verification policy ---'\\ncat -n docs/policies/verification.md\\nprintf '%s\\\\n' '--- Execution receipt schema ---'\\ncat -n schemas/execution-receipt.schema.json\\nprintf '%s\\\\n' '--- Knowledge validator ---'\\ncat -n tools/egm_knowledge.py\\n```\\n\\nLength of output: 69549\\n\\n---\\n\\n</dd>\\n</dl>\\n</details>\\n\\n`@waelhe` Thanks for the update. I inspected the named files at `bbb8b7cf13f8bcb93a46423a23b19bf3b7bb1fda`.\\n\\n**Preliminary finding:** `tools/egm_knowledge.py` checks the Compare URL suffix at Line 695 and Line 718, but does n",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#issuecomment-7062147041",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "captured_at": "2026-12-01T09:35:03Z",
+      "excerpt_sha256": "0de621709926bd4756b51d6756afaa01ebfe7e43a9c3b142e73a6e27c88b26db",
+      "source_id": "github_comment-7062147041",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-21T11:49:18Z",
+      "source_updated_at": "2026-11-21T11:55:27Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-135234f6d5a516ab91224685.json"
+}

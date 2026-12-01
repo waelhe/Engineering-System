@@ -1,0 +1,35 @@
+{
+  "id": "sig-d50590b372bdab42a2d9e3fe",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated reply by CodeRabbit -->\\n<!-- CodeRabbit review command invocation: v2:05645cd3d935959fbe6811816c8c0291876a3041eb95f66ddedbe79e28973f03 -->\\n<details>\\n<summary>Analysis chain</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nScript executed:\\n\\n```shell\\n#!/bin/bash\\nset -u\\nprintf '%s\\\\n' '--- Current PR state ---'\\ngh api repos/waelhe/Engineering-System/pulls/1 --jq '{state,merged,head_sha:.head.sha,base_sha:.base.sha}' || true\\nprintf '%s\\\\n' '--- Checkout revision ---'\\ngit rev-parse HEAD\\nprintf '%s\\\\n' '--- Locate referenced files ---'\\nfd -HI -t f '^(egm_knowledge\\\\.py|egm\\\\.lock\\\\.json|README\\\\.md)$' .\\nprintf '%s\\\\n' '--- Validator outline ---'\\nast-grep outline tools/egm_knowledge.py --items all\\nprintf '%s\\\\n' '--- Referenced validator checks ---'\\ncat -n tools/egm_knowledge.py | sed -n '619,641p;675,681p;749,835p'\\nprintf '%s\\\\n' '--- Upstream lock ---'\\ncat -n upstream/egm.lock.json\\nprintf '%s\\\\n' '--- Root README ---'\\ncat -n README.md\\n```\\n\\nLength of output: 18581\\n\\n---\\n\\n</dd>\\n</dl>\\n</details>\\n\\n`@waelhe` GitHub reports that PR `#1` is merged, with head `873e26268aa53fb223192c18bd00d02",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#issuecomment-7306606322",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "captured_at": "2026-12-01T09:35:04Z",
+      "excerpt_sha256": "49b78cb753e7ec08e004d65ea969c6272a40a077a6f1f4448323a2d12a33c14f",
+      "source_id": "github_comment-7306606322",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-01T09:22:27Z",
+      "source_updated_at": "2026-12-01T09:22:32Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-d50590b372bdab42a2d9e3fe.json"
+}

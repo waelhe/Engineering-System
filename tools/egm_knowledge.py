@@ -539,17 +539,47 @@ def build_index() -> dict[str, Any]:
     return {"index_version": 1, "record_count": len(items), "records": items}
 
 
+def index_fragment_path(record_id: str) -> Path:
+    return KNOWLEDGE / "index" / f"{record_id}.json"
+
+
 def write_index(check: bool = False) -> bool:
-    target = KNOWLEDGE / "index.json"
-    ensure_no_symlink(target.parent)
-    ensure_no_symlink(target)
-    rendered = json.dumps(build_index(), indent=2, ensure_ascii=False) + "\n"
+    """Write the deterministic per-record index fragments under knowledge/index/.
+
+    Goldfish B6: one JSON file per record (named by record id) replaces the
+    single knowledge/index.json. Concurrent intake PRs adding disjoint Signals
+    now touch disjoint files and can merge without index conflicts. There is
+    deliberately no aggregate manifest: a shared record_count or version file
+    would reintroduce the conflict this layout removes. The in-memory
+    build_index() still returns index_version and record_count for retrieval.
+    """
+    records = build_index()["records"]
+    rendered = {
+        item["id"]: json.dumps(item, indent=2, ensure_ascii=False) + "\n"
+        for item in records
+    }
+    directory = KNOWLEDGE / "index"
     if check:
-        return target.exists() and target.read_text(encoding="utf-8") == rendered
-    target.parent.mkdir(parents=True, exist_ok=True)
-    ensure_no_symlink(target.parent)
-    ensure_no_symlink(target)
-    target.write_text(rendered, encoding="utf-8")
+        if not directory.is_dir():
+            return False
+        existing = {path.stem: path for path in directory.glob("*.json")}
+        if set(existing) != set(rendered):
+            return False
+        return all(
+            path.read_text(encoding="utf-8") == rendered[record_id]
+            for record_id, path in existing.items()
+        )
+    directory.mkdir(parents=True, exist_ok=True)
+    ensure_no_symlink(directory)
+    for record_id, content in rendered.items():
+        target = directory / f"{record_id}.json"
+        ensure_no_symlink(target)
+        target.write_text(content, encoding="utf-8")
+    # Remove fragments of records that no longer render (for example after a
+    # deferred-signal rebuild removed staged inbox files).
+    for path in directory.glob("*.json"):
+        if path.stem not in rendered:
+            path.unlink()
     return True
 
 
@@ -1032,12 +1062,12 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "index":
             if args.check:
                 if not write_index(check=True):
-                    print("knowledge/index.json is missing or stale", file=sys.stderr)
+                    print("knowledge/index/ fragments are missing, stale or incomplete", file=sys.stderr)
                     return 1
                 print("Knowledge index is current: PASS")
             else:
                 write_index()
-                print("Generated knowledge/index.json")
+                print("Generated knowledge/index/ per-record fragments")
             return 0
         if args.command == "retrieve":
             matches = retrieve(args.query, args.project, args.limit)

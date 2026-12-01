@@ -1,0 +1,36 @@
+{
+  "id": "sig-368144bc30d742394770623a",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Major** · **Data Integrity & Integration** · **Heavy lift**\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Supported by static analysis</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nScript executed:\\n\\n```bash\\nsed -n 185,235p tools/egm_knowledge.py\\ngrep -n \\\"target\\\\|inclusion\\\\|merged\\\" schemas/knowledge-record.schema.json docs/policies/verification.md\\n```\\n\\nRepository: waelhe/Engineering-System\\n\\nLength of output: 3767\\n\\n---\\n\\n\\n\\n</dd>\\n</dl>\\n</details>\\n\\n**Require target-branch inclusion evidence before accepting closed code-defect Findings.**\\n\\n`has_successful_verification()` accepts a linked Verification when its `workfl",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4572338895",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "73819230d965e940b85dedf435e784dd64490360",
+      "captured_at": "2026-12-01T09:34:57Z",
+      "excerpt_sha256": "3b56534d182db42a6ff47f933933586cdab08e124df28a5af8ae67eacb8a14ed",
+      "source_id": "github_comment-4572338895",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-14T07:46:47Z",
+      "source_updated_at": "2026-11-14T11:19:10Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-368144bc30d742394770623a.json"
+}

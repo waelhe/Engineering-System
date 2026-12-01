@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HEAD_REF_PATTERN = re.compile(r"^automation/knowledge-intake-[0-9]+-[0-9]+$")
 HEAD_SHA_PATTERN = re.compile(r"^[0-9a-f]{40}$")
 SIGNAL_PATH_PATTERN = re.compile(r"^knowledge/inbox/sig-[0-9a-f]{24}\.json$")
+INDEX_FRAGMENT_PATTERN = re.compile(r"^knowledge/index/sig-[0-9a-f]{24}\.json$")
 DIGEST_PATTERN = re.compile(r"^[0-9a-f]{64}$")
 PROJECT_ID_PATTERN = re.compile(r"^[a-z][a-z0-9-]{2,79}$")
 
@@ -59,26 +60,32 @@ def validate_ref_name(value: str, label: str) -> str:
     return value
 
 
-def validate_change_set(changes: Iterable[tuple[str, str]]) -> tuple[list[str], str]:
+def validate_change_set(changes: Iterable[tuple[str, str]]) -> tuple[list[str], list[str]]:
     signal_paths: list[str] = []
-    index_changed = False
+    fragment_paths: list[str] = []
     for status, path in changes:
         if status == "A" and SIGNAL_PATH_PATTERN.fullmatch(path):
             signal_paths.append(path)
             continue
-        if path == "knowledge/index.json" and status == "M" and not index_changed:
-            index_changed = True
+        if status == "A" and INDEX_FRAGMENT_PATTERN.fullmatch(path):
+            fragment_paths.append(path)
             continue
         raise IntakeValidationError(
             f"intake PR contains a prohibited change: {status} {path}"
         )
     if not signal_paths:
         raise IntakeValidationError("intake PR must add at least one immutable Signal JSON file")
-    if not index_changed:
-        raise IntakeValidationError("intake PR must update generated knowledge/index.json")
+    expected_fragments = {
+        f"knowledge/index/{PurePosixPath(path).stem}.json" for path in signal_paths
+    }
+    if set(fragment_paths) != expected_fragments:
+        raise IntakeValidationError(
+            "intake PR must add exactly one index fragment per added Signal and no others "
+            f"(expected {sorted(expected_fragments)}, found {sorted(fragment_paths)})"
+        )
     if len(signal_paths) != len(set(signal_paths)):
         raise IntakeValidationError("intake PR contains duplicate Signal paths")
-    return sorted(signal_paths), "knowledge/index.json"
+    return sorted(signal_paths), sorted(fragment_paths)
 
 
 def validate_signal_record(relative_path: str, content: bytes) -> None:
@@ -240,7 +247,7 @@ def validate_intake_pr(
     all_changes = parse_name_status_z(str(git(
         "diff", "--no-renames", "--name-status", "-z", f"{base}...{head}"
     )))
-    signal_paths, index_path = validate_change_set(all_changes)
+    signal_paths, fragment_paths = validate_change_set(all_changes)
     violations = validate_changes(base, head)
     if violations:
         summary = "; ".join(
@@ -248,7 +255,7 @@ def validate_intake_pr(
         )
         raise IntakeValidationError("append-only knowledge guard failed: " + summary)
 
-    materialized = [*signal_paths, index_path]
+    materialized = [*signal_paths, *fragment_paths]
     validate_blob_modes(head, materialized)
 
     for relative in signal_paths:
@@ -261,9 +268,14 @@ def validate_intake_pr(
         with destination.open("xb") as output:
             output.write(content)
 
-    index_destination = workspace_path(index_path)
-    index_content = git("show", f"{head}:{index_path}", binary=True)
-    index_destination.write_bytes(index_content)
+    for relative in fragment_paths:
+        fragment_destination = workspace_path(relative)
+        fragment_destination.parent.mkdir(parents=True, exist_ok=True)
+        if fragment_destination.exists():
+            raise IntakeValidationError(
+                f"index fragment path already exists in trusted base: {relative}"
+            )
+        fragment_destination.write_bytes(git("show", f"{head}:{relative}", binary=True))
 
     # Execute only trusted default-branch code; PR blobs were materialized as data.
     run_trusted_validation()

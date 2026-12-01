@@ -1,0 +1,35 @@
+{
+  "id": "sig-9b672b9bdc97e2718e6d902e",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated reply by CodeRabbit -->\\n<!-- CodeRabbit review command invocation: v2:f8d7c5de7bd5de779c1a80574a86d64ec5682907a9635649b710f53426f74f75 -->\\n<details>\\n<summary>Action performed</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nFull review finished.\\n\\n</dd>\\n</dl>\\n</details>\",\"path\":null,\"line\":null,\"original_line\":null,\"diff_hunk\":null,\"commit_id\":null,\"created_at\":\"2026-11-14T11:27:32Z\",\"updated_at\":\"2026-11-14T11:39:43Z\",\"author_login\":\"coderabbitai[bot]\",\"author_association\":\"NONE\"}",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#issuecomment-6876582077",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "captured_at": "2026-12-01T09:35:03Z",
+      "excerpt_sha256": "c61936d71304b70ef7fe68565e1a320c596bb8f3c21be461783122ee5ed97dbe",
+      "source_id": "github_comment-6876582077",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-14T11:27:32Z",
+      "source_updated_at": "2026-11-14T11:39:43Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-9b672b9bdc97e2718e6d902e.json"
+}

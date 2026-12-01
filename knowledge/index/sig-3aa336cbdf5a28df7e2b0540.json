@@ -1,0 +1,36 @@
+{
+  "id": "sig-3aa336cbdf5a28df7e2b0540",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Major** · **Data Integrity & Integration** · **Quick win**\\n\\n**Check that the target workflow URL identifies the recorded run.**\\n\\nIf both `run_id` fields contain `111` and both URLs point to Actions run `987654321`, the receipt passes this gate. The source and workflow agree with each other, but they do not identify one run. Apply the Actions URL/run-ID check to target evidence as well as candidate checks. Keep the exact target SHA and source matching checks. ([docs.github.com](https://docs.github.com/en/rest/actions/workflow-runs?utm_source=openai))\\n\\n<!-- ai-agent-prompt:start -->\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Prompt to ",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4652334918",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "873e26268aa53fb223192c18bd00d02fe949c0a6",
+      "captured_at": "2026-12-01T09:35:01Z",
+      "excerpt_sha256": "3a6250b0f4808939cc5272f377df99aa9ff603dbf1489379d63fd8d492f84592",
+      "source_id": "github_comment-4652334918",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-21T11:55:18Z",
+      "source_updated_at": "2026-11-21T11:55:19Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-3aa336cbdf5a28df7e2b0540.json"
+}

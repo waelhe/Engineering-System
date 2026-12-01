@@ -1,0 +1,30 @@
+{
+  "id": "finding-issue-781",
+  "type": "finding",
+  "project_id": "app-java-v3",
+  "title": "ISSUE-781 — Commerce-channel ownership and cross-domain context need D-CHANNEL-001.",
+  "summary": "Commerce-channel ownership and cross-domain context need D-CHANNEL-001.",
+  "assessment": "observed",
+  "lifecycle": "investigating",
+  "approval": "proposed",
+  "tags": [
+    "legacy-migration",
+    "app-java-v3"
+  ],
+  "scope": {
+    "repositories": [
+      "waelhe/app-java-v3"
+    ]
+  },
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_issue",
+      "uri": "https://github.com/waelhe/app-java-v3/issues/781",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z",
+      "issue_number": 781
+    }
+  ],
+  "path": "knowledge/findings/app-java-v3-findings-2026-11-13.jsonl"
+}

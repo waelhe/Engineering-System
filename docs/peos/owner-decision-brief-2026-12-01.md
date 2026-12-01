@@ -141,7 +141,7 @@ database error. No production mutation is claimed or performed from here.
 | B3 collector fault isolation | **Closed** — per-PR fault isolation in `tools/github_review_intake.py` (recorded `failed_prs`, PR-body "Collection notes", loud all-failed exit); full pytest suite decoupled from collection and kept on the intake PR merge gate. |
 | B4 promotion-gate validators | **Closed** — promotion-gate validators in `tools/egm_knowledge.py` + schema scope requirement for approved rules; gates fire only on claimed promotions. |
 | B5 retention/tombstones | Owner decision — see D4 above. |
-| B6 index-conflict structural fix | Queued — needs design review (per-record index files). |
+| B6 index-conflict structural fix | **Closed** — per-record index fragments under `knowledge/index/`; concurrent intake PRs with disjoint Signals no longer conflict on a shared index file. |
 | B7 intake branch cleanup / open-PR cap | **Closed** — open-intake-PR cap (5) with deferral, plus bounded stale-branch cleanup after every collector run; both reported in the run output. |
 | A12 workflow-oriented README section | Queued — documentation work. |
 

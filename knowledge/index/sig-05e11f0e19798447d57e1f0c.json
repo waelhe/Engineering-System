@@ -1,0 +1,35 @@
+{
+  "id": "sig-05e11f0e19798447d57e1f0c",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"Validation update for current head `ba1eb76a8c88bd1e09a0b5c51dee54da7845c84f`:\\n\\n- Removed the duplicate `target_inclusion.required` entry that made the execution-receipt schema invalid.\\n- Kept the target-branch proof URI syntactically constrained to HTTPS while enforcing the exact GitHub API origin, repository, branch path and SHA in semantic validation.\\n- Corrected the merged-receipt regression fixture to place `target_branch_proof` inside `target_inclusion`.\\n- GitHub Actions run [#44904136470](https://github.com/waelhe/Engineering-System/actions/runs/44904136470) completed successfully on this exact head: knowledge validation, migration reconciliation, receipt validation, generated index, append-only guard, Python tests, and both runtime package builds passed.\\n- All 72 inline review threads are resolved. This does not replace a fresh independent review or human approval.\\n\\nPlease perform a fresh independent review of the current head; do not merge solely on the basis of CI.\",\"path\":null,\"line\":null,\"original_line\":null,\"diff_hunk\":null,\"commit_id\":null,\"created_at\":\"2026-11-21T12:29:48Z\",\"updated_at\":\"2026-11-21T12:29:48Z\",\"author_login\":\"waelhe\",\"aut",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#issuecomment-7062606740",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "captured_at": "2026-12-01T09:35:03Z",
+      "excerpt_sha256": "80cdd5fc7014c9927114779dce3c6004196225225df17e42f7ce9d6c83226c8e",
+      "source_id": "github_comment-7062606740",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-11-21T12:29:48Z",
+      "source_updated_at": "2026-11-21T12:29:48Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-05e11f0e19798447d57e1f0c.json"
+}

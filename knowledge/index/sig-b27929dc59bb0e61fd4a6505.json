@@ -1,0 +1,36 @@
+{
+  "id": "sig-b27929dc59bb0e61fd4a6505",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Major** · **Data Integrity & Integration** · **Quick win**\\n\\n**Require an evidence reference for checks that establish verification.**\\n\\nA verified T0 receipt can supply `head_sha=tested_sha=A` and a check containing only `name`, `status: \\\"success\\\"` and `tested_sha: A`. The schema and `validate_receipts()` accept this without a run ID, URL or retained execution artifact. The verification policy requires identifiable evidence for the exact revision. Require a nonempty evidence reference for successful proof checks, with a run ID where applicable. ([raw.githubusercontent.com](https://raw.githubusercontent.com/waelhe/Engineering-System/27bc224cf52d1181b3e5ea33623f39e03828d9d6/tools/egm_knowledge.py))\\n\\n<!-- ai-agent-prompt:start -->\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot-dark.svg\\\"><img src=\\\"https://storage.",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4597069381",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "873e26268aa53fb223192c18bd00d02fe949c0a6",
+      "captured_at": "2026-12-01T09:34:59Z",
+      "excerpt_sha256": "5e0d00a2bf8a8b19b62cffdcd36cdfe5034100f283f57eb8db7c4ff8570411b7",
+      "source_id": "github_comment-4597069381",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-17T08:29:53Z",
+      "source_updated_at": "2026-11-19T20:59:06Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-b27929dc59bb0e61fd4a6505.json"
+}

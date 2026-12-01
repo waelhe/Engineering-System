@@ -1,0 +1,36 @@
+{
+  "id": "sig-50ddb249130e8b1617af8a2b",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Major** · **Data Integrity & Integration** · **Quick win**\\n\\n**Include the project in the Signal snapshot key.**\\n\\nIf two registered projects ingest the same source and body, both requests produce the same `signal_id`. The second request returns `duplicate`, although the stored record belongs to the first project. No record remains for the second project.\\n\\nInclude `project_id` in the snapshot key. Update the corresponding ID calculation in `validate_signal_record` and add a two-project regression case.\\n\\n<!-- ai-agent-prompt:start -->\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Prompt for AI Agents</summary>\\n<dl>\\n<dd>\\n\\n```\\nTreat f",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4597069394",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "27bc224cf52d1181b3e5ea33623f39e03828d9d6",
+      "captured_at": "2026-12-01T09:35:00Z",
+      "excerpt_sha256": "e19a3a3b89058d02a9fffb4e562d5948f71e5df83763bd770385acd5aea5e2b7",
+      "source_id": "github_comment-4597069394",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-17T08:29:53Z",
+      "source_updated_at": "2026-11-19T20:59:17Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-50ddb249130e8b1617af8a2b.json"
+}

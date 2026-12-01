@@ -1,0 +1,43 @@
+{
+  "id": "finding-w6",
+  "type": "finding",
+  "project_id": "app-java-v3",
+  "title": "W6 — Staging AI/RAG configuration diverged from production despite a documented staging-is-production-like contract.",
+  "summary": "Staging AI/RAG configuration diverged from production despite a documented staging-is-production-like contract.",
+  "assessment": "observed",
+  "lifecycle": "open",
+  "approval": "proposed",
+  "tags": [
+    "legacy-migration",
+    "app-java-v3"
+  ],
+  "scope": {
+    "repositories": [
+      "waelhe/app-java-v3"
+    ]
+  },
+  "relations": [
+    {
+      "type": "related_to",
+      "target_id": "pattern-p1",
+      "note": "Legacy index association; not a root-cause equivalence assertion."
+    }
+  ],
+  "sources": [
+    {
+      "kind": "github_pr",
+      "uri": "https://github.com/waelhe/app-java-v3/pull/816",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z",
+      "pr_number": 816
+    },
+    {
+      "kind": "document",
+      "uri": "https://github.com/waelhe/app-java-v3/blob/f49bd15d186cf8be50c04e848b197faab3dfb47d/docs/governance/defect-knowledge/review-findings-index-2026-11-13.json#L1-L1030",
+      "repository": "waelhe/app-java-v3",
+      "commit_sha": "f49bd15d186cf8be50c04e848b197faab3dfb47d",
+      "captured_at": "2026-11-13T22:00:00Z"
+    }
+  ],
+  "path": "knowledge/findings/app-java-v3-findings-2026-11-13.jsonl"
+}

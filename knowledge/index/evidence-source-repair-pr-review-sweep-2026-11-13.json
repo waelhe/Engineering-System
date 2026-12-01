@@ -1,0 +1,58 @@
+{
+  "id": "evidence-source-repair-pr-review-sweep-2026-11-13",
+  "type": "evidence",
+  "project_id": "app-java-v3",
+  "title": "REPAIR-PR-REVIEW-SWEEP-2026-11-13 — CodeRabbit review refinements on repair PRs",
+  "summary": "These are distinct CodeRabbit review fingerprints raised while fixing earlier findings. They are repair refinements/secondary defects, not automatically 19 new independent product defects; each has a linked E-case and a branch-aware disposition.",
+  "assessment": "observed",
+  "lifecycle": "investigating",
+  "approval": "not_required",
+  "tags": [
+    "legacy-migration",
+    "app-java-v3"
+  ],
+  "scope": {
+    "repositories": [
+      "waelhe/app-java-v3"
+    ]
+  },
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_pr",
+      "uri": "https://github.com/waelhe/app-java-v3/pull/819",
+      "repository": "waelhe/app-java-v3",
+      "pr_number": 819,
+      "captured_at": "2026-11-13T22:00:00Z"
+    },
+    {
+      "kind": "github_pr",
+      "uri": "https://github.com/waelhe/app-java-v3/pull/821",
+      "repository": "waelhe/app-java-v3",
+      "pr_number": 821,
+      "captured_at": "2026-11-13T22:00:00Z"
+    },
+    {
+      "kind": "github_pr",
+      "uri": "https://github.com/waelhe/app-java-v3/pull/822",
+      "repository": "waelhe/app-java-v3",
+      "pr_number": 822,
+      "captured_at": "2026-11-13T22:00:00Z"
+    },
+    {
+      "kind": "github_pr",
+      "uri": "https://github.com/waelhe/app-java-v3/pull/823",
+      "repository": "waelhe/app-java-v3",
+      "pr_number": 823,
+      "captured_at": "2026-11-13T22:00:00Z"
+    },
+    {
+      "kind": "github_pr",
+      "uri": "https://github.com/waelhe/app-java-v3/pull/829",
+      "repository": "waelhe/app-java-v3",
+      "pr_number": 829,
+      "captured_at": "2026-11-13T22:00:00Z"
+    }
+  ],
+  "path": "knowledge/evidence/app-java-v3-evidence-2026-11-13.jsonl"
+}

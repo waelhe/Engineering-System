@@ -1,0 +1,30 @@
+{
+  "id": "evidence-source-cr-2026-10-29",
+  "type": "evidence",
+  "project_id": "app-java-v3",
+  "title": "CR-2026-10-29 — CodeRabbit sync review",
+  "summary": "Five merge-resolution findings, four verified main-line defects, one additional non-reproducible observation; remaining comments are review observations, not automatically accepted bugs.",
+  "assessment": "observed",
+  "lifecycle": "investigating",
+  "approval": "not_required",
+  "tags": [
+    "legacy-migration",
+    "app-java-v3"
+  ],
+  "scope": {
+    "repositories": [
+      "waelhe/app-java-v3"
+    ]
+  },
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_pr",
+      "uri": "https://github.com/waelhe/app-java-v3/pull/758",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z",
+      "pr_number": 758
+    }
+  ],
+  "path": "knowledge/evidence/app-java-v3-evidence-2026-11-13.jsonl"
+}

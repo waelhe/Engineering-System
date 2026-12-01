@@ -1,0 +1,30 @@
+{
+  "id": "finding-issue-779",
+  "type": "finding",
+  "project_id": "app-java-v3",
+  "title": "ISSUE-779 — Gift-card liability ownership and full lifecycle require owner-approved D-GC-001 decisions.",
+  "summary": "Gift-card liability ownership and full lifecycle require owner-approved D-GC-001 decisions.",
+  "assessment": "observed",
+  "lifecycle": "investigating",
+  "approval": "proposed",
+  "tags": [
+    "legacy-migration",
+    "app-java-v3"
+  ],
+  "scope": {
+    "repositories": [
+      "waelhe/app-java-v3"
+    ]
+  },
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_issue",
+      "uri": "https://github.com/waelhe/app-java-v3/issues/779",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z",
+      "issue_number": 779
+    }
+  ],
+  "path": "knowledge/findings/app-java-v3-findings-2026-11-13.jsonl"
+}

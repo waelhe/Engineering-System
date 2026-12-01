@@ -1,0 +1,36 @@
+{
+  "id": "sig-2a32b50d73ee20ba9dcfb8b3",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review (COMMENTED) by waelhe",
+  "summary": "{\"state\":\"COMMENTED\",\"body\":\"## Disposition follow-up for the 2026-11-21 CodeRabbit review\\n\\nI rechecked the five actionable findings from review commit `bbb8b7cf13f8bcb93a46423a23b19bf3b7bb1fda` against the current PR head `873e26268aa53fb223192c18bd00d02fe949c0a6`.\\n\\nThe current implementation contains the requested controls:\\n1. `target_branch_proof` binds target branch, repository API path and target SHA.\\n2. Compare API URLs are parsed and bound to the exact repository and ordered SHA pair.\\n3. Schema-invalid receipts are reported and skipped before nested semantic validation.\\n4. Candidate inclusion rejects inconsistent `identical` / `ahead` status and SHA combinations.\\n5. The target workflow URL, run ID, target SHA and `ci_run` source record must match.\\n\\nThe current head is 23 commits ahead of the reviewed commit and zero behind. Exact-head CI run [#45123180932](https://github.com/waelhe/Engineering-System/actions/runs/45123180932) completed successfully: 80 Python tests passed and both integrated OpenAI and Claude packages built. All 72 inline review threads are resolved.\\n\\nA fresh review request for `coderabbitai` was rejected by GitHub because that account is not an",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_review",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#pullrequestreview-6101904708",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "873e26268aa53fb223192c18bd00d02fe949c0a6",
+      "captured_at": "2026-12-01T09:34:55Z",
+      "excerpt_sha256": "e2485ef3bfe022c3a6af279b3d2952c573db1ec2458e79656bd943e83bf59445",
+      "source_id": "github_review-6101904708",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-11-29T07:27:09Z",
+      "source_updated_at": "2026-11-29T07:27:09Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-2a32b50d73ee20ba9dcfb8b3.json"
+}

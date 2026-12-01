@@ -1,0 +1,36 @@
+{
+  "id": "sig-e5351ffc837e96223622113c",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Major** · **Data Integrity & Integration** · **Quick win**\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Supported by static analysis</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nScript executed:\\n\\n```bash\\nrg -n -C 5 \\\\\\n  'head_sha|tested_sha|verified|exact.*(SHA|revision|tree)' \\\\\\n  docs/policies/verification.md \\\\\\n  docs/architecture \\\\\\n  tools/egm_knowledge.py \\\\\\n  tests\\n```\\n\\nRepository: waelhe/Engineering-System\\n\\nLength of output: 12836\\n\\n---\\n\\nScript executed:\\n\\n```bash\\n# Find every use of head_sha outside the already-inspected scope.\\nrg -n -F -- 'head_sha' . || test \\\"$?\\\" -eq 1\\n\\n# Show the schema's head_sha p",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4570637373",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "873e26268aa53fb223192c18bd00d02fe949c0a6",
+      "captured_at": "2026-12-01T09:34:57Z",
+      "excerpt_sha256": "961340cd3bf7c2f68c71bc1b0292c9708fa0640fb381dc408dd4b4c153c9d6e5",
+      "source_id": "github_comment-4570637373",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-14T01:39:33Z",
+      "source_updated_at": "2026-11-14T08:12:41Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-e5351ffc837e96223622113c.json"
+}

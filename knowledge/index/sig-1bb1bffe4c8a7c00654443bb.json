@@ -1,0 +1,36 @@
+{
+  "id": "sig-1bb1bffe4c8a7c00654443bb",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"تحققت من العلاقة في المدقق: `target_inclusion` يربط `tested_sha` بـ`target_sha` عبر `tested_sha_is_ancestor` ورابط `/compare/{tested_sha}...{target_sha}`، لكنه لا يثبت أن `tested_sha` يمثل `head_sha` الذي ترتبط به مراجعة Goldfish. أوافق أن هذا يسمح حاليًا بقبول تشغيل ناجح على revision غير مرتبط بالمرشح. لا أضيف افتراضًا برمجيًا مثل `tested_sha == head_sha` أو اتجاه ancestry من عندي؛ قد يكون التشغيل على merge commit بعد دمج head هو النموذج الصحيح، لكن يجب أن تحدد السياسة أي علاقة وإثباتها المقبولين. أبقيت الخيط مفتوحًا واعتبرت ذلك مانع دمج حتى يُعتمد عقد العلاقة من مالك السياسة.\",\"path\":\"tools/egm_knowledge.py\",\"line\":851,\"original_line\":706,\"diff_hunk\":\"@@ -0,0 +1,768 @@\\n+#!/usr/bin/env python3\\n+\\\"\\\"\\\"Deterministic knowledge intake, validation, indexing and retrieval for EGM.\\\"\\\"\\\"\\n+\\n+from __future__ import annotations\\n+\\n+import argparse\\n+import hashlib\\n+import json\\n+import os\\n+import re\\n+import sys\\n+import tempfile\\n+from datetime import datetime, timezone\\n+from pathlib import Path\\n+from typing import Any\\n+from urllib.parse import urlparse, urlunparse\\n+\\n+from jsonschema import Draft202012Validator, FormatChecker\\n+\\n+ROOT = Path(__file__).res",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4641262356",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "873e26268aa53fb223192c18bd00d02fe949c0a6",
+      "captured_at": "2026-12-01T09:35:00Z",
+      "excerpt_sha256": "ff5aa839f03c5d5537f3e7efb67666b6dce38005755978d7520652ec838d51f8",
+      "source_id": "github_comment-4641262356",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-11-20T10:22:00Z",
+      "source_updated_at": "2026-11-20T10:22:01Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-1bb1bffe4c8a7c00654443bb.json"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "sig-5dc4f2379e149eedfcc931e0",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #62 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n@waelhe Understood. I’m not marking the finding as addressed while automatic recovery remains deferred.\\n\\n<!-- coderabbit-skip-review-comment-follow-up -->\\n\\n---\\n\\n<details>\\n<summary>Learnings added</summary>\\n<dl>\\n<dd>\\n<br>\\n\\n```\\nLearnt from: waelhe\\nRepo: waelhe/Engineering-System PR: 62\\nFile: tools/github_review_intake.py:459-465\\nTimestamp: 2026-12-01T17:27:51.230Z\\nLearning: Within repository \\\"waelhe/Engineering-System\\\", only for files matching one of [\\\"tools/github_review_intake.py\\\"]: In tools/github_review_intake.py, equivalent_signal_batch_pending relies on a pending intake PR to preserve overlapping Signals. Consolidate or merge those intake PRs rather than discarding them unmerged, because later sweeps may not re-read a closed source PR.\\n```\\n\\n> Note: Learnings are effective only in the context of similar code segments. To apply general coding guidelines, please configure [review instructions](https://docs.coderabbit.ai/guides/review-instructions). You can manage existing learnings in the [app](https://app.coderabbit.ai/learnings).\\n\\n</dd>\\n</dl>\\n</details>\\n\\n<sub><i>You are interacting with an",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/62#discussion_r4758170500",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 62,
+      "commit_sha": "90d2fb90b17398116a490bef6b8dff0951899a60",
+      "captured_at": "2026-12-01T17:28:07Z",
+      "excerpt_sha256": "4dd0bbb0cb80ffb022325082bc1dd51d4d915f7dc8865cdf3e01caf5669af650",
+      "source_id": "github_comment-4758170500",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-01T17:27:54Z",
+      "source_updated_at": "2026-12-01T17:27:54Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "path": "knowledge/inbox/sig-5dc4f2379e149eedfcc931e0.json"
+}

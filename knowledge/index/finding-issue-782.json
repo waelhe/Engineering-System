@@ -1,0 +1,30 @@
+{
+  "id": "finding-issue-782",
+  "type": "finding",
+  "project_id": "app-java-v3",
+  "title": "ISSUE-782 — Shop/refund/return settings ownership needs D-SHOP-001 and D-SETTINGS-001.",
+  "summary": "Shop/refund/return settings ownership needs D-SHOP-001 and D-SETTINGS-001.",
+  "assessment": "observed",
+  "lifecycle": "investigating",
+  "approval": "proposed",
+  "tags": [
+    "legacy-migration",
+    "app-java-v3"
+  ],
+  "scope": {
+    "repositories": [
+      "waelhe/app-java-v3"
+    ]
+  },
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_issue",
+      "uri": "https://github.com/waelhe/app-java-v3/issues/782",
+      "repository": "waelhe/app-java-v3",
+      "captured_at": "2026-11-13T22:00:00Z",
+      "issue_number": 782
+    }
+  ],
+  "path": "knowledge/findings/app-java-v3-findings-2026-11-13.jsonl"
+}

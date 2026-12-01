@@ -1,0 +1,36 @@
+{
+  "id": "sig-38f322d82c6c9ce51972d71a",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Minor** · **Data Integrity & Integration** · **Quick win**\\n\\n**Preserve the explicit legacy status for C1, C3, and C4.**\\n\\nThese records set `legacy_status` to `\\\"No explicit status\\\"`, but their `legacy_excerpt` contains an explicit `**Status:**`. C1 and C4 state `verified-systematic`; C3 states `verified-procedural`. Consumers of the structured field therefore receive incorrect migration data.\\n\\nExtract inline status fields as well as standalone status fields. Keep `approval: \\\"proposed\\\"` unchanged.\\n\\n\\n\\n\\n\\n\\nAlso applies to: 17-18\\n\\n<!-- ai-agent-prompt:start -->\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Prompt for AI Agents</s",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4570132040",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "17f2bdf227d394bd75f1470ef9a7166cd87f40f0",
+      "captured_at": "2026-12-01T09:34:56Z",
+      "excerpt_sha256": "80c72843b8cb42179e170793313839eb3ffde427411ec81278c842b7e3d88523",
+      "source_id": "github_comment-4570132040",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-14T00:15:04Z",
+      "source_updated_at": "2026-11-14T07:38:06Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-38f322d82c6c9ce51972d71a.json"
+}

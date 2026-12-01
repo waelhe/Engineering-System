@@ -1,0 +1,36 @@
+{
+  "id": "sig-470e6dcc8bbe1e7c3c457245",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #1 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Minor** · **Functional Correctness** · **Quick win**\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/review-details.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Supported by static analysis</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nScript executed:\\n\\n```bash\\nset -u\\necho \\\"== schema file (lines 1-99) ==\\\"\\ncat -n schemas/task.schema.json | sed -n '1,99p'\\necho\\necho \\\"== references to task schema or risk triggers ==\\\"\\nrg -n -F -e 'task.schema' -e 'risk_triggers' -e 'risk_trigger' -e '\\\"tier\\\"' -e 'T1 ' -e 'workflow tier' -- . || test \\\"$?\\\" -eq 1\\necho\\necho \\\"== files mentioning T3 escalation ==\\\"\\nrg -n -e 'escalat' -e 'T3' --glob '!.git/**' -- . || test \\\"$?\\\" -eq 1\\n```\\n\\nRepository: ",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/1#discussion_r4585534503",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 1,
+      "commit_sha": "873e26268aa53fb223192c18bd00d02fe949c0a6",
+      "captured_at": "2026-12-01T09:34:59Z",
+      "excerpt_sha256": "ca81332a1d9097a64696638c0ffc8bcfc815d3515839d494d033e14d2c8322a0",
+      "source_id": "github_comment-4585534503",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-11-16T12:10:39Z",
+      "source_updated_at": "2026-11-16T12:46:06Z",
+      "event_action": "workflow_dispatch"
+    }
+  ],
+  "path": "knowledge/inbox/sig-470e6dcc8bbe1e7c3c457245.json"
+}

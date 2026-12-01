@@ -1,0 +1,35 @@
+{
+  "id": "sig-955c82d0b1a6d61977d43fc8",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #52 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated reply by CodeRabbit -->\\n<!-- CodeRabbit review command invocation: v2:a8452c621f30468f48895d3744252ebb43c803f6c1a1c72869429f6d28f55f5a -->\\n<details>\\n<summary>Action performed</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nReview triggered.\\n\\n> Note: CodeRabbit is an incremental review system and does not re-review already reviewed commits. This command is applicable only when automatic reviews are paused.\\n\\n</dd>\\n</dl>\\n</details>\",\"path\":null,\"line\":null,\"original_line\":null,\"diff_hunk\":null,\"commit_id\":null,\"created_at\":\"2026-12-01T16:03:36Z\",\"updated_at\":\"2026-12-01T16:03:36Z\",\"author_login\":\"coderabbitai[bot]\",\"author_association\":\"NONE\"}",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/52#issuecomment-7316967092",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 52,
+      "captured_at": "2026-12-01T16:03:43Z",
+      "excerpt_sha256": "60d7c1597985cd71515792b90a2a94466772b8e80d38f9dd2afac4f7aa3b5419",
+      "source_id": "github_comment-7316967092",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-01T16:03:36Z",
+      "source_updated_at": "2026-12-01T16:03:36Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "path": "knowledge/inbox/sig-955c82d0b1a6d61977d43fc8.json"
+}
