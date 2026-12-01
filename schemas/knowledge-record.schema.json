@@ -381,7 +381,8 @@
       "format": "date-time"
     },
     "event_action": {
-      "type": "string"
+      "type": "string",
+      "description": "Collector trigger event name (for example workflow_run, issue_comment, schedule, workflow_dispatch); not the GitHub action on the source object."
     },
     "source_id": {
       "type": "string"
@@ -830,7 +831,8 @@
           "format": "date-time"
         },
         "event_action": {
-          "type": "string"
+          "type": "string",
+          "description": "Collector trigger event name (for example workflow_run, issue_comment, schedule, workflow_dispatch); not the GitHub action on the source object."
         },
         "trust_level": {
           "enum": [
