@@ -1,0 +1,35 @@
+{
+  "id": "sig-c2e86326861577891762507c",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #77 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\\n<!-- This is an auto-generated comment: rate limited by coderabbit.ai -->\\n\\n> [!WARNING]\\n> ## Review limit reached\\n> \\n> You've used all free OSS reviews for now. Wait for the free limit to reset to keep reviewing this public repository.\\n> \\n> **Next included review available in 59 minutes.**\\n> \\n> [Check out review usage here](https://app.coderabbit.ai/dashboard/review-capacity?orgId=13dd4605-65c7-45de-8d87-84ac6f1f0b16).\\n> \\n> <details>\\n> <summary><strong>View limit details</strong></summary>\\n> <dl>\\n> <dd>\\n> <br>\\n> \\n> **Limit details:** You’ve used the included review currently available.\\n> \\n> [Learn how review limits work](https://docs.coderabbit.ai/management/rate-limits).\\n> \\n> **Review configuration:**\\n> \\n> <details>\\n> <summary><strong><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"a",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/77#issuecomment-7324331367",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 77,
+      "captured_at": "2026-12-02T09:37:55Z",
+      "excerpt_sha256": "8420b93f08ea0a03178bcaef9a31383c88fcb6f1ec9b12c333b1b26e14ebbb42",
+      "source_id": "github_comment-7324331367",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-01T20:14:56Z",
+      "source_updated_at": "2026-12-02T09:37:49Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "path": "knowledge/inbox/sig-c2e86326861577891762507c.json"
+}

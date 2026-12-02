@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "sig-0e3ff1b32c383ba14551da0c",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #83 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\\n<!-- review_stack_entry_start -->\\n\\n<a href=\\\"https://app.coderabbit.ai/change-stack/waelhe/Engineering-System/pull/83?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\\\"><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\\\"><source media=\\\"(prefers-color-scheme: light)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\\\" alt=\\\"Explain Change →\\\" height=\\\"32\\\"></picture></a>\\n\\n<!-- review_stack_entry_end -->\\n<!-- recent_review_status_start -->\\n\\nNo actionable comments were generated in the recent review.\\n\\n<!-- recent_review_status_end -->\\n<!-- walkthrough_start -->\\n\\n<details>\\n<summary><strong>Walkthrough</strong></summary>\\n<dl>\\n<dd>\\n<br>\\n\\nThe source payload digest excludes provider `created_at` and `updated_at` timestamps",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-02T09:39:43Z",
+  "updated_at": "2026-12-02T09:39:43Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-7341216654",
+  "source_id": "github_comment-7341216654",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-12-02T09:37:15Z",
+  "source_updated_at": "2026-12-02T09:39:41Z",
+  "event_action": "workflow_run",
+  "payload_digest": "966f60fd7bab9d0eec77b03b08c9fed9ab4e671326e892181fa71a3c3f9b20dc",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/83#issuecomment-7341216654",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 83,
+      "captured_at": "2026-12-02T09:39:43Z",
+      "excerpt_sha256": "4368eafd5887692042b0f9b15c979aa7e4d6853b0e50c4a0e61c1dcfe93ecc88",
+      "source_id": "github_comment-7341216654",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-02T09:37:15Z",
+      "source_updated_at": "2026-12-02T09:39:41Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "relations": []
+}

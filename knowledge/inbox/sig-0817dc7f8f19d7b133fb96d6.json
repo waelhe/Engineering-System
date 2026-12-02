@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "sig-0817dc7f8f19d7b133fb96d6",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #83 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated reply by CodeRabbit -->\\n<!-- CodeRabbit review command invocation: v2:ac746d417d8e3b32c7ec754801b612811a57da8949fcb8d6352acc01767633bf -->\\n`@waelhe` I’ll start a full review of this PR.\\n\\n<details>\\n<summary>Action performed</summary>\\n<dl>\\n<dd>\\n<br>\\n\\nFull review finished.\\n\\n</dd>\\n</dl>\\n</details>\",\"path\":null,\"line\":null,\"original_line\":null,\"diff_hunk\":null,\"commit_id\":null,\"created_at\":\"2026-12-02T09:37:41Z\",\"updated_at\":\"2026-12-02T09:39:46Z\",\"author_login\":\"coderabbitai[bot]\",\"author_association\":\"NONE\"}",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-02T09:40:26Z",
+  "updated_at": "2026-12-02T09:40:26Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-7341230392",
+  "source_id": "github_comment-7341230392",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-12-02T09:37:41Z",
+  "source_updated_at": "2026-12-02T09:39:46Z",
+  "event_action": "workflow_run",
+  "payload_digest": "7dfbf05102c18cbc8dee1d3534ed4433319c2a426accf9bd20cd5c2ef99a9772",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/83#issuecomment-7341230392",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 83,
+      "captured_at": "2026-12-02T09:40:26Z",
+      "excerpt_sha256": "7dfbf05102c18cbc8dee1d3534ed4433319c2a426accf9bd20cd5c2ef99a9772",
+      "source_id": "github_comment-7341230392",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-02T09:37:41Z",
+      "source_updated_at": "2026-12-02T09:39:46Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "relations": []
+}
