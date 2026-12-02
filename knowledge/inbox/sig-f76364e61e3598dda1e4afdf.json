@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "sig-f76364e61e3598dda1e4afdf",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #77 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"## Verification update — 2026-12-01\\n\\nCurrent head: `57d155041839e665eee16056fea33d8132bad4df`\\n\\n- Required `validate` check completed successfully: [run #46736096921](https://github.com/waelhe/Engineering-System/actions/runs/46736096921).\\n- PEOS inventory validation passed.\\n- Python suite: **191 passed in 13.02s**.\\n- This includes the new sink-only governance audit behavior and the read-only App manifest contract test.\\n- The manifest uses GitHub's official `statuses` permission key for Commit statuses. The governance source token requests `contents:read` plus `metadata:read` because branch metadata and ruleset GET endpoints require different read permissions.\\n- Live read-only audit refreshed the repository registry and audit report: app-java-v3, marketplace-admin, and Engineering-System each have active main rulesets; mobile-marketplace remains plan-limited on its private-repo plan and is not reported as verified.\\n- The source App is still not installed/configured. Therefore cross-repository intake and W3 exact-head capture remain disabled; sink-only governance audit now runs independently and labels external repositories `not_checked`.\\n\\nNo secret, ",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-01T20:22:04Z",
+  "updated_at": "2026-12-01T20:22:04Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-7324542914",
+  "source_id": "github_comment-7324542914",
+  "source_actor": "waelhe",
+  "source_created_at": "2026-12-01T20:21:28Z",
+  "source_updated_at": "2026-12-01T20:21:28Z",
+  "event_action": "workflow_run",
+  "payload_digest": "2a97e4f707f560af2699d42c0029973d45311abda4891df4cce47723a03a181d",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/77#issuecomment-7324542914",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 77,
+      "captured_at": "2026-12-01T20:22:04Z",
+      "excerpt_sha256": "1108da4e5a8af259ecc670d1a6c65acec3b2c05110b4b8083d13c89db22a7334",
+      "source_id": "github_comment-7324542914",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-12-01T20:21:28Z",
+      "source_updated_at": "2026-12-01T20:21:28Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "relations": []
+}
