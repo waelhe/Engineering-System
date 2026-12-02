@@ -197,11 +197,14 @@ def source_payload(repo: str, project_id: str, pr: dict[str, Any], item: dict[st
     # intake size bound; otherwise a PEM/API credential crossing the cap leaks.
     raw_body = str(item.get("body") or "")
     safe_body = redact_excerpt(raw_body, maximum=MAX_SOURCE_BODY)
+    # Keep mutable provider timestamps in the Signal provenance fields above,
+    # not in the content digest. A timestamp-only refresh must remain idempotent;
+    # semantic edits to the review/comment still create a new immutable snapshot.
     body_data = {
         "state": item.get("state"), "body": safe_body, "path": item.get("path"),
         "line": item.get("line"), "original_line": item.get("original_line"),
         "diff_hunk": item.get("diff_hunk"), "commit_id": commit_sha,
-        "created_at": created, "updated_at": updated, "author_login": login,
+        "author_login": login,
         "author_association": item.get("author_association"),
     }
     body = json.dumps(body_data, ensure_ascii=False, separators=(",", ":"))

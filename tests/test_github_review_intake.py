@@ -720,3 +720,43 @@ def test_idle_sweep_still_runs_branch_cleanup(monkeypatch, tmp_path, capsys):
         "refs/heads/automation/knowledge-intake-1-1",
         "refs/heads/automation/knowledge-intake-2-1",
     ]
+
+
+def test_source_payload_identity_ignores_timestamp_refresh_but_tracks_semantic_edits():
+    """Provider timestamp refreshes are provenance changes, not new review content."""
+    original = {
+        "id": 902,
+        "state": "CHANGES_REQUESTED",
+        "body": "Add a regression test for the retry boundary.",
+        "html_url": "https://github.com/owner/repo/pull/19#issuecomment-902",
+        "user": {"login": "reviewer"},
+        "author_association": "MEMBER",
+        "created_at": "2026-12-01T10:00:00Z",
+        "updated_at": "2026-12-01T10:00:00Z",
+        "commit_id": "a" * 40,
+    }
+    refreshed = original | {"updated_at": "2026-12-01T11:30:00Z"}
+
+    first = intake.source_payload(
+        "owner/repo", "sample-project", {"number": 19},
+        original, "github_comment", "workflow_run",
+    )
+    timestamp_refresh = intake.source_payload(
+        "owner/repo", "sample-project", {"number": 19},
+        refreshed, "github_comment", "workflow_run",
+    )
+
+    assert first["source_id"] == timestamp_refresh["source_id"]
+    assert first["body"] == timestamp_refresh["body"]
+    assert first["source_created_at"] == timestamp_refresh["source_created_at"]
+    assert first["source_updated_at"] != timestamp_refresh["source_updated_at"]
+
+    edited = refreshed | {
+        "body": "Add a regression test for the retry boundary and timeout.",
+    }
+    semantic_edit = intake.source_payload(
+        "owner/repo", "sample-project", {"number": 19},
+        edited, "github_comment", "workflow_run",
+    )
+    assert semantic_edit["source_id"] == first["source_id"]
+    assert semantic_edit["body"] != first["body"]
