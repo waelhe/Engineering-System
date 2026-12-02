@@ -32,14 +32,22 @@ Create or reuse a dedicated GitHub App installed only on these three source repo
 - `waelhe/marketplace-admin`
 - `waelhe/mobile-marketplace`
 
-Grant only:
-- Repository metadata: read (GitHub's required baseline).
+Grant this App the following **read-only installation permissions** (plus GitHub's mandatory Metadata: read baseline):
+
+- Contents: read.
 - Pull requests: read.
 - Issues: read.
+- Checks: read.
+- Commit statuses: read.
 
-Do **not** grant source Contents, Actions, Administration, Checks, Commit statuses, Deployments, or write permissions. GitHub's required/default repository Metadata permission remains read-only; the ruleset audit uses that metadata read surface for GET-only branch/ruleset inspection. The collector reads PR objects and review/comment APIs; it does not read source files or run source code.
+The union is required because the same App supports three separately scoped workflows: cross-repository review intake, W3 exact-head CI evidence, and repository-governance inspection. Do **not** grant Actions, Administration, Deployments, or any write permission. W3 needs Contents/Checks/Commit statuses only on `app-java-v3`; the review collector never reads source files.
 
-The workflow uses the official `actions/create-github-app-token` action pinned to the verified v3.4.0 commit `f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc`. It creates a repository-scoped installation token for only the three named source repositories and explicitly narrows it to `pull-requests:read` and `issues:read`. The token is short-lived and revoked by the action's post step. The governance audit also uses this token for read-only metadata requests on the same three registered source repositories; the Engineering-System sink continues to use only its own workflow token.
+Each workflow creates a short-lived installation token scoped to only its own required permissions and repositories:
+- Cross-repository review intake: `pull-requests:read` and `issues:read` on the three registered repositories.
+- W3 exact-head capture: `contents:read`, `pull-requests:read`, `checks:read`, and `commit-statuses:read` on `app-java-v3` only.
+- Governance audit: `contents:read` plus `metadata:read` on the three registered repositories; branch metadata requires Contents read, while repository rulesets require Metadata read. Both are read-only.
+
+The workflows use the official `actions/create-github-app-token` action pinned to the verified v3.4.0 commit `f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc`. Tokens expire after one hour and are revoked by the action's post step. The Engineering-System sink continues to use only its own workflow token.
 
 ### Sink token — workflow GITHUB_TOKEN
 

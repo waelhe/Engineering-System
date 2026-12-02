@@ -1,4 +1,4 @@
-"""Fail-closed validation for the W8 follow-up Railway production snapshot."""
+"""Fail-closed validation for W8 Railway status and recovery evidence."""
 
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ def _secret_key_paths(value: Any, path: str = "$") -> list[str]:
 
 
 def validate_w8_railway_status(root: Path = ROOT) -> list[str]:
-    """Validate the 2026-12-01 provider snapshot without inferring recovery."""
+    """Validate the current point-in-time Railway snapshot without inferring DB recovery."""
     errors: list[str] = []
     schema_path = root / "schemas" / "peos-w8-railway-current.schema.json"
     registry_path = root / "registry" / "peos" / "operations.w8-railway-current.json"
@@ -75,19 +75,47 @@ def validate_w8_railway_status(root: Path = ROOT) -> list[str]:
         errors.append("W8 Railway service state must be an object")
         service = {}
     if service.get("state") == "offline":
+        if service.get("status_text") != "Offline":
+            errors.append("Offline service must use the provider's Offline status text")
         if service.get("active_deployments") != []:
             errors.append("Offline service must not be represented with an active deployment")
         if service.get("replica_status") is not None:
             errors.append("Offline service replica status must remain unavailable, not inferred")
         if service.get("has_issues") is not True:
             errors.append("Offline service must retain the provider-reported issue state")
+    elif service.get("state") == "online":
+        if service.get("status_text") != "Online":
+            errors.append("Online service must use the provider's Online status text")
+        active = service.get("active_deployments")
+        if not isinstance(active, list) or not active:
+            errors.append("Online service must have a provider-reported active deployment")
+        replica = service.get("replica_status")
+        if not isinstance(replica, dict) or replica.get("running", 0) < 1:
+            errors.append("Online service must have at least one reported running replica")
+        elif replica.get("crashed", 0) > 0:
+            errors.append("Online service cannot hide provider-reported crashed replicas")
 
     latest = payload.get("latest_deployment", {})
     if not isinstance(latest, dict):
         errors.append("W8 latest deployment must be an object")
         latest = {}
+    active_ids = {
+        item.get("id")
+        for item in service.get("active_deployments", [])
+        if isinstance(item, dict)
+    } if isinstance(service.get("active_deployments"), list) else set()
     if latest.get("status") == "REMOVED" and service.get("state") != "offline":
         errors.append("REMOVED latest deployment cannot be described as a running service")
+    if service.get("state") == "online" and latest.get("id") not in active_ids:
+        errors.append("Online service latest deployment must match an active deployment")
+    deployment_verification = payload.get("deployment_verification", {})
+    if not isinstance(deployment_verification, dict):
+        errors.append("W8 deployment verification must be an object")
+        deployment_verification = {}
+    if latest.get("commit_sha") != deployment_verification.get("deployed_commit_sha"):
+        errors.append("Latest deployment SHA must match the independently recorded deployed commit SHA")
+    if latest.get("branch") != deployment_verification.get("branch"):
+        errors.append("Latest deployment branch must match the deployment verification branch")
 
     metrics = payload.get("metrics", {})
     if not isinstance(metrics, dict):
@@ -99,6 +127,12 @@ def validate_w8_railway_status(root: Path = ROOT) -> list[str]:
     names = [item.get("measurement") for item in series if isinstance(item, dict)]
     if len(names) != len(set(names)):
         errors.append("W8 Railway metric measurements must be unique")
+    if metrics.get("sample_count_per_series") == 0 and series:
+        errors.append("Zero-sample metric snapshot must not contain datapoints")
+    if metrics.get("sample_count_per_series") == 0:
+        interpretation = str(metrics.get("interpretation", "")).lower()
+        if "not queried" not in interpretation or "not inferred" not in interpretation:
+            errors.append("Unqueried metrics must explicitly say they were not queried and no capacity is inferred")
     if service.get("state") == "offline" and series:
         interpretation = str(metrics.get("interpretation", "")).lower()
         if "not proof of health" not in interpretation:
@@ -114,6 +148,8 @@ def validate_w8_railway_status(root: Path = ROOT) -> list[str]:
     if not isinstance(logs, dict):
         errors.append("W8 Railway logs evidence must be an object")
         logs = {}
+    if logs.get("status") == "NOT_QUERIED" and logs.get("returned_entries") is not None:
+        errors.append("Not-queried logs must not invent an entry count")
     if logs.get("returned_entries") == 0 and service.get("state") == "offline":
         if logs.get("status") != "REMOVED":
             errors.append("Empty deploy-log result must retain its REMOVED deployment scope")
@@ -124,14 +160,43 @@ def validate_w8_railway_status(root: Path = ROOT) -> list[str]:
         database = {}
     if database.get("live_connection_probe_performed") is not True:
         interpretation = str(database.get("interpretation", "")).lower()
-        if "not a fresh probe" not in interpretation and "not represented as a fresh probe" not in interpretation:
-            errors.append("Historical database error must not be presented as a fresh probe")
+        if "historical" not in interpretation or "not a fresh probe" not in interpretation:
+            errors.append("Historical database error must be explicitly identified as historical and not a fresh probe")
+
+    http_probe = deployment_verification.get("http_probe", {})
+    if not isinstance(http_probe, dict):
+        errors.append("W8 HTTP probe evidence must be an object")
+        http_probe = {}
+    if http_probe.get("result") != "http_200" and payload.get("recovery_proven") is True:
+        errors.append("Recovery cannot be proven without an independently observed HTTP 200 response")
+    if http_probe.get("result") == "dns_resolution_failed" and http_probe.get("http_status") is not None:
+        errors.append("DNS resolution failure cannot carry an HTTP status")
+
+    tracing = deployment_verification.get("tracing", {})
+    if not isinstance(tracing, dict):
+        errors.append("W8 tracing evidence must be an object")
+        tracing = {}
+    if tracing.get("enabled") is False and tracing.get("span_count") == 0:
+        interpretation = str(tracing.get("interpretation", "")).lower()
+        if "not proof" not in interpretation:
+            errors.append("Disabled tracing with zero spans must not be treated as proof of no traffic or health")
+
     if payload.get("recovery_proven") is True and (
         service.get("state") != "online"
         or latest.get("status") != "SUCCESS"
         or database.get("live_connection_probe_performed") is not True
+        or http_probe.get("result") != "http_200"
     ):
-        errors.append("W8 recovery cannot be proven without an online service, successful deployment and live database probe")
+        errors.append("W8 recovery requires an online service, successful deployment, live database probe and HTTP 200")
+    elif payload.get("recovery_proven") is False and (
+        service.get("state") == "online"
+        and (
+            database.get("live_connection_probe_performed") is not True
+            or http_probe.get("result") != "http_200"
+        )
+    ):
+        # Online is a Railway deployment observation, not an end-to-end recovery proof.
+        pass
 
     for path in _secret_key_paths(payload):
         errors.append(f"W8 Railway snapshot forbids secret-bearing fields at {path}")
@@ -144,4 +209,4 @@ if __name__ == "__main__":
         for failure in failures:
             print(f"ERROR: {failure}")
         raise SystemExit(1)
-    print("W8 Railway production status snapshot: valid (recovery not proven)")
+    print("W8 Railway status snapshot: valid (end-to-end/database recovery not proven)")

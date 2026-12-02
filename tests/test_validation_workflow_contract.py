@@ -35,8 +35,10 @@ def test_governance_audit_has_separate_sink_and_read_only_source_tokens():
     workflow = (ROOT / ".github" / "workflows" / "repository-governance-audit.yml").read_text(encoding="utf-8")
     assert "EGM_SOURCE_GITHUB_TOKEN" in workflow
     assert "GITHUB_TOKEN: ${{ github.token }}" in workflow
-    assert "permission-pull-requests: read" in workflow
-    assert "permission-issues: read" in workflow
+    assert "permission-metadata: read" in workflow
+    assert "permission-contents: read" in workflow
+    assert "permission-pull-requests: read" not in workflow
+    assert "permission-issues: read" not in workflow
     assert "permission-administration: write" not in workflow
 
 
@@ -58,3 +60,32 @@ def test_w3_exact_head_evidence_workflow_uses_read_only_source_permissions():
     assert "python tools/capture_w3_pr_queue.py --token-env GITHUB_TOKEN --write" in workflow
     assert "registry/peos/app-java-v3.w3-pr-queue.json" in workflow
     assert "registry/peos/app-java-v3.w3-pr-checks.json" in workflow
+
+
+
+def test_repository_governance_audit_runs_sink_only_without_external_app():
+    workflow = (ROOT / ".github" / "workflows" / "repository-governance-audit.yml").read_text(encoding="utf-8")
+    assert "if: ${{ steps.app-config.outputs.enabled == 'true' }}" in workflow
+    assert "if: ${{ steps.app-config.outputs.enabled != 'true' }}" in workflow
+    assert "python tools/audit_repository_governance.py --config registry/peos/repository-governance.json --sink-only" in workflow
+    assert "EGM_SOURCE_GITHUB_TOKEN" in workflow
+    assert "permission-metadata: read" in workflow
+    assert "permission-contents: read" in workflow
+
+
+
+def test_read_only_review_app_manifest_covers_all_workflows_without_write_permissions():
+    import json
+
+    manifest_path = ROOT / "docs" / "operations" / "egm-review-app-manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+    assert manifest["default_permissions"] == {
+        "contents": "read",
+        "pull_requests": "read",
+        "issues": "read",
+        "checks": "read",
+        "statuses": "read",
+    }
+    assert manifest["hook_attributes"]["active"] is False
+    assert manifest["public"] is False

@@ -235,3 +235,55 @@ def test_audit_repository_uses_sink_token_only_for_engineering_system(monkeypatc
 
     assert observed_tokens
     assert set(observed_tokens) == {"sink-token"}
+
+
+
+def test_sink_only_cli_audits_sink_and_reports_external_repositories_not_checked(
+    tmp_path, monkeypatch, capsys
+):
+    sink = policy()["repositories"][0] | {"repository": "waelhe/Engineering-System"}
+    external = policy()["repositories"][0] | {"repository": "waelhe/app-java-v3"}
+    config = tmp_path / "policy.json"
+    config.write_text(json.dumps({"schema_version": 1, "repositories": [sink, external]}), encoding="utf-8")
+    monkeypatch.setenv("GITHUB_TOKEN", "sink-token")
+    monkeypatch.delenv("EGM_SOURCE_GITHUB_TOKEN", raising=False)
+
+    calls = []
+
+    def fake_api(path, token):
+        calls.append((path, token))
+        if path.endswith("/branches/main"):
+            return {"name": "main", "protected": True}
+        if path.endswith("/rulesets?includes_parents=true"):
+            return [{"id": 5, "target": "branch", "enforcement": "active"}]
+        if path.endswith("/rulesets/5"):
+            return matching_ruleset()
+        raise AssertionError(path)
+
+    monkeypatch.setattr(audit, "api_get", fake_api)
+
+    assert audit.main(["--config", str(config), "--sink-only"]) == 0
+    report = json.loads(capsys.readouterr().out)
+
+    assert [item["repository"] for item in report["results"]] == ["waelhe/Engineering-System"]
+    assert report["results"][0]["status"] == "verified"
+    assert report["skipped_repositories"] == [
+        {
+            "repository": "waelhe/app-java-v3",
+            "branch": "main",
+            "status": "not_checked",
+            "reason": "Source GitHub App credentials are not configured; only the canonical sink was audited.",
+        }
+    ]
+    assert report["summary"]["not_checked"] == 1
+    assert all(token == "sink-token" for _, token in calls)
+
+
+def test_sink_only_cli_fails_closed_when_canonical_sink_policy_is_missing(tmp_path, monkeypatch, capsys):
+    config = tmp_path / "policy.json"
+    config.write_text(json.dumps(policy()), encoding="utf-8")
+    monkeypatch.setenv("GITHUB_TOKEN", "sink-token")
+    monkeypatch.delenv("EGM_SOURCE_GITHUB_TOKEN", raising=False)
+
+    assert audit.main(["--config", str(config), "--sink-only"]) == 2
+    assert "exactly one waelhe/Engineering-System" in capsys.readouterr().err

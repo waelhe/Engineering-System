@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "repository_merge_policy",
-  "snapshot_date": "2026-11-23",
+  "snapshot_date": "2026-12-01",
   "repositories": [
     {
       "repository": "waelhe/app-java-v3",
@@ -10,15 +10,35 @@
       "observed": {
         "branch_protected": true,
         "rulesets_api": "readable",
-        "active_ruleset_ids": [22305466],
-        "active_ruleset_names": ["main: CI required checks + PR-only merges"],
-        "source_sha": "9b5e29afd0a5a344a8ac04a51a51da32fe134d10"
+        "active_ruleset_ids": [
+          22305466
+        ],
+        "active_ruleset_names": [
+          "main: CI required checks + PR-only merges"
+        ],
+        "source_sha": "5969f00578961be291ef3ad6b7f90fb6aa275bdc",
+        "observed_required_status_checks": [
+          "Build & Test (JDK 25)",
+          "Full Integration Test (JDK 25)",
+          "CodeQL Analyze (Java 25)",
+          "Container Image Scan (Docker)",
+          "CodeRabbit",
+          "CodeRabbit Gate"
+        ]
       },
       "expected": {
-        "required_rules": ["deletion", "non_fast_forward", "required_linear_history", "pull_request", "required_status_checks"],
+        "required_rules": [
+          "deletion",
+          "non_fast_forward",
+          "required_linear_history",
+          "pull_request",
+          "required_status_checks"
+        ],
         "required_approving_review_count": 0,
         "require_thread_resolution": true,
-        "required_merge_methods": ["squash"],
+        "required_merge_methods": [
+          "squash"
+        ],
         "required_status_checks": [
           "Build & Test (JDK 25)",
           "Full Integration Test (JDK 25)",
@@ -34,17 +54,32 @@
       "default_branch": "main",
       "visibility": "public",
       "observed": {
-        "branch_protected": false,
+        "branch_protected": true,
         "rulesets_api": "readable",
-        "active_ruleset_ids": [],
-        "active_ruleset_names": [],
-        "source_sha": "982ecf3667d2242cab941737cb6a0bceaee7ffcb"
+        "active_ruleset_ids": [
+          28488563
+        ],
+        "active_ruleset_names": [
+          "main: CI required checks + PR-only merges"
+        ],
+        "source_sha": "2bbab24e41ca1e7bbaeb8900219bb00d7069cdf5",
+        "observed_required_status_checks": [
+          "Materialize pinned Dashboard, apply overlay, type-check and build"
+        ]
       },
       "expected": {
-        "required_rules": ["deletion", "non_fast_forward", "required_linear_history", "pull_request", "required_status_checks"],
+        "required_rules": [
+          "deletion",
+          "non_fast_forward",
+          "required_linear_history",
+          "pull_request",
+          "required_status_checks"
+        ],
         "required_approving_review_count": 0,
         "require_thread_resolution": true,
-        "required_merge_methods": ["squash"],
+        "required_merge_methods": [
+          "squash"
+        ],
         "required_status_checks": [
           "Materialize pinned Dashboard, apply overlay, type-check and build"
         ]
@@ -60,13 +95,20 @@
         "active_ruleset_ids": [],
         "active_ruleset_names": [],
         "source_sha": "3e2357ac3f5ed00cfffc51b2909c60f9f214f1f4",
-        "limitation": "GitHub returned HTTP 403: Upgrade to GitHub Pro or make this repository public to enable repository rulesets."
+        "limitation": "Live GitHub API read on 2026-12-01 returned HTTP 403: Upgrade to GitHub Pro or make this repository public to enable repository rulesets."
       },
       "expected": {
-        "required_rules": ["deletion", "non_fast_forward", "required_linear_history", "pull_request"],
+        "required_rules": [
+          "deletion",
+          "non_fast_forward",
+          "required_linear_history",
+          "pull_request"
+        ],
         "required_approving_review_count": 0,
         "require_thread_resolution": true,
-        "required_merge_methods": ["squash"],
+        "required_merge_methods": [
+          "squash"
+        ],
         "required_status_checks": []
       }
     },
@@ -75,25 +117,43 @@
       "default_branch": "main",
       "visibility": "public",
       "observed": {
-        "branch_protected": false,
+        "branch_protected": true,
         "rulesets_api": "readable",
-        "active_ruleset_ids": [],
-        "active_ruleset_names": [],
-        "source_sha": "96866d47c2ea6f54c6f6afba3442459907c03b0d"
+        "active_ruleset_ids": [
+          28460263
+        ],
+        "active_ruleset_names": [
+          "main: CI required checks + PR-only merges"
+        ],
+        "source_sha": "7dcf514acebd85bf459e4f604402e095d7172d9c",
+        "observed_required_status_checks": [
+          "validate"
+        ]
       },
       "expected": {
-        "required_rules": ["deletion", "non_fast_forward", "required_linear_history", "pull_request", "required_status_checks"],
+        "required_rules": [
+          "deletion",
+          "non_fast_forward",
+          "required_linear_history",
+          "pull_request",
+          "required_status_checks"
+        ],
         "required_approving_review_count": 0,
         "require_thread_resolution": true,
-        "required_merge_methods": ["squash"],
-        "required_status_checks": ["validate"]
+        "required_merge_methods": [
+          "squash"
+        ],
+        "required_status_checks": [
+          "validate"
+        ]
       }
     }
   ],
   "policy_notes": [
-    "The expected policy aligns with the active backend ruleset; it does not invent a new review-count requirement.",
-    "EGM's independent Goldfish/human review policy remains a separate merge gate and is not proven by a GitHub required-approving-review-count of zero.",
+    "The expected rules and check names are based on each repository's current CI and the established backend baseline; the expected approval count remains 0 in GitHub rulesets, while EGM's independent Goldfish/human review policy remains a separate acceptance requirement.",
+    "Live observations are point-in-time captures made by read-only GitHub REST API GET requests on 2026-12-01. The governance audit workflow re-reads current state; this registry is not a substitute for the live audit.",
     "The mobile private repository must remain private. Do not make it public as a workaround; repository rulesets for private repositories require a plan that supports the feature.",
-    "Observed fields are a point-in-time capture. The audit tool re-reads current GitHub state and does not write or mutate rulesets."
+    "A plan-limited result means ruleset enforcement cannot be verified through the available plan; it must never be treated as an empty ruleset list or as verified.",
+    "The app-java-v3 main SHA was refreshed to 5969f00578961be291ef3ad6b7f90fb6aa275bdc after the 2026-12-01 Dependabot merge; the active ruleset ID and required check names were re-read and remain unchanged."
   ]
 }

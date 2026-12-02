@@ -1,67 +1,71 @@
 # Main-branch repository governance audit
 
-**Capture date:** 2026-11-23  
-**Audit mode:** Read-only GitHub REST API. The audit never creates, modifies or deletes a ruleset.  
-**Policy:** `registry/peos/repository-governance.json`.
+**Capture date:** 2026-12-01 (backend main SHA refreshed after PR #850 merge)  
+**Capture method:** direct, read-only GitHub REST API GET requests for each repository's `main` branch metadata, active repository rulesets, and exact matching ruleset definitions.  
+**Policy registry:** `registry/peos/repository-governance.json`.  
+**Write boundary:** this audit does not create, modify, or delete rulesets.
 
 ## 1. Current observed state
 
-| Repository | Visibility | Branch API `protected` | Rulesets API | Disposition |
-|---|---|---:|---|---|
-| `waelhe/app-java-v3` | Public | true | Readable; active ruleset #22305466 | Existing policy baseline verified |
-| `waelhe/marketplace-admin` | Public | false | Readable; empty | Ruleset missing |
-| `waelhe/Engineering-System` | Public | false | Readable; empty | Ruleset missing |
-| `waelhe/mobile-marketplace` | Private | false | HTTP 403: plan feature unavailable | Plan-limited, not reported as an empty ruleset list |
+| Repository | Main SHA | Branch protected | Rulesets API | Active ruleset | Required check |
+|---|---|---:|---|---|---|
+| `waelhe/app-java-v3` | `5969f00` | true | Readable | #22305466 | Build & Test (JDK 25), Full Integration Test (JDK 25), CodeQL Analyze (Java 25), Container Image Scan (Docker), CodeRabbit, CodeRabbit Gate |
+| `waelhe/marketplace-admin` | `2bbab24` | true | Readable | #28488563 | Materialize pinned Dashboard, apply overlay, type-check and build |
+| `waelhe/Engineering-System` | `7dcf514` | true | Readable | #28460263 | validate |
+| `waelhe/mobile-marketplace` | `3e2357a` | false | HTTP 403 — plan-limited | Not inspectable | Not inspectable |
 
-The backend's existing active ruleset targets only `refs/heads/main` and requires: PR-only changes, resolved review threads, squash merge, linear history, no deletion, no non-fast-forward updates, and the exact required checks recorded in the policy registry. Its required approving-review count is zero; this does **not** satisfy EGM's separate independent-review requirement.
+The three public repositories have active rulesets applying to `refs/heads/main`. Each blocks branch deletion and non-fast-forward updates, requires pull requests, resolves review threads, and allows squash merges only. Each has no bypass actors and sets the required approval count to zero. The separate EGM independent-review policy remains applicable; the GitHub approval count of zero does not prove a Goldfish or human review occurred.
 
-For Admin, the current successful GitHub Actions check-run name is `Materialize pinned Dashboard, apply overlay, type-check and build`. For Engineering-System, the validation workflow's job check is `validate`. The registry records these exact check names rather than inventing generic CI labels.
+The backend ruleset requires the six check contexts listed above. Its strict up-to-date policy is currently false. The Admin ruleset requires the single observed dashboard build check with strict up-to-date enforcement. Engineering-System requires `validate` with strict up-to-date enforcement.
 
 ## 2. Private mobile repository limitation
 
-GitHub's Rulesets REST API returned:
+A live read of `GET /repos/waelhe/mobile-marketplace/rulesets?includes_parents=true` returned HTTP 403:
 
 ```text
-HTTP 403
-Upgrade to GitHub Pro or make this repository public to enable this feature.
+Upgrade to GitHub Pro or make this repository public to enable repository rulesets.
 ```
 
-The project is intentionally private. Do not make it public to work around the plan limit. If branch rulesets are required for this private repository, the supported path is a GitHub plan that provides private-repository rulesets. The audit treats the repository as **plan-limited**, not as verified and not as an empty ruleset list.
+The branch metadata endpoint is readable and currently reports `protected=false`, but the rulesets API cannot reveal whether any other protection exists. The repository is intentionally private. Do not make it public as a workaround. Keep its status `plan_limited`, not `policy_gap` and not `verified`, until a plan that supports private-repository rulesets is chosen or another independently verifiable protection mechanism is established.
 
-## 3. Desired policy for the remaining public repositories
+## 3. Desired policy
 
-The registry follows the backend's existing baseline to avoid introducing arbitrary new merge semantics:
+The registry preserves the established backend policy without inventing a new approval count:
 
 - PR required for every change to `main`.
 - No branch deletion or non-fast-forward update.
 - Linear history.
 - Review conversation resolution required.
 - Squash merge only.
-- Required CI checks must be selected from observed workflow check-run names.
-- Bypass actors: none.
-- No invented approval count: EGM independent Goldfish/human review remains a separate gate that must be evidenced before a PR is declared accepted.
+- Required CI contexts taken from observed workflow check-run names.
+- No bypass actors.
+- GitHub required approval count remains zero; EGM's independent review/approval requirements remain a separate proof obligation.
 
-The Admin and Engineering-System rulesets are currently absent. Their policy gaps are visible to the scheduled audit; this report does not claim they are configured.
+The source rulesets were read-only observations. No source repository settings were changed during this capture.
 
-## 4. Audit implementation
+## 4. Audit implementation and activation boundary
 
-The scheduled workflow uses two separate read credentials:
+`tools/audit_repository_governance.py` reads branch metadata, the rulesets collection, and every active matching ruleset; it compares the result with the checked-in PEOS expectation. The audit never creates, modifies, or deletes a ruleset.
 
-- `GITHUB_TOKEN` reads only the Engineering-System sink repository.
-- The same short-lived source GitHub App token used by cross-repository review intake reads the three source repositories. The token is repository-scoped and requests only Pull requests: read and Issues: read; GitHub's default Metadata read permission is used for branch metadata and repository ruleset GET endpoints. No Administration write permission is requested.
+The scheduled workflow uses two separated token roles:
 
-The audit code selects the sink token only for `waelhe/Engineering-System` and the source token for the three source repositories. The source token is never used for a write request. The private mobile repository is therefore accessed through the App installation, not through the sink repository's `GITHUB_TOKEN`.
+- `GITHUB_TOKEN` is scoped to the canonical Engineering-System sink.
+- The dedicated source GitHub App installation token is used only for the three registered source repositories.
 
+The EGM Review App's installation permission ceiling is read-only: Contents, Pull Requests, Issues, Checks, Commit statuses, and GitHub's mandatory Metadata read baseline. Each workflow narrows its token further:
+- review intake: Pull Requests and Issues read on the three source repositories;
+- W3 exact-head capture: Contents, Pull Requests, Checks and Commit statuses read on `app-java-v3` only;
+- governance audit: Contents read plus Metadata read on the registered source repositories (branch metadata and ruleset GET APIs respectively).
 
-`tools/audit_repository_governance.py` reads branch metadata, the repository rulesets collection and each active matching ruleset. It compares the effective rules to the checked-in PEOS expectation and writes a GitHub Actions job summary. It does not require Administration write permission and does not attempt a mutation.
+No source Administration, Actions, Deployments, or write permission is granted.
 
-The workflow `Repository Governance Audit` runs daily and manually. Accessible missing policies make the workflow report failure; a plan-limited private repository is reported as a distinct warning state. API permission failures other than the known plan limitation are not converted into success.
+Until the App is installed and the repository Client ID variable/private-key secret are configured, the governance workflow audits Engineering-System in sink-only mode and explicitly reports external repositories as `not_checked`. Cross-repository intake and W3 exact-head capture remain disabled. No source access is inferred from the presence of the registry alone.
 
 ## 5. Official references
 
-- GitHub rulesets creation/availability and private repository plan limits: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository
-- Required status checks: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets
-- Rulesets REST API and the Administration write permission required to create one: https://docs.github.com/en/rest/repos/rules
-- About rulesets and rule layering: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets
+- [GitHub rulesets REST API](https://docs.github.com/en/rest/repos/rules) — read rulesets and rule definitions.
+- [GitHub Apps: required permissions](https://docs.github.com/en/rest/authentication/permissions-required-for-github-apps) — exact permission requirements by endpoint.
+- [GitHub App token action](https://github.com/actions/create-github-app-token) — short-lived, repository-scoped and permission-scoped installation tokens.
+- [GitHub rulesets availability](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) — private-repository plan limits.
 
-**Disposition:** governance is not complete. The backend has a verified active ruleset; Admin and Engineering-System still need an administrator-authorized ruleset; mobile remains blocked by the current plan. The audit is implemented, but only repository administrators can apply the missing rulesets.
+**Disposition:** the three public repositories are protected by active, inspectable rulesets. The private mobile repository remains plan-limited and currently reports `protected=false`; the project should keep it private and treat this as an explicit owner/plan decision. The automated source audit remains gated on the dedicated read-only App installation; the sink-only governance check is available independently.
