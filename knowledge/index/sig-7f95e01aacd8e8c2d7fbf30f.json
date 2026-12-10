@@ -1,0 +1,35 @@
+{
+  "id": "sig-7f95e01aacd8e8c2d7fbf30f",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #83 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"## Latest verification — 2026-12-10\\n\\nCurrent head: `0e4a34bec83f6664e8e2b50ea29681930a4cdb1e`\\n\\n- Required `validate` job passed on this exact head: [run #48584610549](https://github.com/waelhe/Engineering-System/actions/runs/48584610549).\\n- Python suite: **189 passed in 12.07s**.\\n- The job completed successfully, including the knowledge/schema, migration, receipt, PEOS/W8, index, append-only and runtime-package stages.\\n- Expanded the integration test so redaction-equivalent raw values and differences beyond the retention boundary are proven to deduplicate. The existing timestamp-only refresh test still proves `duplicate`; a semantic edit that changes the retained payload still creates a new Signal.\\n- Updated the intake trust-boundary, knowledge-lifecycle and EGM knowledge-skill text to state the precise retained/redacted-payload guarantee.\\n\\nCodeRabbit's full review on the previous head completed and identified one minor wording/identity-boundary issue plus two stale documentation statements; those findings are now addressed in this commit. A fresh review on this head is skipped pending a manual review and the included-review quota is exhausted. The i",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/83#issuecomment-7591532545",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 83,
+      "captured_at": "2026-12-10T17:26:07Z",
+      "excerpt_sha256": "fdfd4e7d693ebd5a79537344c65e2d3961575890e4a94013d978736e37cf981d",
+      "source_id": "github_comment-7591532545",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-12-10T15:42:41Z",
+      "source_updated_at": "2026-12-10T15:49:01Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "path": "knowledge/inbox/sig-7f95e01aacd8e8c2d7fbf30f.json"
+}
