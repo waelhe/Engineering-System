@@ -126,6 +126,71 @@ def test_audit_repository_reports_missing_required_check(monkeypatch):
     assert result["missing_rules"] == []
 
 
+def test_audit_repository_uses_most_restrictive_overlapping_ruleset_parameters(monkeypatch):
+    first = matching_ruleset()
+    second = matching_ruleset()
+    for details, approvals, methods in (
+        (first, 0, ["squash", "rebase"]),
+        (second, 1, ["rebase"]),
+    ):
+        pull_request_rule = next(rule for rule in details["rules"] if rule["type"] == "pull_request")
+        pull_request_rule["parameters"]["required_approving_review_count"] = approvals
+        pull_request_rule["parameters"]["allowed_merge_methods"] = methods
+
+    def fake_api(path, token):
+        if path.endswith("/branches/main"):
+            return {"protected": True}
+        if path.endswith("/rulesets?includes_parents=true"):
+            return [
+                {"id": 5, "target": "branch", "enforcement": "active"},
+                {"id": 6, "target": "branch", "enforcement": "active"},
+            ]
+        if path.endswith("/rulesets/5"):
+            return first
+        if path.endswith("/rulesets/6"):
+            return second
+        raise AssertionError(path)
+
+    monkeypatch.setattr(audit, "api_get", fake_api)
+    result = audit.audit_repository(policy()["repositories"][0], "read-only-token")
+
+    assert result["status"] == "policy_gap"
+    assert "pull_request.approving_review_count" in result["missing_rules"]
+    assert "pull_request.merge_methods" in result["missing_rules"]
+
+
+def test_audit_repository_accepts_compatible_overlapping_merge_method_constraints(monkeypatch):
+    first = matching_ruleset()
+    second = matching_ruleset()
+    for details, methods in (
+        (first, ["squash", "rebase"]),
+        (second, ["squash"]),
+    ):
+        pull_request_rule = next(rule for rule in details["rules"] if rule["type"] == "pull_request")
+        pull_request_rule["parameters"]["required_approving_review_count"] = 0
+        pull_request_rule["parameters"]["allowed_merge_methods"] = methods
+
+    def fake_api(path, token):
+        if path.endswith("/branches/main"):
+            return {"protected": True}
+        if path.endswith("/rulesets?includes_parents=true"):
+            return [
+                {"id": 5, "target": "branch", "enforcement": "active"},
+                {"id": 6, "target": "branch", "enforcement": "active"},
+            ]
+        if path.endswith("/rulesets/5"):
+            return first
+        if path.endswith("/rulesets/6"):
+            return second
+        raise AssertionError(path)
+
+    monkeypatch.setattr(audit, "api_get", fake_api)
+    result = audit.audit_repository(policy()["repositories"][0], "read-only-token")
+
+    assert result["status"] == "verified"
+    assert result["missing_rules"] == []
+
+
 def test_audit_repository_does_not_call_plan_limited_private_repo_unprotected(monkeypatch):
     def fake_api(path, token):
         if path.endswith("/branches/main"):
