@@ -40,6 +40,13 @@ def test_workflow_run_metadata_uses_actions_token_not_publisher_token(monkeypatc
         observed.append((method, path, token))
         if path.endswith("/actions/workflows/review-signal-capture.yml"):
             return {"id": 700}
+        if path.endswith("/pulls/42"):
+            return {
+                "head": {
+                    "ref": "feature/reviewed-change",
+                    "repo": {"full_name": "owner/repo"},
+                }
+            }
         return {
             "name": intake.CAPTURE_WORKFLOW,
             "workflow_id": 700,
@@ -58,8 +65,11 @@ def test_workflow_run_metadata_uses_actions_token_not_publisher_token(monkeypatc
         actions_token="workflow-actions-token",
     ) == [42]
 
-    assert len(observed) == 2
-    assert all(token == "workflow-actions-token" for _, _, token in observed)
+    assert len(observed) == 3
+    assert all(token == "workflow-actions-token" for _, _, token in observed[:2])
+    assert observed[2] == (
+        "GET", "/repos/owner/repo/pulls/42", "publisher-token"
+    )
     assert all(method == "GET" for method, _, _ in observed)
 
 
