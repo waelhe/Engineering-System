@@ -30,6 +30,7 @@ PEOS is the platform engineering control plane; EGM remains the single canonical
 
 - [PEOS operating model](docs/peos/operating-model.md)
 - [W3 current pull-request queue — 2026-11-29](docs/peos/w3-pr-queue-2026-11-29.md) — 25 open PRs; all 24 PRs targeting `main` are synchronized to its captured SHA; PR #837 remains separately evidenced as stacked.
+- [Supplemental W3 live read-only observation — 2026-12-10](docs/peos/w3-live-observation-2026-12-10.md) — 29 open backend PRs measured against `main@5969f005`; exact-head Check Runs and Compare API results recorded. This is a partial operational supplement, not a replacement for the complete W3 review/status registry.
 - [W3 exact-head check and review evidence — 2026-11-29](docs/peos/w3-pr-check-evidence-2026-11-29.md) — 527 Check Runs plus commit statuses and reviews on the exact current head of all 25 open PRs; queued, skipped, neutral and old-head evidence remain distinct.
 - W3 exact-head read-only recapture: `EGM_SOURCE_GITHUB_TOKEN=... python tools/capture_w3_pr_checks.py --token-env EGM_SOURCE_GITHUB_TOKEN` (`--write` records the snapshot; `--check` detects stale evidence).
 - Scheduled/manual W3 evidence capture workflow: `.github/workflows/w3-pr-check-evidence.yml` (requires the read-only source App installation and four repository read permissions).
