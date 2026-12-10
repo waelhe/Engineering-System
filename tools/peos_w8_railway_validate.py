@@ -54,7 +54,11 @@ def validate_w8_railway_status(root: Path = ROOT) -> list[str]:
         errors.append(f"operations.w8-railway-current.json: {location}: {item.message}")
 
     if not isinstance(payload, dict):
-        return errors + ["W8 Railway snapshot root must be a JSON object"]
+        return errors or ["W8 Railway snapshot root must be a JSON object"]
+    if errors:
+        # Type-invalid JSON must produce schema diagnostics, never TypeErrors
+        # from downstream semantic comparisons or set construction.
+        return errors
 
     source = payload.get("source", {})
     if not isinstance(source, dict):
@@ -158,19 +162,47 @@ def validate_w8_railway_status(root: Path = ROOT) -> list[str]:
     if not isinstance(database, dict):
         errors.append("W8 database evidence must be an object")
         database = {}
-    if database.get("live_connection_probe_performed") is not True:
+    live_probe = database.get("live_probe", {})
+    if not isinstance(live_probe, dict):
+        errors.append("W8 live database probe must be an object")
+        live_probe = {}
+    probe_attempted = live_probe.get("attempted")
+    probe_result = live_probe.get("result")
+    if database.get("live_connection_probe_performed") is not probe_attempted:
+        errors.append("Database live_connection_probe_performed must match live_probe.attempted")
+    if probe_result == "not_attempted":
+        if probe_attempted is not False or live_probe.get("observed_at") is not None or live_probe.get("query") is not None:
+            errors.append("A not_attempted database probe must have attempted=false and null timestamp/query")
         interpretation = str(database.get("interpretation", "")).lower()
         if "historical" not in interpretation or "not a fresh probe" not in interpretation:
             errors.append("Historical database error must be explicitly identified as historical and not a fresh probe")
+    elif probe_result in {"connection_failed", "query_failed", "success"}:
+        if probe_attempted is not True or not live_probe.get("observed_at"):
+            errors.append("An attempted database probe requires attempted=true and an observation timestamp")
+        if probe_result in {"query_failed", "success"} and not live_probe.get("query"):
+            errors.append("A query_failed or successful database probe must identify the read-only query")
+        if probe_result == "success" and live_probe.get("query") != "SELECT 1":
+            errors.append("A successful recovery database probe must record the read-only SELECT 1 query")
 
     http_probe = deployment_verification.get("http_probe", {})
     if not isinstance(http_probe, dict):
         errors.append("W8 HTTP probe evidence must be an object")
         http_probe = {}
-    if http_probe.get("result") != "http_200" and payload.get("recovery_proven") is True:
+    http_result = http_probe.get("result")
+    http_attempted = http_probe.get("attempted")
+    http_status = http_probe.get("http_status")
+    if http_result == "http_200" and (http_attempted is not True or http_status != 200):
+        errors.append("HTTP result http_200 requires attempted=true and http_status=200")
+    if http_result == "http_non_200" and (
+        http_attempted is not True or not isinstance(http_status, int) or isinstance(http_status, bool) or http_status == 200
+    ):
+        errors.append("HTTP result http_non_200 requires an attempted request with a non-200 HTTP status")
+    if http_result == "dns_resolution_failed" and (http_attempted is not True or http_status is not None):
+        errors.append("DNS resolution failure requires attempted=true and no HTTP status")
+    if http_result == "not_attempted" and (http_attempted is not False or http_status is not None):
+        errors.append("HTTP result not_attempted requires attempted=false and no HTTP status")
+    if http_result != "http_200" and payload.get("recovery_proven") is True:
         errors.append("Recovery cannot be proven without an independently observed HTTP 200 response")
-    if http_probe.get("result") == "dns_resolution_failed" and http_probe.get("http_status") is not None:
-        errors.append("DNS resolution failure cannot carry an HTTP status")
 
     tracing = deployment_verification.get("tracing", {})
     if not isinstance(tracing, dict):
@@ -185,6 +217,12 @@ def validate_w8_railway_status(root: Path = ROOT) -> list[str]:
         service.get("state") != "online"
         or latest.get("status") != "SUCCESS"
         or database.get("live_connection_probe_performed") is not True
+        or live_probe.get("attempted") is not True
+        or live_probe.get("result") != "success"
+        or live_probe.get("query") != "SELECT 1"
+        or not live_probe.get("observed_at")
+        or http_probe.get("attempted") is not True
+        or http_probe.get("http_status") != 200
         or http_probe.get("result") != "http_200"
     ):
         errors.append("W8 recovery requires an online service, successful deployment, live database probe and HTTP 200")
@@ -209,4 +247,4 @@ if __name__ == "__main__":
         for failure in failures:
             print(f"ERROR: {failure}")
         raise SystemExit(1)
-    print("W8 Railway status snapshot: valid (end-to-end/database recovery not proven)")
+    print("W8 Railway status snapshot: valid; evidence and recovery gates are structurally consistent")

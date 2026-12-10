@@ -58,7 +58,14 @@
       "sql_state": "53000",
       "message": "Your account or project has exceeded the quota. Upgrade your plan to increase limits."
     },
-    "interpretation": "The SQLSTATE 53000 message is historical direct PostgreSQL evidence from 2026-11-22. No direct PostgreSQL connection or read-only query was performed after the 2026-12-01 deployment; this is not a fresh probe and Railway Online does not prove database recovery."
+    "interpretation": "The SQLSTATE 53000 message is historical direct PostgreSQL evidence from 2026-11-22. No direct PostgreSQL connection or read-only query was performed after the 2026-12-01 deployment; this is not a fresh probe and Railway Online does not prove database recovery.",
+    "live_probe": {
+      "attempted": false,
+      "result": "not_attempted",
+      "observed_at": null,
+      "query": null,
+      "detail": "No fresh PostgreSQL connection or SELECT 1 query was performed for this snapshot; the SQLSTATE 53000 observation remains historical evidence only."
+    }
   },
   "deployment_verification": {
     "branch": "main",

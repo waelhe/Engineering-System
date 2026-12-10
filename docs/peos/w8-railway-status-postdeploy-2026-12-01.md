@@ -51,7 +51,7 @@ Railway tracing is disabled for the service. The coverage query returned zero sp
 
 ## 5. Database evidence boundary
 
-No direct PostgreSQL connection or read-only query was performed after this deployment. The last confirmed database error remains the historical PostgreSQL SQLSTATE `53000` observed on 2026-11-22:
+No direct PostgreSQL connection or read-only query was performed after this deployment. The machine-readable snapshot explicitly records `database_evidence.live_probe` as `attempted=false`, `result=not_attempted`, with null timestamp/query fields. A future recovery claim must record an observation timestamp and a successful read-only `SELECT 1` result; setting the legacy boolean alone is insufficient. The last confirmed database error remains the historical PostgreSQL SQLSTATE `53000` observed on 2026-11-22:
 
 ```text
 Your account or project has exceeded the quota. Upgrade your plan to increase limits.

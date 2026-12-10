@@ -247,7 +247,8 @@
       "required": [
         "live_connection_probe_performed",
         "last_confirmed_error",
-        "interpretation"
+        "interpretation",
+        "live_probe"
       ],
       "properties": {
         "live_connection_probe_performed": {
@@ -282,6 +283,56 @@
         "interpretation": {
           "type": "string",
           "minLength": 40
+        },
+        "live_probe": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attempted",
+            "result",
+            "observed_at",
+            "query",
+            "detail"
+          ],
+          "properties": {
+            "attempted": {
+              "type": "boolean"
+            },
+            "result": {
+              "enum": [
+                "not_attempted",
+                "connection_failed",
+                "query_failed",
+                "success"
+              ]
+            },
+            "observed_at": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "query": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 30
+            }
+          }
         }
       }
     },

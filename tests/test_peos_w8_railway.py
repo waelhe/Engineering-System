@@ -121,3 +121,64 @@ def test_latest_deployment_sha_is_bound_to_deployed_sha(tmp_path):
     payload["latest_deployment"]["commit_sha"] = "a" * 40
     errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
     assert any("deployed commit SHA" in error for error in errors)
+
+
+def test_recovery_requires_successful_structured_database_probe(tmp_path):
+    payload = _snapshot()
+    payload["database_evidence"]["live_connection_probe_performed"] = True
+    payload["database_evidence"]["live_probe"] = {
+        "attempted": True, "result": "connection_failed",
+        "observed_at": "2026-12-10T17:00:00Z", "query": None,
+        "detail": "The database connection attempt failed before a query ran.",
+    }
+    payload["deployment_verification"]["http_probe"].update({
+        "attempted": True, "result": "http_200", "http_status": 200,
+        "detail": "A successful HTTP 200 response was observed in the test fixture.",
+    })
+    payload["recovery_proven"] = True
+    errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
+    assert any("W8 recovery requires" in error for error in errors)
+    assert any("SELECT 1" in error or "live database probe" in error for error in errors)
+
+
+def test_successful_database_probe_and_http_evidence_can_satisfy_recovery_gate(tmp_path):
+    payload = _snapshot()
+    payload["database_evidence"]["live_connection_probe_performed"] = True
+    payload["database_evidence"]["live_probe"] = {
+        "attempted": True, "result": "success",
+        "observed_at": "2026-12-10T17:00:00Z", "query": "SELECT 1",
+        "detail": "The read-only SELECT 1 query completed successfully in this test fixture.",
+    }
+    payload["database_evidence"]["interpretation"] = (
+        "A fresh read-only PostgreSQL connection and SELECT 1 query succeeded in this test fixture."
+    )
+    payload["deployment_verification"]["http_probe"].update({
+        "attempted": True, "result": "http_200", "http_status": 200,
+        "detail": "A successful HTTP 200 response was observed in the test fixture.",
+    })
+    payload["recovery_proven"] = True
+    assert validate_w8_railway_status(_write_snapshot(tmp_path, payload)) == []
+
+
+def test_http_200_result_requires_attempted_request_and_actual_200_status(tmp_path):
+    for index, attempted, status in ((0, False, 503), (1, True, 503), (2, False, 200)):
+        payload = _snapshot()
+        payload["deployment_verification"]["http_probe"].update({
+            "attempted": attempted, "result": "http_200", "http_status": status,
+        })
+        errors = validate_w8_railway_status(_write_snapshot(tmp_path / str(index), payload))
+        assert any("http_200 requires attempted=true and http_status=200" in error for error in errors)
+
+
+def test_invalid_schema_types_return_diagnostics_without_semantic_type_errors(tmp_path):
+    mutations = (
+        lambda payload: payload["service"]["replica_status"].update({"running": None}),
+        lambda payload: payload["service"]["replica_status"].update({"crashed": "zero"}),
+        lambda payload: payload["service"]["active_deployments"][0].update({"id": []}),
+    )
+    for index, mutate in enumerate(mutations):
+        payload = _snapshot()
+        mutate(payload)
+        errors = validate_w8_railway_status(_write_snapshot(tmp_path / str(index), payload))
+        assert errors
+        assert any("is not of type" in error for error in errors)

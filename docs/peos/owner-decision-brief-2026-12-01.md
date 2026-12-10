@@ -11,11 +11,14 @@ engineering evidence record per `docs/policies/review.md`, not a human approval.
 
 **Status: owner action required (one click + two repo settings).**
 
-`cross-repository-review-intake.yml` and `repository-governance-audit.yml`
-remain disabled until `EGM_REVIEW_APP_CLIENT_ID` (repository **variable**) and
+The governance workflow is active in **sink-only mode**: it audits
+Engineering-System with the repository token and explicitly marks the three
+external repositories `not_checked`. Only the full external governance audit,
+cross-repository review intake, and W3 exact-head capture remain gated until
+`EGM_REVIEW_APP_CLIENT_ID` (repository **variable**) and
 `EGM_REVIEW_APP_PRIVATE_KEY` (repository **secret**) are configured in this
-repository. The same read-only App supports three workflows and therefore needs the union
-of their read-only installation permissions:
+repository. The same read-only App supports those three source-repository
+workflows and therefore needs the union of their read-only installation permissions:
 
 - Contents: read.
 - Pull requests: read.
@@ -137,11 +140,16 @@ retention semantics is a product decision the owner must make explicitly.
 
 ## D5. `app-java-v3` production recovery
 
-Out of this repository's write boundary; tracked under W8. Governance-wise the
-repository is `verified` (ruleset 22305466 active and compliant). The last
-Railway recheck (2026-11-23) reports production Offline with the latest
-deployment REMOVED; PostgreSQL SQLSTATE 53000 remains the last confirmed
-database error. No production mutation is claimed or performed from here.
+Out of this repository's write boundary; tracked under W8. The
+2026-12-01 registry snapshot records active ruleset 22305466 and its expected
+check contexts; it is historical evidence, not a fresh source-repository
+audit. The current read-only auditor treats a hidden `bypass_actors` field as
+`visibility_limited`, not `verified`, because the source App is not configured
+and the GET response cannot establish that no bypass actors exist. The latest
+Railway record is the 2026-12-01 post-deployment observation: Online with one
+running replica, but independent HTTP resolution failed and no live PostgreSQL
+connection/query was performed. The historical SQLSTATE 53000 remains
+un-retested. No production mutation is claimed or performed from here.
 
 ---
 

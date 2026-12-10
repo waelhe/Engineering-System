@@ -419,3 +419,30 @@ def test_sink_only_cli_fails_closed_when_bypass_actor_visibility_is_limited(
     report = json.loads(capsys.readouterr().out)
     assert report["results"][0]["status"] == "visibility_limited"
     assert report["summary"]["visibility_limited"] == 1
+
+
+def test_audit_repository_rejects_extra_effective_merge_methods(monkeypatch):
+    first = matching_ruleset()
+    second = matching_ruleset()
+    for details in (first, second):
+        pull_request_rule = next(rule for rule in details["rules"] if rule["type"] == "pull_request")
+        pull_request_rule["parameters"]["allowed_merge_methods"] = ["squash", "rebase"]
+
+    def fake_api(path, token):
+        if path.endswith("/branches/main"):
+            return {"protected": True}
+        if path.endswith("/rulesets?includes_parents=true"):
+            return [
+                {"id": 5, "target": "branch", "enforcement": "active"},
+                {"id": 6, "target": "branch", "enforcement": "active"},
+            ]
+        if path.endswith("/rulesets/5"):
+            return first
+        if path.endswith("/rulesets/6"):
+            return second
+        raise AssertionError(path)
+
+    monkeypatch.setattr(audit, "api_get", fake_api)
+    result = audit.audit_repository(policy()["repositories"][0], "read-only-token")
+    assert result["status"] == "policy_gap"
+    assert "pull_request.merge_methods" in result["missing_rules"]

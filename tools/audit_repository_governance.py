@@ -245,7 +245,7 @@ def audit_repository(
             if expected_approvals is not None and effective_approval_count != expected_approvals:
                 missing_rules.append("pull_request.approving_review_count")
             expected_merge_methods = set(expected.get("required_merge_methods") or [])
-            if expected_merge_methods and not expected_merge_methods.issubset(merge_methods):
+            if expected_merge_methods and merge_methods != expected_merge_methods:
                 missing_rules.append("pull_request.merge_methods")
 
     missing_rules = sorted(set(missing_rules))
