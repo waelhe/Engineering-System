@@ -11,9 +11,11 @@ This draft consolidates the generated data from these existing intake PRs:
 | #96 | `automation/knowledge-intake-48583533558-1` | 1 |
 | #97 | `automation/knowledge-intake-48583708603-1` | 4 |
 | #98 | `automation/knowledge-intake-48584001621-1` | 3 |
-| **Total** | | **13** |
+| #100 | `automation/knowledge-intake-48604008113-1` | 11 |
+| #101 | `automation/knowledge-intake-48604830809-1` | 1 |
+| **Total** | | **25** |
 
-All original Signal JSON bodies and their matching generated index fragments were copied byte-for-byte. The consolidated PR contains 13 `knowledge/inbox/` records and 13 `knowledge/index/` records.
+All original Signal JSON bodies and their matching generated index fragments were copied byte-for-byte. The consolidated PR now contains 25 `knowledge/inbox/` records and 25 `knowledge/index/` records (50 JSON files), sourced from PRs #94–#98 and the subsequent batches #100–#101.
 
 ## Signal IDs
 
@@ -30,6 +32,18 @@ All original Signal JSON bodies and their matching generated index fragments wer
 - `sig-67f5fae05b7393d35315c15b`
 - `sig-98da91a29c362d498428f2f1`
 - `sig-99343b75d4a48fe8420deb80`
+- `sig-3056409e0b154030fd69bf87`
+- `sig-3e2ea3bea68537b59ca65f42`
+- `sig-40f73115b3c105895b89f91d`
+- `sig-43705ffe254db6d58a38a411`
+- `sig-49195125a635084c033c2626`
+- `sig-4b9b84aac641062dcdc8b106`
+- `sig-7f95e01aacd8e8c2d7fbf30f`
+- `sig-9ae0ff69bc2dae16cef5b555`
+- `sig-cca8d5ef2db3d9373be7d3e4`
+- `sig-da1fedb44f0f542355c773ad`
+- `sig-e3b6c4b16988b894d41d93a9`
+- `sig-201fc1ede1c609458d0afac1`
 
 ## Integrity and lifecycle
 
@@ -44,7 +58,7 @@ Each index fragment was checked for the same ID, type, lifecycle, assessment, ap
 
 Some source PRs contain separate snapshots of the same GitHub comment ID at different provider update times. The original payload digests and provenance differ. Because a stored summary is a bounded excerpt rather than the complete source payload, this consolidation preserves both snapshots; it does not infer equivalence or discard evidence.
 
-This file is a provenance note only. It does not promote or adjudicate any Signal. All 13 Signals remain untrusted and untriaged. No Finding, Case, Pattern, Rule, Control, Verification, risk acceptance, approval or closure is created.
+This file is a provenance note only. It does not promote or adjudicate any Signal. All 25 Signals remain untrusted and untriaged. No Finding, Case, Pattern, Rule, Control, Verification, risk acceptance, approval or closure is created.
 
 ## Validation sequence
 
