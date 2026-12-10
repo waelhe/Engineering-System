@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "sig-3056409e0b154030fd69bf87",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #94 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"## Intake status — 2026-12-10\\n\\nCurrent head: `0bf2083e59129268b827e999fffdee7c6a7c9622`\\n\\nThis remains a **draft, data-only Signal intake PR**. The source records are untrusted observations and are not promoted automatically into Findings or Cases.\\n\\n- The PR-triggered `EGM knowledge and runtime validation` workflow is `action_required`: [run #46857067300](https://github.com/waelhe/Engineering-System/actions/runs/46857067300).\\n- No successful `validate` check is present on this head.\\n- CodeRabbit skipped this author by repository configuration.\\n- I have not approved the workflow, promoted the Signals, or merged this PR.\\n\\nA repository writer must explicitly use GitHub's **Approve workflows to run** control, then review the Signal records and their provenance before deciding whether to merge the data-only PR.\",\"path\":null,\"line\":null,\"original_line\":null,\"diff_hunk\":null,\"commit_id\":null,\"created_at\":\"2026-12-10T15:50:24Z\",\"updated_at\":\"2026-12-10T15:50:24Z\",\"author_login\":\"waelhe\",\"author_association\":\"OWNER\"}",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-10T17:26:04Z",
+  "updated_at": "2026-12-10T17:26:04Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-7591709285",
+  "source_id": "github_comment-7591709285",
+  "source_actor": "waelhe",
+  "source_created_at": "2026-12-10T15:50:24Z",
+  "source_updated_at": "2026-12-10T15:50:24Z",
+  "event_action": "workflow_run",
+  "payload_digest": "261680f91b61e7babedea52227dc7825aed2d10383b17f7e432df0f5eb143cab",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/94#issuecomment-7591709285",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 94,
+      "captured_at": "2026-12-10T17:26:04Z",
+      "excerpt_sha256": "261680f91b61e7babedea52227dc7825aed2d10383b17f7e432df0f5eb143cab",
+      "source_id": "github_comment-7591709285",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-12-10T15:50:24Z",
+      "source_updated_at": "2026-12-10T15:50:24Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "relations": []
+}

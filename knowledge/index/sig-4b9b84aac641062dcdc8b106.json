@@ -1,0 +1,36 @@
+{
+  "id": "sig-4b9b84aac641062dcdc8b106",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #83 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"Addressed on head `0e4a34bec83f6664e8e2b50ea29681930a4cdb1e`. The guarantee now refers only to the final retained, redacted collector payload; timestamp-only refreshes remain idempotent, and raw differences hidden by redaction or truncation are documented as identity-preserving. Added integration cases proving both redaction-equivalent inputs and differing text beyond the raw retention boundary return `duplicate`. Required `validate` passed on this exact head: 189 tests passed. The thread is now outdated; the repository's review-thread resolver API did not complete from the connected GitHub integration, so it remains visibly unresolved pending manual resolution.\",\"path\":\"docs/architecture/intake-trust-boundary.md\",\"line\":null,\"original_line\":46,\"diff_hunk\":\"@@ -42,7 +42,8 @@ The collector does not receive permission to approve workflow runs, merge pull r\\n \\n - The collector never auto-merges.\\n - An intake Signal is not a Finding, Pattern, Rule, Control or closure.\\n-- Snapshot identity includes the source payload digest; changed content becomes a new immutable Signal.\\n+- Snapshot identity includes the normalized semantic source payload digest; changed conte",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/83#discussion_r4875076524",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 83,
+      "commit_sha": "2fe6701f9cff056f65de0307d9af6c767372c3ab",
+      "captured_at": "2026-12-10T17:26:06Z",
+      "excerpt_sha256": "935b9d51677d86a1a3edac78fea9aab7fe216bfdcc33963fbca06be9e8a06e31",
+      "source_id": "github_comment-4875076524",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-12-10T15:49:52Z",
+      "source_updated_at": "2026-12-10T15:49:52Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "path": "knowledge/inbox/sig-4b9b84aac641062dcdc8b106.json"
+}
