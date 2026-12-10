@@ -1,0 +1,35 @@
+{
+  "id": "sig-67f5fae05b7393d35315c15b",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #83 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\\n<!-- review_stack_entry_start -->\\n\\n<a href=\\\"https://app.coderabbit.ai/change-stack/waelhe/Engineering-System/pull/83?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\\\"><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\\\"><source media=\\\"(prefers-color-scheme: light)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\\\" alt=\\\"Explain Change →\\\" height=\\\"32\\\"></picture></a>\\n\\n<!-- review_stack_entry_end -->\\n<!-- walkthrough_start -->\\n\\n<details>\\n<summary><strong>Walkthrough</strong></summary>\\n<dl>\\n<dd>\\n<br>\\n\\nThe source payload digest excludes provider `created_at` and `updated_at` timestamps. The timestamps remain in provenance fields. Tests cover timestamp-only refreshes and body edits, including intake duplicate handling.\\n",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/83#issuecomment-7341216654",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 83,
+      "captured_at": "2026-12-10T15:44:14Z",
+      "excerpt_sha256": "fcd4f95f8a738b3f45b8727aa7bcd5c52df48178fc9822cd50b07f22e8f456c9",
+      "source_id": "github_comment-7341216654",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-02T09:37:15Z",
+      "source_updated_at": "2026-12-10T15:43:47Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "path": "knowledge/inbox/sig-67f5fae05b7393d35315c15b.json"
+}

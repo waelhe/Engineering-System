@@ -1,0 +1,36 @@
+{
+  "id": "sig-99343b75d4a48fe8420deb80",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #83 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Minor** · **Functional Correctness** · **Quick win**\\n\\n**Limit the edit guarantee to the retained, redacted payload.**\\n\\nDifferent source bodies can normalize to the same payload. For example, `token=[REDACTED] and `token=[REDACTED] both become `token=[REDACTED] After timestamp exclusion, the second observation returns `\\\"duplicate\\\"`. Changes beyond the truncation boundary also do not affect identity.\\n\\nState that an edit creates a new Signal only when it changes the retained, redacted payload. Keep the existing redaction behavior.\\n\\n<!-- ai-agent-prompt:start -->\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Prompt to fix issue</summary",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/83#discussion_r4875003261",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 83,
+      "commit_sha": "2fe6701f9cff056f65de0307d9af6c767372c3ab",
+      "captured_at": "2026-12-10T15:44:13Z",
+      "excerpt_sha256": "b1869246b3228008590be9534a7add3035e54c1c739c1b0a9be50232a66c4280",
+      "source_id": "github_comment-4875003261",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-10T15:43:41Z",
+      "source_updated_at": "2026-12-10T15:43:42Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "path": "knowledge/inbox/sig-99343b75d4a48fe8420deb80.json"
+}
