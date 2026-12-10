@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-fc13082aefbc1856cfa93b44",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #77 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Major** · **Data Integrity & Integration** · **Heavy lift**\\n\\n**Require a successful database result before permitting proven recovery.**\\n\\nThis change permits `recovery_proven=true`, but the validator only requires `live_connection_probe_performed=true` at `tools/peos_w8_railway_validate.py:184-190`. A failed PostgreSQL probe satisfies that condition. With valid HTTP evidence, the validator accepts proven recovery even when the database interpretation reports a failed connection.\\n\\nAdd a structured database probe result and require success for proven recovery. Keep failed probes valid when `recovery_proven=false`. This implements the successful connection/query requirement in `docs/peos/w8-railway-status-postdeploy-2026-12-01.md:66-72`.\\n\\n<!-- ai-agent-prompt:start -->\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bo",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-10T17:44:46Z",
+  "updated_at": "2026-12-10T17:44:46Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4876564604",
+  "source_id": "github_comment-4876564604",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-12-10T17:42:34Z",
+  "source_updated_at": "2026-12-10T17:42:35Z",
+  "event_action": "workflow_run",
+  "payload_digest": "ce1efd7fcb60a672ef0e551b2b15b1a9c3b0fd03697b4bd726c8f0cb1c02b712",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/77#discussion_r4876564604",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 77,
+      "commit_sha": "a8e13d1ae9f3fa348918e6471097d123d3c4222b",
+      "captured_at": "2026-12-10T17:44:46Z",
+      "excerpt_sha256": "c009d3ba6186b8f42d074c0f9a624bc34c9d05b29d51fde39f7962e257bf371c",
+      "source_id": "github_comment-4876564604",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-10T17:42:34Z",
+      "source_updated_at": "2026-12-10T17:42:35Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "relations": []
+}

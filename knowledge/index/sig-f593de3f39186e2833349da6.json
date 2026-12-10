@@ -1,0 +1,36 @@
+{
+  "id": "sig-f593de3f39186e2833349da6",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #77 review (COMMENTED) by coderabbitai[bot]",
+  "summary": "{\"state\":\"COMMENTED\",\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- actionable-findings-layout:v1 -->\\n\\n## Actionable comments\\n\\n<details>\\n<summary><sub><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/major-dark.svg\\\" /><source media=\\\"(prefers-color-scheme: light)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/major.svg\\\" /><img width=\\\"72\\\" height=\\\"16\\\" alt=\\\"Major\\\" src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/major.svg\\\" /></picture></sub> 2</summary>\\n<br>\\n\\n<dl><dd>\\n<ol>\\n<li><!-- actionable-inline:89f4c9a10cd10b98483c6bbc16633857238e798c659baea34fcd9eee9020618d --><a href=\\\"https://github.com/waelhe/Engineering-System/pull/77#discussion_r4876564604\\\">Require a successful database result before permitting proven recovery.</a> (<a href=\\\"https://github.com/waelhe/Engineering-System/blob/a8e13d1ae9f3fa348918e6471097d123d3c4222b/schemas/peos-w8-railway-current.schema.json#L377-L378\\\"><code>schemas/peos-w8-railway-current.schema.json:377–378</code></a>)</li>",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_review",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/77#pullrequestreview-6285092580",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 77,
+      "commit_sha": "a8e13d1ae9f3fa348918e6471097d123d3c4222b",
+      "captured_at": "2026-12-10T17:44:45Z",
+      "excerpt_sha256": "ec77caaf3edaea6d5866381f98be4a1ecfd0d1b98df53fd547f672904e8581ab",
+      "source_id": "github_review-6285092580",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-10T17:42:34Z",
+      "source_updated_at": "2026-12-10T17:42:34Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "path": "knowledge/inbox/sig-f593de3f39186e2833349da6.json"
+}
