@@ -599,6 +599,7 @@ def test_main_reports_cleanup_failure_without_voiding_the_round(monkeypatch, tmp
     monkeypatch.chdir(root)
     monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
     monkeypatch.setenv("GITHUB_TOKEN", "destination-write-token")
+    monkeypatch.setenv("EGM_SINK_GITHUB_TOKEN", "destination-write-token")
     monkeypatch.setenv("EGM_PROJECT_ID", "sample-project")
     now = datetime.now(timezone.utc).isoformat()
     open_pr = {
@@ -728,6 +729,7 @@ def test_idle_sweep_still_runs_branch_cleanup(monkeypatch, tmp_path, capsys):
     monkeypatch.chdir(root)
     monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
     monkeypatch.setenv("GITHUB_TOKEN", "destination-write-token")
+    monkeypatch.setenv("EGM_SINK_GITHUB_TOKEN", "destination-write-token")
     monkeypatch.setenv("EGM_PROJECT_ID", "sample-project")
     deleted = []
 
