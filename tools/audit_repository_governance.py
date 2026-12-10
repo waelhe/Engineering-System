@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import json
 import os
 import sys
@@ -92,8 +93,14 @@ def targets_branch(ruleset: dict[str, Any], branch: str) -> bool:
     includes = ref_name.get("include") or []
     excludes = ref_name.get("exclude") or []
     target = f"refs/heads/{branch}"
-    matched = any(value in {target, "~DEFAULT_BRANCH", "~ALL"} for value in includes)
-    excluded = any(value in {target, "~DEFAULT_BRANCH", "~ALL"} for value in excludes)
+
+    def matches(pattern: str) -> bool:
+        if pattern in {"~DEFAULT_BRANCH", "~ALL"}:
+            return True
+        return fnmatch.fnmatchcase(target, pattern)
+
+    matched = any(isinstance(value, str) and matches(value) for value in includes)
+    excluded = any(isinstance(value, str) and matches(value) for value in excludes)
     return matched and not excluded
 
 
@@ -131,6 +138,7 @@ def audit_repository(
                 "reason": "GitHub plan does not expose repository rulesets for this private repository",
                 "missing_rules": [],
                 "missing_status_checks": [],
+                "unverifiable_fields": [],
                 "active_rulesets": [],
             }
         raise
@@ -165,13 +173,15 @@ def audit_repository(
             "reason": reason,
             "missing_rules": list(expected["required_rules"]),
             "missing_status_checks": list(expected["required_status_checks"]),
+            "unverifiable_fields": [],
             "active_rulesets": [],
         }
 
     rule_types: set[str] = set()
     required_contexts: set[str] = set()
     pull_request_parameters: list[dict[str, Any]] = []
-    merge_methods: set[str] = set()
+    merge_method_constraints: list[set[str]] = []
+    approval_counts: list[int] = []
     for ruleset in matching:
         for rule in ruleset.get("rules") or []:
             if not isinstance(rule, dict) or not isinstance(rule.get("type"), str):
@@ -184,10 +194,43 @@ def audit_repository(
                         required_contexts.add(check["context"])
             elif rule["type"] == "pull_request":
                 pull_request_parameters.append(parameters)
-                merge_methods.update(parameters.get("allowed_merge_methods") or [])
+                allowed_methods = parameters.get("allowed_merge_methods")
+                if isinstance(allowed_methods, list) and all(
+                    isinstance(method, str) for method in allowed_methods
+                ):
+                    merge_method_constraints.append(set(allowed_methods))
+                approval_count = parameters.get("required_approving_review_count")
+                if isinstance(approval_count, int) and not isinstance(approval_count, bool):
+                    approval_counts.append(approval_count)
+
+    # GitHub aggregates overlapping rulesets and applies the most restrictive
+    # version of each rule: approvals use the maximum count, while allowed
+    # merge methods are the intersection of every applicable allow-list.
+    merge_methods = (
+        set.intersection(*merge_method_constraints)
+        if pull_request_parameters
+        and len(merge_method_constraints) == len(pull_request_parameters)
+        else set()
+    )
+    effective_approval_count = (
+        max(approval_counts)
+        if pull_request_parameters and len(approval_counts) == len(pull_request_parameters)
+        else None
+    )
 
     missing_rules = sorted(set(expected["required_rules"]) - rule_types)
     missing_status_checks = sorted(set(expected["required_status_checks"]) - required_contexts)
+
+    # GitHub intentionally omits bypass_actors from GET ruleset responses
+    # unless the caller has write access to that ruleset. A read-only audit
+    # must report this as unknown rather than treating omission as no bypass.
+    unverifiable_fields: list[str] = []
+    for ruleset in matching:
+        bypass_actors = ruleset.get("bypass_actors")
+        if not isinstance(bypass_actors, list):
+            unverifiable_fields.append(f"ruleset:{ruleset.get('id')}.bypass_actors")
+        elif bypass_actors:
+            missing_rules.append("bypass_actors")
 
     if "pull_request" in expected["required_rules"]:
         if not pull_request_parameters:
@@ -199,22 +242,20 @@ def audit_repository(
             ):
                 missing_rules.append("pull_request.thread_resolution")
             expected_approvals = expected.get("required_approving_review_count")
-            if expected_approvals is not None and not any(
-                parameters.get("required_approving_review_count") == expected_approvals
-                for parameters in pull_request_parameters
-            ):
+            if expected_approvals is not None and effective_approval_count != expected_approvals:
                 missing_rules.append("pull_request.approving_review_count")
             expected_merge_methods = set(expected.get("required_merge_methods") or [])
-            if expected_merge_methods and not expected_merge_methods.issubset(merge_methods):
+            if expected_merge_methods and merge_methods != expected_merge_methods:
                 missing_rules.append("pull_request.merge_methods")
 
-    if any(ruleset.get("bypass_actors") for ruleset in matching):
-        missing_rules.append("bypass_actors")
-    if any(ruleset.get("current_user_can_bypass") not in {None, "never"} for ruleset in matching):
-        missing_rules.append("current_user_can_bypass")
     missing_rules = sorted(set(missing_rules))
-    status = "verified" if not missing_rules and not missing_status_checks else "policy_gap"
-    return {
+    if missing_rules or missing_status_checks:
+        status = "policy_gap"
+    elif unverifiable_fields:
+        status = "visibility_limited"
+    else:
+        status = "verified"
+    result = {
         "repository": repository,
         "branch": branch,
         "branch_protected": branch_protected,
@@ -227,7 +268,14 @@ def audit_repository(
         "observed_status_checks": sorted(required_contexts),
         "missing_rules": missing_rules,
         "missing_status_checks": missing_status_checks,
+        "unverifiable_fields": unverifiable_fields,
     }
+    if status == "visibility_limited":
+        result["reason"] = (
+            "GitHub omitted bypass_actors because the audit caller lacks write access "
+            "to the ruleset; a read-only token cannot verify whether bypass actors exist."
+        )
+    return result
 
 
 def write_summary(report: dict[str, Any]) -> None:
@@ -241,18 +289,26 @@ def write_summary(report: dict[str, Any]) -> None:
         "|---|---|---|---|",
     ]
     for result in report["results"]:
-        gaps = ", ".join(result.get("missing_rules", []) + result.get("missing_status_checks", []))
-        if result["status"] == "plan_limited":
-            gaps = result.get("reason", "Plan-limited")
+        gaps = ", ".join(
+            result.get("missing_rules", [])
+            + result.get("missing_status_checks", [])
+            + result.get("unverifiable_fields", [])
+        )
+        if result["status"] in {"plan_limited", "visibility_limited", "protected_but_details_unavailable"}:
+            gaps = result.get("reason", result["status"])
         elif not gaps:
             gaps = "—"
         lines.append(
             f"| {result['repository']} | {result['branch']} | {result['status']} | {gaps} |"
         )
+    for result in report.get("skipped_repositories", []):
+        lines.append(
+            f"| {result['repository']} | {result['branch']} | not_checked | {result['reason']} |"
+        )
     lines.extend([
         "",
         "This audit is read-only. It does not create, update or delete rulesets.",
-        "A plan-limited repository is unknown, not verified and not evidence of an absent ruleset.",
+        "A plan-limited or not-checked repository is unknown, not verified and not evidence of an absent ruleset.",
     ])
     with Path(summary_path).open("a", encoding="utf-8") as stream:
         stream.write("\n".join(lines) + "\n")
@@ -261,25 +317,58 @@ def write_summary(report: dict[str, Any]) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    parser.add_argument(
+        "--sink-only",
+        action="store_true",
+        help="Audit only waelhe/Engineering-System when the read-only source App is not configured",
+    )
     args = parser.parse_args(argv)
     sink_token = os.environ.get("GITHUB_TOKEN", "")
     source_token = os.environ.get("EGM_SOURCE_GITHUB_TOKEN", "")
     if not sink_token:
         print("GITHUB_TOKEN is required for the canonical sink repository", file=sys.stderr)
         return 2
-    if not source_token:
-        print("EGM_SOURCE_GITHUB_TOKEN is required to audit private source repositories", file=sys.stderr)
+    if not source_token and not args.sink_only:
+        print(
+            "EGM_SOURCE_GITHUB_TOKEN is required for a full multi-repository audit; "
+            "use --sink-only for an explicitly partial local audit",
+            file=sys.stderr,
+        )
         return 2
     try:
         policy = load_policy(args.config)
+        sink_repository = "waelhe/engineering-system"
+        if args.sink_only:
+            selected = [
+                item for item in policy["repositories"]
+                if item["repository"].lower() == sink_repository
+            ]
+            if len(selected) != 1:
+                raise GovernanceAuditError(
+                    "Sink-only audit requires exactly one waelhe/Engineering-System policy entry"
+                )
+            skipped_repositories = [
+                {
+                    "repository": item["repository"],
+                    "branch": item["default_branch"],
+                    "status": "not_checked",
+                    "reason": "Source GitHub App credentials are not configured; only the canonical sink was audited.",
+                }
+                for item in policy["repositories"]
+                if item["repository"].lower() != sink_repository
+            ]
+        else:
+            selected = policy["repositories"]
+            skipped_repositories = []
         results = [
             audit_repository(item, sink_token, source_token)
-            for item in policy["repositories"]
+            for item in selected
         ]
         report = {
             "captured_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
             "policy_snapshot_date": policy.get("snapshot_date"),
             "results": results,
+            "skipped_repositories": skipped_repositories,
             "summary": {
                 "verified": sum(item["status"] == "verified" for item in results),
                 "policy_gaps": sum(item["status"] == "policy_gap" for item in results),
@@ -287,11 +376,15 @@ def main(argv: list[str] | None = None) -> int:
                 "protected_details_unavailable": sum(
                     item["status"] == "protected_but_details_unavailable" for item in results
                 ),
+                "visibility_limited": sum(item["status"] == "visibility_limited" for item in results),
+                "not_checked": len(skipped_repositories),
             },
         }
         print(json.dumps(report, ensure_ascii=False, indent=2))
         write_summary(report)
-        return 1 if report["summary"]["policy_gaps"] else 0
+        return 1 if (
+            report["summary"]["policy_gaps"] or report["summary"]["visibility_limited"]
+        ) else 0
     except (GovernanceAuditError, OSError, ValueError, KeyError) as exc:
         print(str(exc), file=sys.stderr)
         return 2

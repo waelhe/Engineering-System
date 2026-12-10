@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "PEOS W8 follow-up Railway production status snapshot",
+  "title": "PEOS W8 Railway production status snapshot",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -13,118 +13,508 @@
     "metrics",
     "logs",
     "database_evidence",
+    "deployment_verification",
     "recovery_proven",
     "assessment"
   ],
   "properties": {
-    "schema_version": { "const": 1 },
-    "kind": { "const": "w8_railway_production_status" },
-    "capture_date": { "const": "2026-12-01" },
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "w8_railway_production_status"
+    },
+    "capture_date": {
+      "type": "string",
+      "format": "date"
+    },
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["provider", "project_id", "environment_id", "service_id", "capture_method"],
+      "required": [
+        "provider",
+        "project_id",
+        "environment_id",
+        "service_id",
+        "capture_method"
+      ],
       "properties": {
-        "provider": { "const": "railway" },
-        "project_id": { "const": "c8985750-82a2-42eb-8431-ee0f49352818" },
-        "environment_id": { "const": "c324c1a0-e4db-4a9a-8dc0-30ca1f3935d0" },
-        "service_id": { "const": "43b1b64b-9087-45d4-88ca-358a40c5a583" },
-        "capture_method": { "const": "Read-only Railway environment status, deployment history, service metrics and deploy-log queries." }
+        "provider": {
+          "const": "railway"
+        },
+        "project_id": {
+          "const": "c8985750-82a2-42eb-8431-ee0f49352818"
+        },
+        "environment_id": {
+          "const": "c324c1a0-e4db-4a9a-8dc0-30ca1f3935d0"
+        },
+        "service_id": {
+          "const": "43b1b64b-9087-45d4-88ca-358a40c5a583"
+        },
+        "capture_method": {
+          "type": "string",
+          "minLength": 60
+        }
       }
     },
     "service": {
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "name", "state", "status_text", "has_issues",
-        "critical_issue_count", "warning_issue_count",
-        "recent_failures_24h", "active_deployments",
-        "pending_work_count", "replica_status"
+        "name",
+        "state",
+        "status_text",
+        "has_issues",
+        "critical_issue_count",
+        "warning_issue_count",
+        "recent_failures_24h",
+        "active_deployments",
+        "pending_work_count",
+        "replica_status"
       ],
       "properties": {
-        "name": { "const": "app-java-v3" },
-        "state": { "const": "offline" },
-        "status_text": { "const": "Offline" },
-        "has_issues": { "const": true },
-        "critical_issue_count": { "const": 1 },
-        "warning_issue_count": { "const": 0 },
-        "recent_failures_24h": { "const": 0 },
-        "active_deployments": { "const": [] },
-        "pending_work_count": { "const": 0 },
-        "replica_status": { "type": "null" }
+        "name": {
+          "const": "app-java-v3"
+        },
+        "state": {
+          "enum": [
+            "online",
+            "offline"
+          ]
+        },
+        "status_text": {
+          "enum": [
+            "Online",
+            "Offline"
+          ]
+        },
+        "has_issues": {
+          "type": "boolean"
+        },
+        "critical_issue_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warning_issue_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recent_failures_24h": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "active_deployments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/deployment"
+          }
+        },
+        "pending_work_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "replica_status": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "running",
+                "crashed",
+                "total"
+              ],
+              "properties": {
+                "running": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "crashed": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          ]
+        }
       }
     },
     "latest_deployment": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["id", "status", "created_at", "updated_at", "branch", "commit_sha"],
-      "properties": {
-        "id": { "const": "b76e73fd-5ad7-469d-8aa5-e68f7b09ab3f" },
-        "status": { "const": "REMOVED" },
-        "created_at": { "const": "2026-11-22T07:57:55.608Z" },
-        "updated_at": { "const": "2026-11-23T08:07:10.870Z" },
-        "branch": { "const": "main" },
-        "commit_sha": { "const": "9b5e29afd0a5a344a8ac04a51a51da32fe134d10" }
-      }
+      "$ref": "#/$defs/latestDeployment"
     },
     "metrics": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["sample_count_per_series", "series", "interpretation"],
+      "required": [
+        "sample_count_per_series",
+        "series",
+        "interpretation"
+      ],
       "properties": {
-        "sample_count_per_series": { "const": 289 },
+        "sample_count_per_series": {
+          "type": "integer",
+          "minimum": 0
+        },
         "series": {
           "type": "array",
-          "minItems": 4,
-          "maxItems": 4,
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["measurement", "current", "average", "min", "max", "sample_count"],
+            "required": [
+              "measurement",
+              "current",
+              "average",
+              "min",
+              "max",
+              "sample_count"
+            ],
             "properties": {
-              "measurement": { "enum": ["CPU_USAGE", "CPU_LIMIT", "MEMORY_USAGE_GB", "MEMORY_LIMIT_GB"] },
-              "current": { "const": 0 },
-              "average": { "const": 0 },
-              "min": { "const": 0 },
-              "max": { "const": 0 },
-              "sample_count": { "const": 289 }
+              "measurement": {
+                "enum": [
+                  "CPU_USAGE",
+                  "CPU_LIMIT",
+                  "MEMORY_USAGE_GB",
+                  "MEMORY_LIMIT_GB"
+                ]
+              },
+              "current": {
+                "type": "number"
+              },
+              "average": {
+                "type": "number"
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "sample_count": {
+                "type": "integer",
+                "minimum": 0
+              }
             }
           }
         },
-        "interpretation": { "type": "string", "minLength": 40 }
+        "interpretation": {
+          "type": "string",
+          "minLength": 40
+        }
       }
     },
     "logs": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["scope", "status", "deployment_id", "returned_entries"],
+      "required": [
+        "scope",
+        "status",
+        "deployment_id",
+        "returned_entries"
+      ],
       "properties": {
-        "scope": { "const": "service" },
-        "status": { "const": "REMOVED" },
-        "deployment_id": { "const": "b76e73fd-5ad7-469d-8aa5-e68f7b09ab3f" },
-        "returned_entries": { "const": 0 }
+        "scope": {
+          "const": "service"
+        },
+        "status": {
+          "enum": [
+            "SUCCESS",
+            "REMOVED",
+            "NOT_QUERIED"
+          ]
+        },
+        "deployment_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "returned_entries": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
       }
     },
     "database_evidence": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["live_connection_probe_performed", "last_confirmed_error", "interpretation"],
+      "required": [
+        "live_connection_probe_performed",
+        "last_confirmed_error",
+        "interpretation",
+        "live_probe"
+      ],
       "properties": {
-        "live_connection_probe_performed": { "const": false },
+        "live_connection_probe_performed": {
+          "type": "boolean"
+        },
         "last_confirmed_error": {
-          "type": "object",
+          "type": [
+            "object",
+            "null"
+          ],
           "additionalProperties": false,
-          "required": ["observed_at", "sql_state", "message"],
+          "required": [
+            "observed_at",
+            "sql_state",
+            "message"
+          ],
           "properties": {
-            "observed_at": { "const": "2026-11-22T08:03:08.696763259Z" },
-            "sql_state": { "const": "53000" },
-            "message": { "const": "Your account or project has exceeded the quota. Upgrade your plan to increase limits." }
+            "observed_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "sql_state": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         },
-        "interpretation": { "type": "string", "minLength": 40 }
+        "interpretation": {
+          "type": "string",
+          "minLength": 40
+        },
+        "live_probe": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attempted",
+            "result",
+            "observed_at",
+            "query",
+            "detail"
+          ],
+          "properties": {
+            "attempted": {
+              "type": "boolean"
+            },
+            "result": {
+              "enum": [
+                "not_attempted",
+                "connection_failed",
+                "query_failed",
+                "success"
+              ]
+            },
+            "observed_at": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "query": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 30
+            }
+          }
+        }
       }
     },
-    "recovery_proven": { "const": false },
-    "assessment": { "type": "string", "minLength": 60 }
+    "deployment_verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "branch",
+        "deployed_commit_sha",
+        "railway_domain",
+        "http_probe",
+        "tracing"
+      ],
+      "properties": {
+        "branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "deployed_commit_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "railway_domain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "http_probe": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attempted",
+            "result",
+            "paths",
+            "http_status",
+            "detail"
+          ],
+          "properties": {
+            "attempted": {
+              "type": "boolean"
+            },
+            "result": {
+              "enum": [
+                "not_attempted",
+                "dns_resolution_failed",
+                "http_200",
+                "http_non_200"
+              ]
+            },
+            "paths": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "http_status": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 100,
+              "maximum": 599
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 20
+            }
+          }
+        },
+        "tracing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "span_count",
+            "interpretation"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "span_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "interpretation": {
+              "type": "string",
+              "minLength": 30
+            }
+          }
+        }
+      }
+    },
+    "recovery_proven": {
+      "type": "boolean"
+    },
+    "assessment": {
+      "type": "string",
+      "minLength": 80
+    }
+  },
+  "$defs": {
+    "deployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "SUCCESS",
+            "FAILED",
+            "CRASHED",
+            "REMOVED",
+            "BUILDING",
+            "DEPLOYING",
+            "QUEUED",
+            "INITIALIZING"
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "latestDeployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status",
+        "created_at",
+        "updated_at",
+        "branch",
+        "commit_sha"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "SUCCESS",
+            "FAILED",
+            "CRASHED",
+            "REMOVED",
+            "BUILDING",
+            "DEPLOYING",
+            "QUEUED",
+            "INITIALIZING"
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    }
   }
 }
