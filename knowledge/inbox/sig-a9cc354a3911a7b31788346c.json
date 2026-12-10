@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-a9cc354a3911a7b31788346c",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #77 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Major** · **Data Integrity & Integration** · **Quick win**\\n\\n**Check the HTTP evidence, not only its result label.**\\n\\nWith `recovery_proven=true` and the database probe flag set, `result=\\\"http_200\\\"` passes this check even when `attempted=false` and `http_status=503`. The schema permits this combination. The recovery check at Line 188 also checks only `result`, so validation returns no errors.\\n\\nRequire `attempted=true` and `http_status=200` for `result=\\\"http_200\\\"`. Keep the current DNS-failure record valid with `recovery_proven=false`.\\n\\n<!-- ai-agent-prompt:start -->\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Prompt to fix issue<",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-10T17:44:46Z",
+  "updated_at": "2026-12-10T17:44:46Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-4876564640",
+  "source_id": "github_comment-4876564640",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-12-10T17:42:35Z",
+  "source_updated_at": "2026-12-10T17:42:35Z",
+  "event_action": "workflow_run",
+  "payload_digest": "cf744c8230dd864b26e7f0177e8b4f062940cad708e5c04547faace3fa1dd8de",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/77#discussion_r4876564640",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 77,
+      "commit_sha": "a8e13d1ae9f3fa348918e6471097d123d3c4222b",
+      "captured_at": "2026-12-10T17:44:46Z",
+      "excerpt_sha256": "09fd6c637df4f2bd2f6163b55b5264de4c36f61ec0834f053739e9e441180c70",
+      "source_id": "github_comment-4876564640",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-10T17:42:35Z",
+      "source_updated_at": "2026-12-10T17:42:35Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "relations": []
+}

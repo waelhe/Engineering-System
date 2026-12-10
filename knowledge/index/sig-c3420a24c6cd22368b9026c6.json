@@ -1,0 +1,35 @@
+{
+  "id": "sig-c3420a24c6cd22368b9026c6",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #77 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\\n<!-- review_stack_entry_start -->\\n\\n<a href=\\\"https://app.coderabbit.ai/change-stack/waelhe/Engineering-System/pull/77?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\\\"><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\\\"><source media=\\\"(prefers-color-scheme: light)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\\\" alt=\\\"Explain Change →\\\" height=\\\"32\\\"></picture></a>\\n\\n<!-- review_stack_entry_end -->\\n<!-- walkthrough_start -->\\n\\n<details>\\n<summary><strong>Walkthrough</strong></summary>\\n<dl>\\n<dd>\\n<br>\\n\\nThe changes revise repository governance audit behavior and App permission guidance. They update Railway status records and validation so provider-reported deployment status remains distinct from proof of application and ",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/77#issuecomment-7324331367",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 77,
+      "captured_at": "2026-12-10T17:44:47Z",
+      "excerpt_sha256": "6ce7ea35226808a8ceb0f807eca9ba9c84fd4b229bea2464c90226ae833debc6",
+      "source_id": "github_comment-7324331367",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-01T20:14:56Z",
+      "source_updated_at": "2026-12-10T17:42:41Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "path": "knowledge/inbox/sig-c3420a24c6cd22368b9026c6.json"
+}
