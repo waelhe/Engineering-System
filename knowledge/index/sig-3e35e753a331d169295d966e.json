@@ -1,0 +1,36 @@
+{
+  "id": "sig-3e35e753a331d169295d966e",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #77 review comment (comment) by coderabbitai[bot]",
+  "summary": "{\"state\":null,\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n**<picture><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg\\\" width=\\\"16\\\" height=\\\"16\\\" align=\\\"absmiddle\\\" alt=\\\"\\\"></picture> Minor** · **Functional Correctness** · **Quick win**\\n\\n**Keep the timestamp description consistent with the collector.**\\n\\n`tools/github_review_intake.py:200-207` still includes `created_at` and `updated_at` in the serialized body. The caller passes that body directly to intake at Line 239. `tools/egm_knowledge.py:685-687` hashes it to derive the Signal ID.\\n\\nFor a short comment edited and then restored between captures, the changed `updated_at` creates another Signal despite identical comment text. Restore the previous metadata-sensitive description. The new timestamp-only idempotence claim does not match the implementation.\\n\\n<!-- ai-agent-prompt:start -->\\n\\n<details>\\n<summary><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot-dark.svg\\\"><img src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/bot.svg\\\" ",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/77#discussion_r4876564587",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 77,
+      "commit_sha": "9cdf1ffb6f11842e7c930e7c3e6b7914ee7be13b",
+      "captured_at": "2026-12-10T17:52:33Z",
+      "excerpt_sha256": "8e0d7ba4aa9565508f20b3689c3adaebfcf052df23a12b8e89237fa9f9156f8e",
+      "source_id": "github_comment-4876564587",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-10T17:42:34Z",
+      "source_updated_at": "2026-12-10T17:42:35Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "path": "knowledge/inbox/sig-3e35e753a331d169295d966e.json"
+}
