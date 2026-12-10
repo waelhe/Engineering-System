@@ -105,7 +105,7 @@ Create a JSON file with project_id, provider, repository, source_id, source_url,
     python tools/egm_knowledge.py index
     python tools/egm_knowledge.py index --check
 
-The intake stores a bounded, redacted excerpt plus a digest and source identity. Signal identity is scoped by project and binds `project_id`, provider/repository/source ID and the supplied body digest. Re-delivery of the same snapshot is idempotent; a changed body creates a new immutable snapshot, while title-only edits do not. The GitHub collector's serialized body includes source metadata such as `updated_at`, so metadata changes in that payload can create a new snapshot even when the comment text is unchanged. Generate the index after intake and use index --check to verify that the committed index is current. Signals are not automatically promoted into Findings or Cases.
+The intake stores a bounded, redacted excerpt plus a digest and source identity. Signal identity is scoped by project and binds `project_id`, provider/repository/source ID and the supplied body digest. Re-delivery of the same snapshot is idempotent; a changed body creates a new immutable snapshot, while title-only edits do not. The GitHub collector keeps provider timestamps (`created_at` and `updated_at`) as provenance metadata but excludes them from the normalized content payload used for the Signal digest. Timestamp-only refreshes are therefore idempotent; semantic changes to review/comment content, location, diff context, commit or author metadata create a new immutable snapshot. Generate the index after intake and use index --check to verify that the committed index is current. Signals are not automatically promoted into Findings or Cases.
 
 ## Build the integrated EGM plugin
 
