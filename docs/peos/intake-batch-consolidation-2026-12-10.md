@@ -13,9 +13,11 @@ This draft consolidates the generated data from these existing intake PRs:
 | #98 | `automation/knowledge-intake-48584001621-1` | 3 |
 | #100 | `automation/knowledge-intake-48604008113-1` | 11 |
 | #101 | `automation/knowledge-intake-48604830809-1` | 1 |
-| **Total** | | **25** |
+| #102 | `automation/knowledge-intake-48605234064-1` | 1 |
+| #103 | `automation/knowledge-intake-48605455061-1` | 1 |
+| **Total** | | **27** |
 
-All original Signal JSON bodies and their matching generated index fragments were copied byte-for-byte. The consolidated PR now contains 25 `knowledge/inbox/` records and 25 `knowledge/index/` records (50 JSON files), sourced from PRs #94–#98 and the subsequent batches #100–#101.
+All original Signal JSON bodies and their matching generated index fragments were copied byte-for-byte. The consolidated PR now contains 27 `knowledge/inbox/` records and 27 `knowledge/index/` records (54 JSON files), sourced from PRs #94–#98 and the subsequent batches #100–#103.
 
 ## Signal IDs
 
@@ -44,6 +46,8 @@ All original Signal JSON bodies and their matching generated index fragments wer
 - `sig-da1fedb44f0f542355c773ad`
 - `sig-e3b6c4b16988b894d41d93a9`
 - `sig-201fc1ede1c609458d0afac1`
+- `sig-2a4060c30c79d32a3403ace1`
+- `sig-c7c4e0a3c8498dc49a0876a6`
 
 ## Integrity and lifecycle
 
@@ -58,11 +62,11 @@ Each index fragment was checked for the same ID, type, lifecycle, assessment, ap
 
 Some source PRs contain separate snapshots of the same GitHub comment ID at different provider update times. The original payload digests and provenance differ. Because a stored summary is a bounded excerpt rather than the complete source payload, this consolidation preserves both snapshots; it does not infer equivalence or discard evidence.
 
-This file is a provenance note only. It does not promote or adjudicate any Signal. All 25 Signals remain untrusted and untriaged. No Finding, Case, Pattern, Rule, Control, Verification, risk acceptance, approval or closure is created.
+This file is a provenance note only. It does not promote or adjudicate any Signal. All 27 Signals remain untrusted and untriaged. No Finding, Case, Pattern, Rule, Control, Verification, risk acceptance, approval or closure is created.
 
 ## Validation sequence
 
 1. The consolidated branch is based on the latest default-branch commit at the time it was created.
-2. The final exact-head `pull_request` `validate` run must pass before the four other original intake PRs (#95–#98) are closed.
+2. The final exact-head `pull_request` `validate` run must pass before the source intake PRs (#95–#98 and #100–#103) are closed.
 3. The original PRs remain available as source history; their source records are not deleted from their branches.
 4. A successful CI run is validation evidence only and does not authorize promotion or merge.
