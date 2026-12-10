@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "sig-98da91a29c362d498428f2f1",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #83 review (COMMENTED) by coderabbitai[bot]",
+  "summary": "{\"state\":\"COMMENTED\",\"body\":\"<!-- coderabbit-ai-generated:v1 -->\\n\\n<!-- actionable-findings-layout:v1 -->\\n\\n## Actionable comments\\n\\n<details>\\n<summary><sub><picture><source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/minor-dark.svg\\\" /><source media=\\\"(prefers-color-scheme: light)\\\" srcset=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/minor.svg\\\" /><img width=\\\"72\\\" height=\\\"16\\\" alt=\\\"Minor\\\" src=\\\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/no-dot-v2/minor.svg\\\" /></picture></sub> 1</summary>\\n<br>\\n\\n<dl><dd>\\n<ol>\\n<li><!-- actionable-inline:b884fb948de7b4a513e984aa1baaa56612a805069d14fa06e9dcf7925dc3e401 --><a href=\\\"https://github.com/waelhe/Engineering-System/pull/83#discussion_r4875003261\\\">Limit the edit guarantee to the retained, redacted payload.</a> (<a href=\\\"https://github.com/waelhe/Engineering-System/blob/2fe6701f9cff056f65de0307d9af6c767372c3ab/docs/architecture/intake-trust-boundary.md#L46-L46\\\"><code>docs/architecture/intake-trust-boundary.md:46</code></a>)</li>\\n</ol>\\n</dd></dl>\\n",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-10T15:44:13Z",
+  "updated_at": "2026-12-10T15:44:13Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_review-6283168995",
+  "source_id": "github_review-6283168995",
+  "source_actor": "coderabbitai[bot]",
+  "source_created_at": "2026-12-10T15:43:41Z",
+  "source_updated_at": "2026-12-10T15:43:41Z",
+  "event_action": "workflow_run",
+  "payload_digest": "5a458c73124fa1c1a92bce1fc64276c72e29f94e0fc0e9c0551f48c3ec16e801",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_review",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/83#pullrequestreview-6283168995",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 83,
+      "commit_sha": "2fe6701f9cff056f65de0307d9af6c767372c3ab",
+      "captured_at": "2026-12-10T15:44:13Z",
+      "excerpt_sha256": "0116f4708a36152695f220e11a336fdfef87e536fb9fb21619179b5881249332",
+      "source_id": "github_review-6283168995",
+      "trust_level": "untrusted_source",
+      "actor_login": "coderabbitai[bot]",
+      "author_association": "NONE",
+      "source_created_at": "2026-12-10T15:43:41Z",
+      "source_updated_at": "2026-12-10T15:43:41Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "relations": []
+}
