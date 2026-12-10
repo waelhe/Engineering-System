@@ -1,11 +1,13 @@
 from __future__ import annotations
 import json
+import shutil
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
 from urllib.parse import parse_qs, urlsplit
+import tools.egm_knowledge as knowledge
 import tools.github_review_intake as intake
 
 def test_api_pages_reads_all_pages(monkeypatch):
@@ -760,3 +762,84 @@ def test_source_payload_identity_ignores_timestamp_refresh_but_tracks_semantic_e
     )
     assert semantic_edit["source_id"] == first["source_id"]
     assert semantic_edit["body"] != first["body"]
+
+
+
+def test_timestamp_refresh_is_duplicate_but_semantic_edit_creates_new_signal(
+    tmp_path, monkeypatch
+):
+    """Exercise the canonical inbox identity, not only the collector payload."""
+    root = tmp_path / "checkout"
+    knowledge_root = root / "knowledge"
+    projects = knowledge_root / "projects"
+    projects.mkdir(parents=True)
+    schemas = root / "schemas"
+    schemas.mkdir()
+    shutil.copy(
+        Path(__file__).resolve().parents[1] / "schemas" / "knowledge-record.schema.json",
+        schemas / "knowledge-record.schema.json",
+    )
+    for folder in knowledge.RECORD_DIRS:
+        (knowledge_root / folder).mkdir(parents=True, exist_ok=True)
+
+    profile = {
+        "schema_version": 1,
+        "project_id": "sample-project",
+        "name": "Sample Project",
+        "repositories": [{"name": "owner/repo", "default_branch": "main"}],
+        "technology": [],
+        "module_map": [],
+        "source_of_truth": ["README.md"],
+    }
+    (projects / "sample-project.json").write_text(
+        json.dumps(profile), encoding="utf-8"
+    )
+    monkeypatch.setattr(knowledge, "ROOT", root)
+    monkeypatch.setattr(knowledge, "KNOWLEDGE", knowledge_root)
+    monkeypatch.setattr(knowledge, "SCHEMAS", schemas)
+    monkeypatch.setattr(knowledge, "RECORD_SCHEMA", schemas / "knowledge-record.schema.json")
+    monkeypatch.chdir(root)
+
+    original = {
+        "id": 902,
+        "state": "CHANGES_REQUESTED",
+        "body": "Add a regression test for the retry boundary.",
+        "html_url": "https://github.com/owner/repo/pull/19#issuecomment-902",
+        "user": {"login": "reviewer"},
+        "author_association": "MEMBER",
+        "created_at": "2026-12-01T10:00:00Z",
+        "updated_at": "2026-12-01T10:00:00Z",
+        "commit_id": "a" * 40,
+    }
+
+    first_payload = intake.source_payload(
+        "owner/repo", "sample-project", {"number": 19},
+        original, "github_comment", "workflow_run",
+    )
+    first_outcome, first_path = knowledge.receive_signal(first_payload)
+    assert first_outcome == "created"
+
+    refreshed = original | {"updated_at": "2026-12-01T11:30:00Z"}
+    refreshed_payload = intake.source_payload(
+        "owner/repo", "sample-project", {"number": 19},
+        refreshed, "github_comment", "workflow_run",
+    )
+    refresh_outcome, refresh_path = knowledge.receive_signal(refreshed_payload)
+    assert refresh_outcome == "duplicate"
+    assert refresh_path == first_path
+
+    edited = refreshed | {
+        "body": "Add a regression test for the retry boundary and timeout.",
+    }
+    edited_payload = intake.source_payload(
+        "owner/repo", "sample-project", {"number": 19},
+        edited, "github_comment", "workflow_run",
+    )
+    edit_outcome, edit_path = knowledge.receive_signal(edited_payload)
+    assert edit_outcome == "created"
+    assert edit_path != first_path
+
+    original_record = json.loads(first_path.read_text(encoding="utf-8"))
+    edited_record = json.loads(edit_path.read_text(encoding="utf-8"))
+    assert original_record["source_updated_at"] == original["updated_at"]
+    assert edited_record["source_updated_at"] == refreshed["updated_at"]
