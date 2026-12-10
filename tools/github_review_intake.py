@@ -146,7 +146,8 @@ def recent_open_prs(repo: str, token: str, since_days: int, maximum: int) -> lis
     return selected
 
 def resolve_pr_numbers(repo: str, token: str, event_name: str, payload: dict[str, Any],
-                       explicit_pr: int | None, since_days: int, maximum: int) -> list[int]:
+                       explicit_pr: int | None, since_days: int, maximum: int,
+                       actions_token: str | None = None) -> list[int]:
     if explicit_pr is not None:
         if explicit_pr < 1:
             raise IntakeError("PR number must be positive")
@@ -158,8 +159,11 @@ def resolve_pr_numbers(repo: str, token: str, event_name: str, payload: dict[str
         run_id = (payload.get("workflow_run") or {}).get("id")
         if not isinstance(run_id, int):
             raise IntakeError("workflow_run event has no run ID")
-        run = api_request("GET", f"/repos/{repo}/actions/runs/{run_id}", token)
-        trusted_workflow = api_request("GET", f"/repos/{repo}/actions/workflows/review-signal-capture.yml", token)
+        # Actions metadata is deliberately read with the workflow token; the
+        # publisher App has no Actions permission.
+        workflow_token = actions_token or token
+        run = api_request("GET", f"/repos/{repo}/actions/runs/{run_id}", workflow_token)
+        trusted_workflow = api_request("GET", f"/repos/{repo}/actions/workflows/review-signal-capture.yml", workflow_token)
         if run.get("workflow_id") != trusted_workflow.get("id"):
             raise IntakeError("workflow_run did not originate from the trusted review-capture workflow: workflow ID mismatch")
         if run.get("path") != ".github/workflows/review-signal-capture.yml":
@@ -431,7 +435,8 @@ def dispatch_intake_validation(
 
 
 def publish_batch(repo: str, token: str, branch: str, base_branch: str,
-                   failed_prs: list[dict[str, Any]] | None = None) -> dict[str, Any] | None:
+                   failed_prs: list[dict[str, Any]] | None = None, *,
+                   actions_token: str | None = None) -> dict[str, Any] | None:
     """Publish generated inbox/index data on a fresh branch based on trusted main."""
     stage_generated_paths()
     staged = git("diff", "--cached", "--quiet", check=False)
@@ -491,7 +496,9 @@ def publish_batch(repo: str, token: str, branch: str, base_branch: str,
         "body": body,
         "draft": True,
     })
-    validation = dispatch_intake_validation(repo, token, pr, branch, base_branch)
+    # Dispatch uses the narrowly scoped workflow GITHUB_TOKEN; the publisher
+    # App intentionally has no Actions permission.
+    validation = dispatch_intake_validation(repo, actions_token or token, pr, branch, base_branch)
     return {
         "number": pr.get("number"),
         "url": pr.get("html_url"),
@@ -511,20 +518,27 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--project-id", default=os.environ.get("EGM_PROJECT_ID", "egm-engineering-system"))
     args = parser.parse_args(argv)
     repo = os.environ.get("GITHUB_REPOSITORY", "")
-    token = os.environ.get("GITHUB_TOKEN", "")
-    if "/" not in repo or not token:
-        print("GITHUB_REPOSITORY and GITHUB_TOKEN are required", file=sys.stderr)
+    publisher_token = os.environ.get("EGM_SINK_GITHUB_TOKEN", "")
+    workflow_token = os.environ.get("GITHUB_TOKEN", "")
+    if "/" not in repo or not publisher_token or not workflow_token:
+        print(
+            "GITHUB_REPOSITORY, EGM_SINK_GITHUB_TOKEN and GITHUB_TOKEN are required",
+            file=sys.stderr,
+        )
         return 2
     try:
         payload = read_event(args.event_file)
-        numbers = resolve_pr_numbers(repo, token, args.event_name, payload,
-                                     args.pr_number, args.since_days, args.max_prs)
+        numbers = resolve_pr_numbers(
+            repo, publisher_token, args.event_name, payload,
+            args.pr_number, args.since_days, args.max_prs,
+            actions_token=workflow_token,
+        )
         if not numbers:
             # Idle sweep: still run the bounded branch hygiene so stale
             # automation branches do not survive quiet periods (CodeRabbit finding).
             idle_branch = f"{INTAKE_BRANCH_PREFIX}{args.run_id}-{args.run_attempt}"
             try:
-                idle_cleanup = cleanup_intake_branches(repo, token, idle_branch)
+                idle_cleanup = cleanup_intake_branches(repo, publisher_token, idle_branch)
             except IntakeError as exc:
                 idle_cleanup = {"error": str(exc)}
             print(json.dumps({
@@ -532,12 +546,12 @@ def main(argv: list[str] | None = None) -> int:
                 "branch_cleanup": idle_cleanup,
             }, ensure_ascii=False))
             return 0
-        branch, base_branch = prepare_branch(repo, token, args.run_id, args.run_attempt)
+        branch, base_branch = prepare_branch(repo, publisher_token, args.run_id, args.run_attempt)
         totals = {"created": 0, "duplicate": 0, "objects": 0, "prs": 0}
         failed_prs: list[dict[str, Any]] = []
         for number in numbers:
             try:
-                counts = collect_one_pr(repo, args.project_id, token, number, args.event_name)
+                counts = collect_one_pr(repo, args.project_id, publisher_token, number, args.event_name)
             except (IntakeError, KnowledgeError) as exc:
                 # Per-PR fault isolation (Goldfish B3): untrusted per-source
                 # content or a per-source API error must not void the whole
@@ -564,9 +578,12 @@ def main(argv: list[str] | None = None) -> int:
         run_trusted_python("tools/validate_migration.py")
         run_trusted_python("tools/egm_knowledge.py", "index")
         run_trusted_python("tools/egm_knowledge.py", "validate-receipts")
-        published = publish_batch(repo, token, branch, base_branch, failed_prs)
+        published = publish_batch(
+            repo, publisher_token, branch, base_branch, failed_prs,
+            actions_token=workflow_token,
+        )
         try:
-            cleanup = cleanup_intake_branches(repo, token, branch)
+            cleanup = cleanup_intake_branches(repo, publisher_token, branch)
         except IntakeError as exc:
             # Hygiene must not void a successful round's report (review finding):
             # record the failure and keep publishing green. Trusted-side errors
