@@ -171,7 +171,8 @@ def audit_repository(
     rule_types: set[str] = set()
     required_contexts: set[str] = set()
     pull_request_parameters: list[dict[str, Any]] = []
-    merge_methods: set[str] = set()
+    merge_method_constraints: list[set[str]] = []
+    approval_counts: list[int] = []
     for ruleset in matching:
         for rule in ruleset.get("rules") or []:
             if not isinstance(rule, dict) or not isinstance(rule.get("type"), str):
@@ -184,7 +185,29 @@ def audit_repository(
                         required_contexts.add(check["context"])
             elif rule["type"] == "pull_request":
                 pull_request_parameters.append(parameters)
-                merge_methods.update(parameters.get("allowed_merge_methods") or [])
+                allowed_methods = parameters.get("allowed_merge_methods")
+                if isinstance(allowed_methods, list) and all(
+                    isinstance(method, str) for method in allowed_methods
+                ):
+                    merge_method_constraints.append(set(allowed_methods))
+                approval_count = parameters.get("required_approving_review_count")
+                if isinstance(approval_count, int) and not isinstance(approval_count, bool):
+                    approval_counts.append(approval_count)
+
+    # GitHub aggregates overlapping rulesets and applies the most restrictive
+    # version of each rule: approvals use the maximum count, while allowed
+    # merge methods are the intersection of every applicable allow-list.
+    merge_methods = (
+        set.intersection(*merge_method_constraints)
+        if pull_request_parameters
+        and len(merge_method_constraints) == len(pull_request_parameters)
+        else set()
+    )
+    effective_approval_count = (
+        max(approval_counts)
+        if pull_request_parameters and len(approval_counts) == len(pull_request_parameters)
+        else None
+    )
 
     missing_rules = sorted(set(expected["required_rules"]) - rule_types)
     missing_status_checks = sorted(set(expected["required_status_checks"]) - required_contexts)
@@ -199,10 +222,7 @@ def audit_repository(
             ):
                 missing_rules.append("pull_request.thread_resolution")
             expected_approvals = expected.get("required_approving_review_count")
-            if expected_approvals is not None and not any(
-                parameters.get("required_approving_review_count") == expected_approvals
-                for parameters in pull_request_parameters
-            ):
+            if expected_approvals is not None and effective_approval_count != expected_approvals:
                 missing_rules.append("pull_request.approving_review_count")
             expected_merge_methods = set(expected.get("required_merge_methods") or [])
             if expected_merge_methods and not expected_merge_methods.issubset(merge_methods):
