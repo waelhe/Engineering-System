@@ -1,0 +1,15 @@
+{
+  "name": "EGM Intake Publisher (sink-only)",
+  "url": "https://github.com/waelhe/Engineering-System",
+  "description": "Publishes generated, data-only EGM intake branches and draft pull requests in the canonical Engineering-System repository. No source-repository access, Actions, administration, webhooks, or runtime access.",
+  "hook_attributes": {
+    "url": "https://github.com/waelhe/Engineering-System",
+    "active": false
+  },
+  "public": false,
+  "default_permissions": {
+    "contents": "write",
+    "pull_requests": "write",
+    "issues": "read"
+  }
+}

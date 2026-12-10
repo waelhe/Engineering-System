@@ -1,11 +1,13 @@
 from __future__ import annotations
 import json
+import shutil
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
 from urllib.parse import parse_qs, urlsplit
+import tools.egm_knowledge as knowledge
 import tools.github_review_intake as intake
 
 def test_api_pages_reads_all_pages(monkeypatch):
@@ -29,6 +31,47 @@ def test_workflow_run_accepts_only_trusted_capture_and_deduplicates_pr_numbers(m
     monkeypatch.setattr(intake,"api_request",fake)
     assert intake.resolve_pr_numbers("owner/repo","token","workflow_run",
         {"workflow_run":{"id":17}},None,7,50)==[42,43]
+
+
+def test_workflow_run_metadata_uses_actions_token_not_publisher_token(monkeypatch):
+    observed = []
+
+    def fake(method, path, token, payload=None):
+        observed.append((method, path, token))
+        if path.endswith("/actions/workflows/review-signal-capture.yml"):
+            return {"id": 700}
+        if path.endswith("/pulls/42"):
+            return {
+                "head": {
+                    "ref": "feature/reviewed-change",
+                    "repo": {"full_name": "owner/repo"},
+                }
+            }
+        return {
+            "name": intake.CAPTURE_WORKFLOW,
+            "workflow_id": 700,
+            "path": ".github/workflows/review-signal-capture.yml",
+            "event": "pull_request_review",
+            "status": "completed",
+            "conclusion": "success",
+            "repository": {"full_name": "owner/repo"},
+            "pull_requests": [{"number": 42}],
+        }
+
+    monkeypatch.setattr(intake, "api_request", fake)
+    assert intake.resolve_pr_numbers(
+        "owner/repo", "publisher-token", "workflow_run",
+        {"workflow_run": {"id": 17}}, None, 7, 50,
+        actions_token="workflow-actions-token",
+    ) == [42]
+
+    assert len(observed) == 3
+    assert all(token == "workflow-actions-token" for _, _, token in observed[:2])
+    assert observed[2] == (
+        "GET", "/repos/owner/repo/pulls/42", "publisher-token"
+    )
+    assert all(method == "GET" for method, _, _ in observed)
+
 
 @pytest.mark.parametrize(
     ("changed", "message"),
@@ -101,9 +144,13 @@ def test_prepare_branch_starts_only_from_trusted_default_branch(monkeypatch):
 def test_child_environment_drops_github_credentials(monkeypatch):
     monkeypatch.setenv("GITHUB_TOKEN", "must-not-leak")
     monkeypatch.setenv("GH_TOKEN", "must-not-leak-either")
+    monkeypatch.setenv("EGM_SOURCE_GITHUB_TOKEN", "source-must-not-leak")
+    monkeypatch.setenv("EGM_SINK_GITHUB_TOKEN", "publisher-must-not-leak")
     environment = intake.unprivileged_child_environment()
     assert "GITHUB_TOKEN" not in environment
     assert "GH_TOKEN" not in environment
+    assert "EGM_SOURCE_GITHUB_TOKEN" not in environment
+    assert "EGM_SINK_GITHUB_TOKEN" not in environment
 
 
 def test_source_payload_redacts_secrets_before_its_size_limit():
@@ -241,7 +288,7 @@ def test_publish_batch_filters_only_pending_signals_and_publishes_new_signal(mon
     monkeypatch.setattr(intake, "run_trusted_python", lambda *args: published.append(args))
     api_calls = []
     def fake_api_request(method, path, token, payload=None):
-        api_calls.append((method, path, payload))
+        api_calls.append((method, path, payload, token))
         if path == "/repos/owner/repo/pulls":
             return {
                 "number": 19,
@@ -257,7 +304,10 @@ def test_publish_batch_filters_only_pending_signals_and_publishes_new_signal(mon
     monkeypatch.setattr(intake, "git_push", lambda branch, token: pushes.append((branch, token)))
     monkeypatch.setattr(intake, "api_request", fake_api_request)
 
-    result = intake.publish_batch("owner/repo", "token", "automation/knowledge-intake-456-1", "main")
+    result = intake.publish_batch(
+        "owner/repo", "publisher-token", "automation/knowledge-intake-456-1", "main",
+        actions_token="workflow-actions-token",
+    )
 
     assert result["number"] == 19
     assert result["validation"] == {
@@ -266,7 +316,7 @@ def test_publish_batch_filters_only_pending_signals_and_publishes_new_signal(mon
         "trusted_ref": "main",
         "head_sha": "a" * 40,
     }
-    assert pushes == [("automation/knowledge-intake-456-1", "token")]
+    assert pushes == [("automation/knowledge-intake-456-1", "publisher-token")]
     assert published == [("tools/egm_knowledge.py", "index")]
     assert ("commit", "-m", "Capture trusted GitHub review signals") in calls
     assert any(
@@ -281,7 +331,13 @@ def test_publish_batch_filters_only_pending_signals_and_publishes_new_signal(mon
                 "intake_base_ref": "main",
             },
         }
-        for method, path, payload in api_calls
+        and token == "workflow-actions-token"
+        for method, path, payload, token in api_calls
+    )
+    assert any(
+        method == "POST" and path == "/repos/owner/repo/pulls"
+        and token == "publisher-token"
+        for method, path, payload, token in api_calls
     )
     assert "knowledge/inbox/sig-pending.json" not in staged_paths
     assert "knowledge/inbox/sig-new.json" in staged_paths
@@ -553,6 +609,7 @@ def test_main_reports_cleanup_failure_without_voiding_the_round(monkeypatch, tmp
     monkeypatch.chdir(root)
     monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
     monkeypatch.setenv("GITHUB_TOKEN", "destination-write-token")
+    monkeypatch.setenv("EGM_SINK_GITHUB_TOKEN", "destination-write-token")
     monkeypatch.setenv("EGM_PROJECT_ID", "sample-project")
     now = datetime.now(timezone.utc).isoformat()
     open_pr = {
@@ -682,6 +739,7 @@ def test_idle_sweep_still_runs_branch_cleanup(monkeypatch, tmp_path, capsys):
     monkeypatch.chdir(root)
     monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
     monkeypatch.setenv("GITHUB_TOKEN", "destination-write-token")
+    monkeypatch.setenv("EGM_SINK_GITHUB_TOKEN", "destination-write-token")
     monkeypatch.setenv("EGM_PROJECT_ID", "sample-project")
     deleted = []
 
@@ -720,3 +778,236 @@ def test_idle_sweep_still_runs_branch_cleanup(monkeypatch, tmp_path, capsys):
         "refs/heads/automation/knowledge-intake-1-1",
         "refs/heads/automation/knowledge-intake-2-1",
     ]
+
+
+def test_source_payload_identity_ignores_timestamp_refresh_but_tracks_semantic_edits():
+    """Provider timestamp refreshes are provenance changes, not new review content."""
+    original = {
+        "id": 902,
+        "state": "CHANGES_REQUESTED",
+        "body": "Add a regression test for the retry boundary.",
+        "html_url": "https://github.com/owner/repo/pull/19#issuecomment-902",
+        "user": {"login": "reviewer"},
+        "author_association": "MEMBER",
+        "created_at": "2026-12-01T10:00:00Z",
+        "updated_at": "2026-12-01T10:00:00Z",
+        "commit_id": "a" * 40,
+    }
+    refreshed = original | {"updated_at": "2026-12-01T11:30:00Z"}
+
+    first = intake.source_payload(
+        "owner/repo", "sample-project", {"number": 19},
+        original, "github_comment", "workflow_run",
+    )
+    timestamp_refresh = intake.source_payload(
+        "owner/repo", "sample-project", {"number": 19},
+        refreshed, "github_comment", "workflow_run",
+    )
+
+    assert first["source_id"] == timestamp_refresh["source_id"]
+    assert first["body"] == timestamp_refresh["body"]
+    assert first["source_created_at"] == timestamp_refresh["source_created_at"]
+    assert first["source_updated_at"] != timestamp_refresh["source_updated_at"]
+
+    edited = refreshed | {
+        "body": "Add a regression test for the retry boundary and timeout.",
+    }
+    semantic_edit = intake.source_payload(
+        "owner/repo", "sample-project", {"number": 19},
+        edited, "github_comment", "workflow_run",
+    )
+    assert semantic_edit["source_id"] == first["source_id"]
+    assert semantic_edit["body"] != first["body"]
+
+
+
+def test_timestamp_refresh_is_duplicate_but_semantic_edit_creates_new_signal(
+    tmp_path, monkeypatch
+):
+    """Exercise the canonical inbox identity, not only the collector payload."""
+    root = tmp_path / "checkout"
+    knowledge_root = root / "knowledge"
+    projects = knowledge_root / "projects"
+    projects.mkdir(parents=True)
+    schemas = root / "schemas"
+    schemas.mkdir()
+    shutil.copy(
+        Path(__file__).resolve().parents[1] / "schemas" / "knowledge-record.schema.json",
+        schemas / "knowledge-record.schema.json",
+    )
+    for folder in knowledge.RECORD_DIRS:
+        (knowledge_root / folder).mkdir(parents=True, exist_ok=True)
+
+    profile = {
+        "schema_version": 1,
+        "project_id": "sample-project",
+        "name": "Sample Project",
+        "repositories": [{"name": "owner/repo", "default_branch": "main"}],
+        "technology": [],
+        "module_map": [],
+        "source_of_truth": ["README.md"],
+    }
+    (projects / "sample-project.json").write_text(
+        json.dumps(profile), encoding="utf-8"
+    )
+    monkeypatch.setattr(knowledge, "ROOT", root)
+    monkeypatch.setattr(knowledge, "KNOWLEDGE", knowledge_root)
+    monkeypatch.setattr(knowledge, "SCHEMAS", schemas)
+    monkeypatch.setattr(knowledge, "RECORD_SCHEMA", schemas / "knowledge-record.schema.json")
+    monkeypatch.chdir(root)
+
+    original = {
+        "id": 902,
+        "state": "CHANGES_REQUESTED",
+        "body": "Add a regression test for the retry boundary.",
+        "html_url": "https://github.com/owner/repo/pull/19#issuecomment-902",
+        "user": {"login": "reviewer"},
+        "author_association": "MEMBER",
+        "created_at": "2026-12-01T10:00:00Z",
+        "updated_at": "2026-12-01T10:00:00Z",
+        "commit_id": "a" * 40,
+    }
+
+    first_payload = intake.source_payload(
+        "owner/repo", "sample-project", {"number": 19},
+        original, "github_comment", "workflow_run",
+    )
+    first_outcome, first_path = knowledge.receive_signal(first_payload)
+    assert first_outcome == "created"
+
+    refreshed = original | {"updated_at": "2026-12-01T11:30:00Z"}
+    refreshed_payload = intake.source_payload(
+        "owner/repo", "sample-project", {"number": 19},
+        refreshed, "github_comment", "workflow_run",
+    )
+    refresh_outcome, refresh_path = knowledge.receive_signal(refreshed_payload)
+    assert refresh_outcome == "duplicate"
+    assert refresh_path == first_path
+
+    edited = refreshed | {
+        "body": "Add a regression test for the retry boundary and timeout.",
+    }
+    edited_payload = intake.source_payload(
+        "owner/repo", "sample-project", {"number": 19},
+        edited, "github_comment", "workflow_run",
+    )
+    edit_outcome, edit_path = knowledge.receive_signal(edited_payload)
+    assert edit_outcome == "created"
+    assert edit_path != first_path
+
+    original_record = json.loads(first_path.read_text(encoding="utf-8"))
+    edited_record = json.loads(edit_path.read_text(encoding="utf-8"))
+    assert original_record["source_updated_at"] == original["updated_at"]
+    assert edited_record["source_updated_at"] == refreshed["updated_at"]
+
+    # Raw bodies that differ only inside a redacted secret normalize to the same payload.
+    secret_a = original | {
+        "id": 903,
+        "body": "Review the credential token=abcdefgh",
+    }
+    secret_b = secret_a | {
+        "body": "Review the credential token=ijklmnop",
+        "updated_at": "2026-12-01T12:00:00Z",
+    }
+    secret_payload_a = intake.source_payload(
+        "owner/repo", "sample-project", {"number": 19},
+        secret_a, "github_comment", "workflow_run",
+    )
+    secret_payload_b = intake.source_payload(
+        "owner/repo", "sample-project", {"number": 19},
+        secret_b, "github_comment", "workflow_run",
+    )
+    assert secret_payload_a["body"] == secret_payload_b["body"]
+    assert "abcdefgh" not in secret_payload_a["body"]
+    secret_outcome, secret_path = knowledge.receive_signal(secret_payload_a)
+    secret_duplicate, secret_duplicate_path = knowledge.receive_signal(secret_payload_b)
+    assert secret_outcome == "created"
+    assert secret_duplicate == "duplicate"
+    assert secret_duplicate_path == secret_path
+
+    # Changes after the collector's raw-body retention boundary are not identifiable.
+    tail_a = original | {
+        "id": 904,
+        "body": ("x" * (intake.MAX_SOURCE_BODY + 100)) + "tail-a",
+    }
+    tail_b = tail_a | {
+        "body": ("x" * (intake.MAX_SOURCE_BODY + 100)) + "tail-b",
+    }
+    tail_payload_a = intake.source_payload(
+        "owner/repo", "sample-project", {"number": 19},
+        tail_a, "github_comment", "workflow_run",
+    )
+    tail_payload_b = intake.source_payload(
+        "owner/repo", "sample-project", {"number": 19},
+        tail_b, "github_comment", "workflow_run",
+    )
+    assert tail_payload_a["body"] == tail_payload_b["body"]
+    tail_outcome, tail_path = knowledge.receive_signal(tail_payload_a)
+    tail_duplicate, tail_duplicate_path = knowledge.receive_signal(tail_payload_b)
+    assert tail_outcome == "created"
+    assert tail_duplicate == "duplicate"
+    assert tail_duplicate_path == tail_path
+
+
+
+def test_recent_open_prs_skips_collector_owned_intake_prs(monkeypatch):
+    now = datetime.now(timezone.utc).isoformat()
+    pulls = [
+        {
+            "number": 90,
+            "updated_at": now,
+            "head": {
+                "ref": f"{intake.INTAKE_BRANCH_PREFIX}123-1",
+                "repo": {"full_name": "owner/repo"},
+            },
+        },
+        {
+            "number": 91,
+            "updated_at": now,
+            "head": {
+                "ref": "feature/real-review",
+                "repo": {"full_name": "owner/repo"},
+            },
+        },
+    ]
+    monkeypatch.setattr(intake, "api_pages", lambda path, token: pulls)
+
+    assert intake.recent_open_prs("owner/repo", "token", 7, 50) == [91]
+
+
+def test_workflow_run_skips_collector_owned_intake_prs(monkeypatch):
+    def fake_api(method, path, token, payload=None):
+        if path.endswith("/actions/workflows/review-signal-capture.yml"):
+            return {"id": 700}
+        if path.endswith("/actions/runs/17"):
+            return {
+                "name": intake.CAPTURE_WORKFLOW,
+                "workflow_id": 700,
+                "path": ".github/workflows/review-signal-capture.yml",
+                "event": "issue_comment",
+                "status": "completed",
+                "conclusion": "success",
+                "repository": {"full_name": "owner/repo"},
+                "pull_requests": [{"number": 90}, {"number": 91}],
+            }
+        if path.endswith("/pulls/90"):
+            return {
+                "head": {
+                    "ref": f"{intake.INTAKE_BRANCH_PREFIX}123-1",
+                    "repo": {"full_name": "owner/repo"},
+                }
+            }
+        if path.endswith("/pulls/91"):
+            return {
+                "head": {
+                    "ref": "feature/real-review",
+                    "repo": {"full_name": "owner/repo"},
+                }
+            }
+        raise AssertionError(path)
+
+    monkeypatch.setattr(intake, "api_request", fake_api)
+    assert intake.resolve_pr_numbers(
+        "owner/repo", "token", "workflow_run",
+        {"workflow_run": {"id": 17}}, None, 7, 50,
+    ) == [91]
