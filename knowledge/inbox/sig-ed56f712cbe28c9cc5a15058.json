@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "sig-ed56f712cbe28c9cc5a15058",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #83 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"## Verification update — 2026-12-10\\n\\nCurrent head: `2fe6701f9cff056f65de0307d9af6c767372c3ab`\\n\\n- Required `validate` workflow passed on this exact commit: [run #48582976296](https://github.com/waelhe/Engineering-System/actions/runs/48582976296).\\n- Python suite: **189 passed in 13.86s**.\\n- Knowledge/schema, migration reconciliation, execution receipts, PEOS/W8, generated index and append-only checks passed.\\n- Both integrated runtime package builds (OpenAI and Claude) passed.\\n- Added a focused integration test against the canonical EGM inbox: timestamp-only refresh returns `duplicate` and retains the original Signal; a semantic body change creates a distinct Signal.\\n\\nThe repository's independent-review policy remains a separate gate. CodeRabbit full review was requested manually on 2026-12-10 because automatic reviews are skipped for repositories with fewer than 10 stars; no new CodeRabbit result or independent Goldfish/human review is visible yet. CI success is not approval, so this PR remains unmerged pending that review gate.\",\"path\":null,\"line\":null,\"original_line\":null,\"diff_hunk\":null,\"commit_id\":null,\"created_at\":\"2026-12-10T15:42:41Z\",\"updated_",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "created_at": "2026-12-10T15:42:52Z",
+  "updated_at": "2026-12-10T15:42:52Z",
+  "actor": "intake:github",
+  "provider": "github",
+  "source_identity": "github:waelhe/engineering-system:github_comment-7591532545",
+  "source_id": "github_comment-7591532545",
+  "source_actor": "waelhe",
+  "source_created_at": "2026-12-10T15:42:41Z",
+  "source_updated_at": "2026-12-10T15:42:41Z",
+  "event_action": "workflow_run",
+  "payload_digest": "4cbdf8b2262617957e9274bfca15afe5f8f086f2de0a328135a760917bcd6da8",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/83#issuecomment-7591532545",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 83,
+      "captured_at": "2026-12-10T15:42:52Z",
+      "excerpt_sha256": "3a0adc0b0c943bc3cc47500492b80d3f1f7d16b509b42a5530f66f06ef0f6faf",
+      "source_id": "github_comment-7591532545",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-12-10T15:42:41Z",
+      "source_updated_at": "2026-12-10T15:42:41Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "relations": []
+}

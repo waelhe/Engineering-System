@@ -1,0 +1,35 @@
+{
+  "id": "sig-02d3c1e015baeb1b6e54f649",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #77 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"## Verification update — 2026-12-10\\n\\nCurrent head: `1192a5e3f9ba3907cd5626611526026c4bd2d692`\\n\\n- Required `validate` workflow passed on this exact commit: [run #48582992576](https://github.com/waelhe/Engineering-System/actions/runs/48582992576).\\n- Python suite: **193 passed in 10.66s**.\\n- Knowledge/schema, migration reconciliation, execution receipts, PEOS/W8, generated index and append-only checks passed.\\n- Both integrated runtime package builds (OpenAI and Claude) passed.\\n- Corrected the README intake description so it matches PR #83: provider timestamps remain provenance metadata and are excluded from the normalized Signal content digest.\\n- The audit continues to use read-only scopes: Contents read for branch metadata and Metadata read for ruleset reads; it does not mutate source repositories or rulesets.\\n\\nThe repository's independent-review policy remains a separate gate. CodeRabbit full review was requested manually on 2026-12-10 because automatic reviews are skipped for repositories with fewer than 10 stars; no new CodeRabbit result or independent Goldfish/human review is visible yet. CI success is not approval, so this PR remains unmerged pen",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/77#issuecomment-7591533397",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 77,
+      "captured_at": "2026-12-10T15:42:50Z",
+      "excerpt_sha256": "6e4f011ebe7e0ec8cfa590749afa3dfb8eca1cae86b6ae8ade82b20dd2b94847",
+      "source_id": "github_comment-7591533397",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-12-10T15:42:42Z",
+      "source_updated_at": "2026-12-10T15:42:42Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "path": "knowledge/inbox/sig-02d3c1e015baeb1b6e54f649.json"
+}
