@@ -39,6 +39,9 @@ def matching_ruleset(checks=None):
         "target": "branch",
         "enforcement": "active",
         "source": "owner/repo",
+        # Presence of an empty list represents a response from a caller
+        # permitted to inspect bypass actors; omission is tested separately.
+        "bypass_actors": [],
         "conditions": {"ref_name": {"include": ["refs/heads/main"], "exclude": []}},
         "rules": [
             {"type": "deletion"},
@@ -352,3 +355,67 @@ def test_sink_only_cli_fails_closed_when_canonical_sink_policy_is_missing(tmp_pa
 
     assert audit.main(["--config", str(config), "--sink-only"]) == 2
     assert "exactly one waelhe/Engineering-System" in capsys.readouterr().err
+
+
+def test_audit_repository_is_visibility_limited_when_read_only_api_hides_bypass_actors(monkeypatch):
+    details = matching_ruleset()
+    details.pop("bypass_actors")
+
+    def fake_api(path, token):
+        if path.endswith("/branches/main"):
+            return {"protected": True}
+        if path.endswith("/rulesets?includes_parents=true"):
+            return [{"id": 5, "target": "branch", "enforcement": "active"}]
+        if path.endswith("/rulesets/5"):
+            return details
+        raise AssertionError(path)
+
+    monkeypatch.setattr(audit, "api_get", fake_api)
+    result = audit.audit_repository(policy()["repositories"][0], "read-only-token")
+
+    assert result["status"] == "visibility_limited"
+    assert result["unverifiable_fields"] == ["ruleset:5.bypass_actors"]
+    assert result["missing_rules"] == []
+    assert "cannot verify whether bypass actors exist" in result["reason"]
+
+
+def test_targets_branch_matches_glob_patterns_and_honors_exclusions():
+    ruleset = matching_ruleset()
+    ruleset["conditions"]["ref_name"]["include"] = ["refs/heads/*"]
+    assert audit.targets_branch(ruleset, "main") is True
+
+    ruleset["conditions"]["ref_name"]["include"] = ["refs/heads/main*"]
+    assert audit.targets_branch(ruleset, "main") is True
+
+    ruleset["conditions"]["ref_name"]["exclude"] = ["refs/heads/main"]
+    assert audit.targets_branch(ruleset, "main") is False
+
+
+def test_sink_only_cli_fails_closed_when_bypass_actor_visibility_is_limited(
+    tmp_path, monkeypatch, capsys
+):
+    sink = policy()["repositories"][0] | {"repository": "waelhe/Engineering-System"}
+    config = tmp_path / "policy.json"
+    config.write_text(
+        json.dumps({"schema_version": 1, "repositories": [sink]}), encoding="utf-8"
+    )
+    monkeypatch.setenv("GITHUB_TOKEN", "sink-token")
+    monkeypatch.delenv("EGM_SOURCE_GITHUB_TOKEN", raising=False)
+
+    def fake_api(path, token):
+        if path.endswith("/branches/main"):
+            return {"protected": True}
+        if path.endswith("/rulesets?includes_parents=true"):
+            return [{"id": 5, "target": "branch", "enforcement": "active"}]
+        if path.endswith("/rulesets/5"):
+            details = matching_ruleset()
+            details.pop("bypass_actors")
+            return details
+        raise AssertionError(path)
+
+    monkeypatch.setattr(audit, "api_get", fake_api)
+
+    assert audit.main(["--config", str(config), "--sink-only"]) == 1
+    report = json.loads(capsys.readouterr().out)
+    assert report["results"][0]["status"] == "visibility_limited"
+    assert report["summary"]["visibility_limited"] == 1

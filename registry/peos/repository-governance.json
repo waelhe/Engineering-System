@@ -154,6 +154,7 @@
     "Live observations are point-in-time captures made by read-only GitHub REST API GET requests on 2026-12-01. The governance audit workflow re-reads current state; this registry is not a substitute for the live audit.",
     "The mobile private repository must remain private. Do not make it public as a workaround; repository rulesets for private repositories require a plan that supports the feature.",
     "A plan-limited result means ruleset enforcement cannot be verified through the available plan; it must never be treated as an empty ruleset list or as verified.",
-    "The app-java-v3 main SHA was refreshed to 5969f00578961be291ef3ad6b7f90fb6aa275bdc after the 2026-12-01 Dependabot merge; the active ruleset ID and required check names were re-read and remain unchanged."
+    "The app-java-v3 main SHA was refreshed to 5969f00578961be291ef3ad6b7f90fb6aa275bdc after the 2026-12-01 Dependabot merge; the active ruleset ID and required check names were re-read and remain unchanged.",
+    "The live read-only governance audit treats an omitted ruleset bypass_actors field as visibility_limited. GitHub only returns that field to callers with write access to the ruleset; do not infer that omitted means no bypass or grant write access solely to inspect it."
   ]
 }

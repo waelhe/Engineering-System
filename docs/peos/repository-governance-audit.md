@@ -14,7 +14,7 @@
 | `waelhe/Engineering-System` | `7dcf514` | true | Readable | #28460263 | validate |
 | `waelhe/mobile-marketplace` | `3e2357a` | false | HTTP 403 — plan-limited | Not inspectable | Not inspectable |
 
-The three public repositories have active rulesets applying to `refs/heads/main`. Each blocks branch deletion and non-fast-forward updates, requires pull requests, resolves review threads, and allows squash merges only. Each has no bypass actors and sets the required approval count to zero. The separate EGM independent-review policy remains applicable; the GitHub approval count of zero does not prove a Goldfish or human review occurred.
+The three public repositories had active rulesets applying to `refs/heads/main` in this point-in-time capture. The 2026-12-01 observation recorded rules blocking branch deletion and non-fast-forward updates, requiring pull requests and review-thread resolution, and allowing squash merges only. The same historical capture recorded no bypass actors and a required approval count of zero; this is not a fresh automated assertion. The separate EGM independent-review policy remains applicable; the GitHub approval count of zero does not prove a Goldfish or human review occurred.
 
 The backend ruleset requires the six check contexts listed above. Its strict up-to-date policy is currently false. The Admin ruleset requires the single observed dashboard build check with strict up-to-date enforcement. Engineering-System requires `validate` with strict up-to-date enforcement.
 
@@ -52,7 +52,10 @@ The scheduled workflow uses two separated token roles:
 - `GITHUB_TOKEN` is scoped to the canonical Engineering-System sink.
 - The dedicated source GitHub App installation token is used only for the three registered source repositories.
 
-The EGM Review App's installation permission ceiling is read-only: Contents, Pull Requests, Issues, Checks, Commit statuses, and GitHub's mandatory Metadata read baseline. Each workflow narrows its token further:
+The EGM Review App's installation permission ceiling is read-only: Contents, Pull Requests, Issues, Checks, Commit statuses, and GitHub's mandatory Metadata read baseline. Each workflow narrows its token further.
+
+GitHub's repository-ruleset GET API intentionally omits `bypass_actors` unless the caller has write access to that ruleset. The least-privilege audit App does not have that write access. Therefore, when the field is omitted, the audit emits `visibility_limited` with `unverifiable_fields` and exits non-zero; it must not infer that the ruleset has no bypass actors. Do not grant write access merely to make an audit green. A fresh bypass-actor inspection requires an owner/admin-context read-only GET by an identity that already has permission to see that field; no mutation is required.
+
 - review intake: Pull Requests and Issues read on the three source repositories;
 - W3 exact-head capture: Contents, Pull Requests, Checks and Commit statuses read on `app-java-v3` only;
 - governance audit: Contents read plus Metadata read on the registered source repositories (branch metadata and ruleset GET APIs respectively).

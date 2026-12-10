@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import json
 import os
 import sys
@@ -92,8 +93,14 @@ def targets_branch(ruleset: dict[str, Any], branch: str) -> bool:
     includes = ref_name.get("include") or []
     excludes = ref_name.get("exclude") or []
     target = f"refs/heads/{branch}"
-    matched = any(value in {target, "~DEFAULT_BRANCH", "~ALL"} for value in includes)
-    excluded = any(value in {target, "~DEFAULT_BRANCH", "~ALL"} for value in excludes)
+
+    def matches(pattern: str) -> bool:
+        if pattern in {"~DEFAULT_BRANCH", "~ALL"}:
+            return True
+        return fnmatch.fnmatchcase(target, pattern)
+
+    matched = any(isinstance(value, str) and matches(value) for value in includes)
+    excluded = any(isinstance(value, str) and matches(value) for value in excludes)
     return matched and not excluded
 
 
@@ -131,6 +138,7 @@ def audit_repository(
                 "reason": "GitHub plan does not expose repository rulesets for this private repository",
                 "missing_rules": [],
                 "missing_status_checks": [],
+                "unverifiable_fields": [],
                 "active_rulesets": [],
             }
         raise
@@ -165,6 +173,7 @@ def audit_repository(
             "reason": reason,
             "missing_rules": list(expected["required_rules"]),
             "missing_status_checks": list(expected["required_status_checks"]),
+            "unverifiable_fields": [],
             "active_rulesets": [],
         }
 
@@ -212,6 +221,17 @@ def audit_repository(
     missing_rules = sorted(set(expected["required_rules"]) - rule_types)
     missing_status_checks = sorted(set(expected["required_status_checks"]) - required_contexts)
 
+    # GitHub intentionally omits bypass_actors from GET ruleset responses
+    # unless the caller has write access to that ruleset. A read-only audit
+    # must report this as unknown rather than treating omission as no bypass.
+    unverifiable_fields: list[str] = []
+    for ruleset in matching:
+        bypass_actors = ruleset.get("bypass_actors")
+        if not isinstance(bypass_actors, list):
+            unverifiable_fields.append(f"ruleset:{ruleset.get('id')}.bypass_actors")
+        elif bypass_actors:
+            missing_rules.append("bypass_actors")
+
     if "pull_request" in expected["required_rules"]:
         if not pull_request_parameters:
             missing_rules.append("pull_request")
@@ -228,13 +248,14 @@ def audit_repository(
             if expected_merge_methods and not expected_merge_methods.issubset(merge_methods):
                 missing_rules.append("pull_request.merge_methods")
 
-    if any(ruleset.get("bypass_actors") for ruleset in matching):
-        missing_rules.append("bypass_actors")
-    if any(ruleset.get("current_user_can_bypass") not in {None, "never"} for ruleset in matching):
-        missing_rules.append("current_user_can_bypass")
     missing_rules = sorted(set(missing_rules))
-    status = "verified" if not missing_rules and not missing_status_checks else "policy_gap"
-    return {
+    if missing_rules or missing_status_checks:
+        status = "policy_gap"
+    elif unverifiable_fields:
+        status = "visibility_limited"
+    else:
+        status = "verified"
+    result = {
         "repository": repository,
         "branch": branch,
         "branch_protected": branch_protected,
@@ -247,7 +268,14 @@ def audit_repository(
         "observed_status_checks": sorted(required_contexts),
         "missing_rules": missing_rules,
         "missing_status_checks": missing_status_checks,
+        "unverifiable_fields": unverifiable_fields,
     }
+    if status == "visibility_limited":
+        result["reason"] = (
+            "GitHub omitted bypass_actors because the audit caller lacks write access "
+            "to the ruleset; a read-only token cannot verify whether bypass actors exist."
+        )
+    return result
 
 
 def write_summary(report: dict[str, Any]) -> None:
@@ -261,9 +289,13 @@ def write_summary(report: dict[str, Any]) -> None:
         "|---|---|---|---|",
     ]
     for result in report["results"]:
-        gaps = ", ".join(result.get("missing_rules", []) + result.get("missing_status_checks", []))
-        if result["status"] == "plan_limited":
-            gaps = result.get("reason", "Plan-limited")
+        gaps = ", ".join(
+            result.get("missing_rules", [])
+            + result.get("missing_status_checks", [])
+            + result.get("unverifiable_fields", [])
+        )
+        if result["status"] in {"plan_limited", "visibility_limited", "protected_but_details_unavailable"}:
+            gaps = result.get("reason", result["status"])
         elif not gaps:
             gaps = "—"
         lines.append(
@@ -344,12 +376,15 @@ def main(argv: list[str] | None = None) -> int:
                 "protected_details_unavailable": sum(
                     item["status"] == "protected_but_details_unavailable" for item in results
                 ),
+                "visibility_limited": sum(item["status"] == "visibility_limited" for item in results),
                 "not_checked": len(skipped_repositories),
             },
         }
         print(json.dumps(report, ensure_ascii=False, indent=2))
         write_summary(report)
-        return 1 if report["summary"]["policy_gaps"] else 0
+        return 1 if (
+            report["summary"]["policy_gaps"] or report["summary"]["visibility_limited"]
+        ) else 0
     except (GovernanceAuditError, OSError, ValueError, KeyError) as exc:
         print(str(exc), file=sys.stderr)
         return 2
