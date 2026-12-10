@@ -32,6 +32,37 @@ def test_workflow_run_accepts_only_trusted_capture_and_deduplicates_pr_numbers(m
     assert intake.resolve_pr_numbers("owner/repo","token","workflow_run",
         {"workflow_run":{"id":17}},None,7,50)==[42,43]
 
+
+def test_workflow_run_metadata_uses_actions_token_not_publisher_token(monkeypatch):
+    observed = []
+
+    def fake(method, path, token, payload=None):
+        observed.append((method, path, token))
+        if path.endswith("/actions/workflows/review-signal-capture.yml"):
+            return {"id": 700}
+        return {
+            "name": intake.CAPTURE_WORKFLOW,
+            "workflow_id": 700,
+            "path": ".github/workflows/review-signal-capture.yml",
+            "event": "pull_request_review",
+            "status": "completed",
+            "conclusion": "success",
+            "repository": {"full_name": "owner/repo"},
+            "pull_requests": [{"number": 42}],
+        }
+
+    monkeypatch.setattr(intake, "api_request", fake)
+    assert intake.resolve_pr_numbers(
+        "owner/repo", "publisher-token", "workflow_run",
+        {"workflow_run": {"id": 17}}, None, 7, 50,
+        actions_token="workflow-actions-token",
+    ) == [42]
+
+    assert len(observed) == 2
+    assert all(token == "workflow-actions-token" for _, _, token in observed)
+    assert all(method == "GET" for method, _, _ in observed)
+
+
 @pytest.mark.parametrize(
     ("changed", "message"),
     [
@@ -103,9 +134,13 @@ def test_prepare_branch_starts_only_from_trusted_default_branch(monkeypatch):
 def test_child_environment_drops_github_credentials(monkeypatch):
     monkeypatch.setenv("GITHUB_TOKEN", "must-not-leak")
     monkeypatch.setenv("GH_TOKEN", "must-not-leak-either")
+    monkeypatch.setenv("EGM_SOURCE_GITHUB_TOKEN", "source-must-not-leak")
+    monkeypatch.setenv("EGM_SINK_GITHUB_TOKEN", "publisher-must-not-leak")
     environment = intake.unprivileged_child_environment()
     assert "GITHUB_TOKEN" not in environment
     assert "GH_TOKEN" not in environment
+    assert "EGM_SOURCE_GITHUB_TOKEN" not in environment
+    assert "EGM_SINK_GITHUB_TOKEN" not in environment
 
 
 def test_source_payload_redacts_secrets_before_its_size_limit():
@@ -243,7 +278,7 @@ def test_publish_batch_filters_only_pending_signals_and_publishes_new_signal(mon
     monkeypatch.setattr(intake, "run_trusted_python", lambda *args: published.append(args))
     api_calls = []
     def fake_api_request(method, path, token, payload=None):
-        api_calls.append((method, path, payload))
+        api_calls.append((method, path, payload, token))
         if path == "/repos/owner/repo/pulls":
             return {
                 "number": 19,
@@ -259,7 +294,10 @@ def test_publish_batch_filters_only_pending_signals_and_publishes_new_signal(mon
     monkeypatch.setattr(intake, "git_push", lambda branch, token: pushes.append((branch, token)))
     monkeypatch.setattr(intake, "api_request", fake_api_request)
 
-    result = intake.publish_batch("owner/repo", "token", "automation/knowledge-intake-456-1", "main")
+    result = intake.publish_batch(
+        "owner/repo", "publisher-token", "automation/knowledge-intake-456-1", "main",
+        actions_token="workflow-actions-token",
+    )
 
     assert result["number"] == 19
     assert result["validation"] == {
@@ -268,7 +306,7 @@ def test_publish_batch_filters_only_pending_signals_and_publishes_new_signal(mon
         "trusted_ref": "main",
         "head_sha": "a" * 40,
     }
-    assert pushes == [("automation/knowledge-intake-456-1", "token")]
+    assert pushes == [("automation/knowledge-intake-456-1", "publisher-token")]
     assert published == [("tools/egm_knowledge.py", "index")]
     assert ("commit", "-m", "Capture trusted GitHub review signals") in calls
     assert any(
@@ -283,7 +321,13 @@ def test_publish_batch_filters_only_pending_signals_and_publishes_new_signal(mon
                 "intake_base_ref": "main",
             },
         }
-        for method, path, payload in api_calls
+        and token == "workflow-actions-token"
+        for method, path, payload, token in api_calls
+    )
+    assert any(
+        method == "POST" and path == "/repos/owner/repo/pulls"
+        and token == "publisher-token"
+        for method, path, payload, token in api_calls
     )
     assert "knowledge/inbox/sig-pending.json" not in staged_paths
     assert "knowledge/inbox/sig-new.json" in staged_paths
