@@ -843,3 +843,52 @@ def test_timestamp_refresh_is_duplicate_but_semantic_edit_creates_new_signal(
     edited_record = json.loads(edit_path.read_text(encoding="utf-8"))
     assert original_record["source_updated_at"] == original["updated_at"]
     assert edited_record["source_updated_at"] == refreshed["updated_at"]
+
+    # Raw bodies that differ only inside a redacted secret normalize to the same payload.
+    secret_a = original | {
+        "id": 903,
+        "body": "Review the credential token=abcdefgh",
+    }
+    secret_b = secret_a | {
+        "body": "Review the credential token=ijklmnop",
+        "updated_at": "2026-12-01T12:00:00Z",
+    }
+    secret_payload_a = intake.source_payload(
+        "owner/repo", "sample-project", {"number": 19},
+        secret_a, "github_comment", "workflow_run",
+    )
+    secret_payload_b = intake.source_payload(
+        "owner/repo", "sample-project", {"number": 19},
+        secret_b, "github_comment", "workflow_run",
+    )
+    assert secret_payload_a["body"] == secret_payload_b["body"]
+    assert "abcdefgh" not in secret_payload_a["body"]
+    secret_outcome, secret_path = knowledge.receive_signal(secret_payload_a)
+    secret_duplicate, secret_duplicate_path = knowledge.receive_signal(secret_payload_b)
+    assert secret_outcome == "created"
+    assert secret_duplicate == "duplicate"
+    assert secret_duplicate_path == secret_path
+
+    # Changes after the collector's raw-body retention boundary are not identifiable.
+    tail_a = original | {
+        "id": 904,
+        "body": ("x" * (intake.MAX_SOURCE_BODY + 100)) + "tail-a",
+    }
+    tail_b = tail_a | {
+        "body": ("x" * (intake.MAX_SOURCE_BODY + 100)) + "tail-b",
+    }
+    tail_payload_a = intake.source_payload(
+        "owner/repo", "sample-project", {"number": 19},
+        tail_a, "github_comment", "workflow_run",
+    )
+    tail_payload_b = intake.source_payload(
+        "owner/repo", "sample-project", {"number": 19},
+        tail_b, "github_comment", "workflow_run",
+    )
+    assert tail_payload_a["body"] == tail_payload_b["body"]
+    tail_outcome, tail_path = knowledge.receive_signal(tail_payload_a)
+    tail_duplicate, tail_duplicate_path = knowledge.receive_signal(tail_payload_b)
+    assert tail_outcome == "created"
+    assert tail_duplicate == "duplicate"
+    assert tail_duplicate_path == tail_path
+
