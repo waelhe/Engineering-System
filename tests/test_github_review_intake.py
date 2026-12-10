@@ -938,3 +938,66 @@ def test_timestamp_refresh_is_duplicate_but_semantic_edit_creates_new_signal(
     assert tail_duplicate == "duplicate"
     assert tail_duplicate_path == tail_path
 
+
+
+def test_recent_open_prs_skips_collector_owned_intake_prs(monkeypatch):
+    now = datetime.now(timezone.utc).isoformat()
+    pulls = [
+        {
+            "number": 90,
+            "updated_at": now,
+            "head": {
+                "ref": f"{intake.INTAKE_BRANCH_PREFIX}123-1",
+                "repo": {"full_name": "owner/repo"},
+            },
+        },
+        {
+            "number": 91,
+            "updated_at": now,
+            "head": {
+                "ref": "feature/real-review",
+                "repo": {"full_name": "owner/repo"},
+            },
+        },
+    ]
+    monkeypatch.setattr(intake, "api_pages", lambda path, token: pulls)
+
+    assert intake.recent_open_prs("owner/repo", "token", 7, 50) == [91]
+
+
+def test_workflow_run_skips_collector_owned_intake_prs(monkeypatch):
+    def fake_api(method, path, token, payload=None):
+        if path.endswith("/actions/workflows/review-signal-capture.yml"):
+            return {"id": 700}
+        if path.endswith("/actions/runs/17"):
+            return {
+                "name": intake.CAPTURE_WORKFLOW,
+                "workflow_id": 700,
+                "path": ".github/workflows/review-signal-capture.yml",
+                "event": "issue_comment",
+                "status": "completed",
+                "conclusion": "success",
+                "repository": {"full_name": "owner/repo"},
+                "pull_requests": [{"number": 90}, {"number": 91}],
+            }
+        if path.endswith("/pulls/90"):
+            return {
+                "head": {
+                    "ref": f"{intake.INTAKE_BRANCH_PREFIX}123-1",
+                    "repo": {"full_name": "owner/repo"},
+                }
+            }
+        if path.endswith("/pulls/91"):
+            return {
+                "head": {
+                    "ref": "feature/real-review",
+                    "repo": {"full_name": "owner/repo"},
+                }
+            }
+        raise AssertionError(path)
+
+    monkeypatch.setattr(intake, "api_request", fake_api)
+    assert intake.resolve_pr_numbers(
+        "owner/repo", "token", "workflow_run",
+        {"workflow_run": {"id": 17}}, None, 7, 50,
+    ) == [91]

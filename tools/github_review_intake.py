@@ -126,6 +126,19 @@ def read_event(path: Path) -> dict[str, Any]:
         raise IntakeError("GitHub event payload must be an object")
     return payload
 
+def is_collector_owned_intake_pr(pull: dict[str, Any], repo: str) -> bool:
+    """Identify sink PRs created by this collector; never ingest their own chatter."""
+    head = pull.get("head") or {}
+    head_repo = (head.get("repo") or {}).get("full_name", "")
+    head_ref = head.get("ref")
+    return (
+        isinstance(head_ref, str)
+        and head_ref.startswith(INTAKE_BRANCH_PREFIX)
+        and isinstance(head_repo, str)
+        and head_repo.lower() == repo.lower()
+    )
+
+
 def recent_open_prs(repo: str, token: str, since_days: int, maximum: int) -> list[int]:
     if not 1 <= since_days <= 90:
         raise IntakeError("since_days must be between 1 and 90")
@@ -139,6 +152,10 @@ def recent_open_prs(repo: str, token: str, since_days: int, maximum: int) -> lis
             continue
         if updated < cutoff:
             break
+        # Collector-owned sink PRs contain intake payloads and bot chatter,
+        # not source reviews. Excluding them prevents a self-ingestion loop.
+        if is_collector_owned_intake_pr(pull, repo):
+            continue
         if isinstance(pull.get("number"), int):
             selected.append(pull["number"])
         if len(selected) >= maximum:
@@ -154,6 +171,8 @@ def resolve_pr_numbers(repo: str, token: str, event_name: str, payload: dict[str
         pr = api_request("GET", f"/repos/{repo}/pulls/{explicit_pr}", token)
         if pr.get("base", {}).get("repo", {}).get("full_name", "").lower() != repo.lower():
             raise IntakeError("PR base repository does not match configured repository")
+        if is_collector_owned_intake_pr(pr, repo):
+            return []
         return [explicit_pr]
     if event_name == "workflow_run":
         run_id = (payload.get("workflow_run") or {}).get("id")
@@ -178,7 +197,15 @@ def resolve_pr_numbers(repo: str, token: str, event_name: str, payload: dict[str
             raise IntakeError("capture workflow belongs to another repository")
         numbers = [x["number"] for x in run.get("pull_requests", [])
                    if isinstance(x, dict) and isinstance(x.get("number"), int)]
-        return sorted(set(numbers)) if numbers else recent_open_prs(repo, token, min(since_days, 7), maximum)
+        if numbers:
+            source_numbers = []
+            for number in sorted(set(numbers)):
+                source_pr = api_request("GET", f"/repos/{repo}/pulls/{number}", token)
+                if not is_collector_owned_intake_pr(source_pr, repo):
+                    source_numbers.append(number)
+            if source_numbers:
+                return source_numbers
+        return recent_open_prs(repo, token, min(since_days, 7), maximum)
     if event_name in {"schedule", "workflow_dispatch"}:
         return recent_open_prs(repo, token, since_days, maximum)
     raise IntakeError(f"Unsupported collector event: {event_name}")
@@ -235,6 +262,8 @@ def collect_one_pr(repo: str, project_id: str, token: str, number: int,
     pr = api_request("GET", f"/repos/{repo}/pulls/{number}", token)
     if pr.get("base", {}).get("repo", {}).get("full_name", "").lower() != repo.lower():
         raise IntakeError(f"PR #{number} is not based in {repo}")
+    if is_collector_owned_intake_pr(pr, repo):
+        raise IntakeError(f"PR #{number} is a collector-owned intake PR, not a source PR")
     endpoints = (
         ("github_review", f"/repos/{repo}/pulls/{number}/reviews"),
         ("github_comment", f"/repos/{repo}/pulls/{number}/comments"),
