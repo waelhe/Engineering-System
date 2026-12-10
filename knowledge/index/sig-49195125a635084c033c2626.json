@@ -1,0 +1,35 @@
+{
+  "id": "sig-49195125a635084c033c2626",
+  "type": "signal",
+  "project_id": "egm-engineering-system",
+  "title": "PR #77 review comment (comment) by waelhe",
+  "summary": "{\"state\":null,\"body\":\"## Latest verification — 2026-12-10\\n\\nCurrent head: `5b84a38ca2c4e84418f27d40fa3afdf27ab86993`\\n\\n- Required `validate` job passed on this exact head: [run #48584616751](https://github.com/waelhe/Engineering-System/actions/runs/48584616751).\\n- Python suite: **193 passed in 6.76s**.\\n- The job completed successfully, including the knowledge/schema, migration, receipt, PEOS/W8, index, append-only and runtime-package stages.\\n- README now bounds the snapshot guarantee to the final retained, redacted collector payload and explicitly excludes provider timestamps from the digest.\\n\\nCodeRabbit did not perform a review on this head: automatic review is disabled for this OSS repository and the manual request reported that the included review quota was exhausted (the bot said the next included review would be available in 57 minutes). No independent Goldfish/human approval is recorded. CI success is not review approval, so this PR remains unmerged pending its required review gate.\",\"path\":null,\"line\":null,\"original_line\":null,\"diff_hunk\":null,\"commit_id\":null,\"created_at\":\"2026-12-10T15:42:42Z\",\"updated_at\":\"2026-12-10T15:49:03Z\",\"author_login\":\"waelhe\",\"author_assoc",
+  "assessment": "observed",
+  "lifecycle": "untriaged",
+  "approval": "not_required",
+  "tags": [
+    "github",
+    "review",
+    "untrusted-source"
+  ],
+  "scope": {},
+  "relations": [],
+  "sources": [
+    {
+      "kind": "github_comment",
+      "uri": "https://github.com/waelhe/Engineering-System/pull/77#issuecomment-7591533397",
+      "repository": "waelhe/Engineering-System",
+      "pr_number": 77,
+      "captured_at": "2026-12-10T17:26:10Z",
+      "excerpt_sha256": "9b24cc8f1c79e42cef314d886d3eceecc9b0bde509f084fb3a96b8701802424f",
+      "source_id": "github_comment-7591533397",
+      "trust_level": "untrusted_source",
+      "actor_login": "waelhe",
+      "author_association": "OWNER",
+      "source_created_at": "2026-12-10T15:42:42Z",
+      "source_updated_at": "2026-12-10T15:49:03Z",
+      "event_action": "workflow_run"
+    }
+  ],
+  "path": "knowledge/inbox/sig-49195125a635084c033c2626.json"
+}
