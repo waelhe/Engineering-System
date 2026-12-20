@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "PEOS W8 Railway production status snapshot",
+  "title": "PEOS W8 Railway production status snapshot (2026-12-20)",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -15,11 +15,15 @@
     "database_evidence",
     "deployment_verification",
     "recovery_proven",
-    "assessment"
+    "assessment",
+    "status_card_deployment",
+    "deployment_views_disagree",
+    "backend_repository",
+    "telemetry"
   ],
   "properties": {
     "schema_version": {
-      "const": 1
+      "const": 2
     },
     "kind": {
       "const": "w8_railway_production_status"
@@ -344,7 +348,9 @@
         "deployed_commit_sha",
         "railway_domain",
         "http_probe",
-        "tracing"
+        "tracing",
+        "current_main_commit_sha",
+        "current_main_is_deployed"
       ],
       "properties": {
         "branch": {
@@ -407,7 +413,9 @@
           "required": [
             "enabled",
             "span_count",
-            "interpretation"
+            "interpretation",
+            "window_start",
+            "window_end"
           ],
           "properties": {
             "enabled": {
@@ -420,8 +428,23 @@
             "interpretation": {
               "type": "string",
               "minLength": 30
+            },
+            "window_start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "window_end": {
+              "type": "string",
+              "format": "date-time"
             }
           }
+        },
+        "current_main_commit_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "current_main_is_deployed": {
+          "type": "boolean"
         }
       }
     },
@@ -431,6 +454,196 @@
     "assessment": {
       "type": "string",
       "minLength": 80
+    },
+    "status_card_deployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status",
+        "created_at",
+        "updated_at",
+        "branch",
+        "commit_sha",
+        "failure_stage",
+        "failure_reason"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "const": "FAILED"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "failure_stage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "failure_reason": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "deployment_views_disagree": {
+      "type": "boolean"
+    },
+    "backend_repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "branch",
+        "current_main_sha",
+        "current_main_is_deployed"
+      ],
+      "properties": {
+        "repository": {
+          "const": "waelhe/app-java-v3"
+        },
+        "branch": {
+          "const": "main"
+        },
+        "current_main_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "current_main_is_deployed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "telemetry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "window_start",
+        "window_end",
+        "runtime_logs_returned_after_shutdown",
+        "http_requests_returned_after_shutdown",
+        "memory_usage_samples_after_shutdown",
+        "cpu_limit_samples_after_shutdown",
+        "memory_limit_samples_after_shutdown",
+        "cpu_time_samples_after_shutdown",
+        "cpu_time_all_zero",
+        "latest_runtime_log_before_shutdown_at",
+        "latest_runtime_log_before_shutdown_message",
+        "latest_http_event_before_shutdown_at",
+        "latest_http_event_before_shutdown_path",
+        "latest_http_event_before_shutdown_status",
+        "health_503_before_shutdown_at",
+        "health_503_path",
+        "health_503_status",
+        "build_logs_window_start",
+        "build_logs_window_end",
+        "build_logs_returned",
+        "build_logs_retention_days",
+        "failed_build_is_outside_retention"
+      ],
+      "properties": {
+        "window_start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "window_end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "runtime_logs_returned_after_shutdown": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "http_requests_returned_after_shutdown": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "memory_usage_samples_after_shutdown": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cpu_limit_samples_after_shutdown": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "memory_limit_samples_after_shutdown": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cpu_time_samples_after_shutdown": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cpu_time_all_zero": {
+          "type": "boolean"
+        },
+        "latest_runtime_log_before_shutdown_at": {
+          "type": "string",
+          "minLength": 10
+        },
+        "latest_runtime_log_before_shutdown_message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "latest_http_event_before_shutdown_at": {
+          "type": "string",
+          "minLength": 10
+        },
+        "latest_http_event_before_shutdown_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "latest_http_event_before_shutdown_status": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 599
+        },
+        "health_503_before_shutdown_at": {
+          "type": "string",
+          "minLength": 10
+        },
+        "health_503_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "health_503_status": {
+          "const": 503
+        },
+        "build_logs_window_start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "build_logs_window_end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "build_logs_returned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "build_logs_retention_days": {
+          "const": 7
+        },
+        "failed_build_is_outside_retention": {
+          "type": "boolean"
+        }
+      }
     }
   },
   "$defs": {

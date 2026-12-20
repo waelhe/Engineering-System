@@ -32,7 +32,12 @@ def _snapshot() -> dict:
 
 def test_current_railway_recheck_is_valid_and_does_not_claim_recovery():
     payload = _snapshot()
-    assert payload["service"]["state"] == "online"
+    assert payload["service"]["state"] == "offline"
+    assert payload["service"]["has_issues"] is False
+    assert payload["service"]["active_deployments"] == []
+    assert payload["latest_deployment"]["status"] == "REMOVED"
+    assert payload["status_card_deployment"]["status"] == "FAILED"
+    assert payload["deployment_views_disagree"] is True
     assert payload["recovery_proven"] is False
     assert validate_w8_railway_status(ROOT) == []
 
@@ -62,6 +67,17 @@ def test_offline_zero_metrics_are_not_accepted_as_health_proof(tmp_path):
 
 def test_removed_deployment_cannot_be_described_as_running(tmp_path):
     payload = _snapshot()
+    payload["service"].update({
+        "state": "online",
+        "status_text": "Online",
+        "active_deployments": [{
+            "id": payload["latest_deployment"]["id"],
+            "status": "REMOVED",
+            "created_at": payload["latest_deployment"]["created_at"],
+            "updated_at": payload["latest_deployment"]["updated_at"],
+        }],
+        "replica_status": {"running": 1, "crashed": 0, "total": 1},
+    })
     payload["latest_deployment"]["status"] = "REMOVED"
     errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
     assert any("REMOVED latest deployment" in error for error in errors)
@@ -72,7 +88,13 @@ def test_offline_service_cannot_have_an_active_deployment(tmp_path):
     payload["service"].update({
         "state": "offline",
         "status_text": "Offline",
-        "has_issues": True,
+        "has_issues": False,
+        "active_deployments": [{
+            "id": "stale-active",
+            "status": "SUCCESS",
+            "created_at": "2026-12-01T20:47:03Z",
+            "updated_at": "2026-12-01T20:51:07Z",
+        }],
         "replica_status": None,
     })
     errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
@@ -106,7 +128,7 @@ def test_zero_metric_samples_are_not_a_capacity_observation(tmp_path):
     payload = _snapshot()
     payload["metrics"]["interpretation"] = "The provider returned zero values; no capacity is inferred."
     errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
-    assert any("not queried" in error for error in errors)
+    assert any("no samples" in error or "not proof of health" in error for error in errors)
 
 
 def test_snapshot_rejects_secret_shaped_fields(tmp_path):
@@ -125,6 +147,18 @@ def test_latest_deployment_sha_is_bound_to_deployed_sha(tmp_path):
 
 def test_recovery_requires_successful_structured_database_probe(tmp_path):
     payload = _snapshot()
+    payload["service"].update({
+        "state": "online",
+        "status_text": "Online",
+        "active_deployments": [{
+            "id": payload["latest_deployment"]["id"],
+            "status": "SUCCESS",
+            "created_at": payload["latest_deployment"]["created_at"],
+            "updated_at": payload["latest_deployment"]["updated_at"],
+        }],
+        "replica_status": {"running": 1, "crashed": 0, "total": 1},
+    })
+    payload["latest_deployment"]["status"] = "SUCCESS"
     payload["database_evidence"]["live_connection_probe_performed"] = True
     payload["database_evidence"]["live_probe"] = {
         "attempted": True, "result": "connection_failed",
@@ -172,9 +206,9 @@ def test_http_200_result_requires_attempted_request_and_actual_200_status(tmp_pa
 
 def test_invalid_schema_types_return_diagnostics_without_semantic_type_errors(tmp_path):
     mutations = (
-        lambda payload: payload["service"]["replica_status"].update({"running": None}),
-        lambda payload: payload["service"]["replica_status"].update({"crashed": "zero"}),
-        lambda payload: payload["service"]["active_deployments"][0].update({"id": []}),
+        lambda payload: payload["service"].update({"replica_status": {"running": None, "crashed": 0, "total": 1}}),
+        lambda payload: payload["service"].update({"replica_status": {"running": "zero", "crashed": 0, "total": 1}}),
+        lambda payload: payload["status_card_deployment"].update({"id": []}),
     )
     for index, mutate in enumerate(mutations):
         payload = _snapshot()
@@ -182,3 +216,41 @@ def test_invalid_schema_types_return_diagnostics_without_semantic_type_errors(tm
         errors = validate_w8_railway_status(_write_snapshot(tmp_path / str(index), payload))
         assert errors
         assert any("is not of type" in error for error in errors)
+
+
+def test_offline_state_with_zero_provider_issue_counts_is_still_offline():
+    payload = _snapshot()
+    assert payload["service"]["state"] == "offline"
+    assert payload["service"]["has_issues"] is False
+    assert payload["service"]["critical_issue_count"] == 0
+    assert validate_w8_railway_status(ROOT) == []
+
+
+def test_status_card_failure_is_not_conflated_with_latest_created_removed_deployment():
+    payload = _snapshot()
+    assert payload["latest_deployment"]["id"] != payload["status_card_deployment"]["id"]
+    assert payload["latest_deployment"]["status"] == "REMOVED"
+    assert payload["status_card_deployment"]["status"] == "FAILED"
+    assert payload["deployment_views_disagree"] is True
+    assert validate_w8_railway_status(ROOT) == []
+
+
+def test_backend_main_sha_is_not_misreported_as_deployed(tmp_path):
+    payload = _snapshot()
+    payload["backend_repository"]["current_main_sha"] = payload["deployment_verification"]["deployed_commit_sha"]
+    errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
+    assert any("SHA relationship" in error for error in errors)
+
+
+def test_post_shutdown_telemetry_silence_is_not_health_proof(tmp_path):
+    payload = _snapshot()
+    payload["metrics"]["interpretation"] = "No samples were returned and service health is proven."
+    errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
+    assert any("not proof of health" in error for error in errors)
+
+
+def test_empty_build_log_window_does_not_claim_to_explain_old_build_failure(tmp_path):
+    payload = _snapshot()
+    payload["telemetry"]["failed_build_is_outside_retention"] = False
+    errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
+    assert any("old failure was explained" in error for error in errors)

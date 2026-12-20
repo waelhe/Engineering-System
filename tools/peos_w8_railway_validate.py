@@ -101,8 +101,6 @@ def validate_w8_railway_status(root: Path = ROOT) -> list[str]:
             errors.append("Offline service must not be represented with an active deployment")
         if service.get("replica_status") is not None:
             errors.append("Offline service replica status must remain unavailable, not inferred")
-        if service.get("has_issues") is not True:
-            errors.append("Offline service must retain the provider-reported issue state")
     elif service.get("state") == "online":
         if service.get("status_text") != "Online":
             errors.append("Online service must use the provider's Online status text")
@@ -128,6 +126,46 @@ def validate_w8_railway_status(root: Path = ROOT) -> list[str]:
         errors.append("REMOVED latest deployment cannot be described as a running service")
     if service.get("state") == "online" and latest.get("id") not in active_ids:
         errors.append("Online service latest deployment must match an active deployment")
+    status_card = payload.get("status_card_deployment", {})
+    if not isinstance(status_card, dict):
+        errors.append("W8 service status-card deployment must be an object")
+        status_card = {}
+    observed_disagreement = (
+        latest.get("id") != status_card.get("id")
+        or latest.get("status") != status_card.get("status")
+        or latest.get("commit_sha") != status_card.get("commit_sha")
+    )
+    if payload.get("deployment_views_disagree") is not observed_disagreement:
+        errors.append("Deployment-view disagreement flag must match the two provider observations")
+
+    backend = payload.get("backend_repository", {})
+    if not isinstance(backend, dict):
+        errors.append("W8 backend repository reference must be an object")
+        backend = {}
+    if backend.get("current_main_is_deployed") is not (
+        backend.get("current_main_sha") == payload.get("deployment_verification", {}).get("deployed_commit_sha")
+    ):
+        errors.append("Backend main/deployed SHA relationship must be recorded accurately")
+
+    telemetry = payload.get("telemetry", {})
+    if not isinstance(telemetry, dict):
+        errors.append("W8 telemetry window must be an object")
+        telemetry = {}
+    if service.get("state") == "offline":
+        for field in (
+            "runtime_logs_returned_after_shutdown",
+            "http_requests_returned_after_shutdown",
+            "memory_usage_samples_after_shutdown",
+            "cpu_limit_samples_after_shutdown",
+            "memory_limit_samples_after_shutdown",
+        ):
+            if telemetry.get(field) != 0:
+                errors.append(f"Offline post-shutdown telemetry must not claim observations for {field}")
+        if telemetry.get("cpu_time_samples_after_shutdown", 0) > 0 and telemetry.get("cpu_time_all_zero") is not True:
+            errors.append("Zero CPU-time telemetry must be explicitly identified as all-zero samples")
+    if telemetry.get("build_logs_returned") == 0 and telemetry.get("failed_build_is_outside_retention") is not True:
+        errors.append("An empty bounded build-log query must not imply the old failure was explained")
+
     deployment_verification = payload.get("deployment_verification", {})
     if not isinstance(deployment_verification, dict):
         errors.append("W8 deployment verification must be an object")
@@ -151,8 +189,10 @@ def validate_w8_railway_status(root: Path = ROOT) -> list[str]:
         errors.append("Zero-sample metric snapshot must not contain datapoints")
     if metrics.get("sample_count_per_series") == 0:
         interpretation = str(metrics.get("interpretation", "")).lower()
-        if "not queried" not in interpretation or "not inferred" not in interpretation:
-            errors.append("Unqueried metrics must explicitly say they were not queried and no capacity is inferred")
+        if "no samples" not in interpretation or "no capacity is inferred" not in interpretation:
+            errors.append("Zero-sample metrics must state that no samples were returned and no capacity is inferred")
+        if service.get("state") == "offline" and "not proof of health" not in interpretation:
+            errors.append("Offline zero metrics must explicitly state they are not proof of health")
     if service.get("state") == "offline" and series:
         interpretation = str(metrics.get("interpretation", "")).lower()
         if "not proof of health" not in interpretation:
