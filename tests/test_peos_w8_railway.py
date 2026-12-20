@@ -177,6 +177,18 @@ def test_recovery_requires_successful_structured_database_probe(tmp_path):
 
 def test_successful_database_probe_and_http_evidence_can_satisfy_recovery_gate(tmp_path):
     payload = _snapshot()
+    payload["service"].update({
+        "state": "online",
+        "status_text": "Online",
+        "active_deployments": [{
+            "id": payload["latest_deployment"]["id"],
+            "status": "SUCCESS",
+            "created_at": payload["latest_deployment"]["created_at"],
+            "updated_at": payload["latest_deployment"]["updated_at"],
+        }],
+        "replica_status": {"running": 1, "crashed": 0, "total": 1},
+    })
+    payload["latest_deployment"]["status"] = "SUCCESS"
     payload["database_evidence"]["live_connection_probe_performed"] = True
     payload["database_evidence"]["live_probe"] = {
         "attempted": True, "result": "success",
