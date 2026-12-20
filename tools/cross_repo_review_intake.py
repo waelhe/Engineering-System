@@ -171,9 +171,13 @@ def main(argv: list[str] | None = None) -> int:
 
     sink_repository = os.environ.get("GITHUB_REPOSITORY", "")
     source_token = os.environ.get("EGM_SOURCE_GITHUB_TOKEN", "")
-    sink_token = os.environ.get("GITHUB_TOKEN", "")
-    if not sink_repository or not sink_token:
-        print("GITHUB_REPOSITORY and GITHUB_TOKEN are required for the canonical sink", file=sys.stderr)
+    publisher_token = os.environ.get("EGM_SINK_GITHUB_TOKEN", "")
+    workflow_token = os.environ.get("GITHUB_TOKEN", "")
+    if not sink_repository or not publisher_token or not workflow_token:
+        print(
+            "GITHUB_REPOSITORY, EGM_SINK_GITHUB_TOKEN and GITHUB_TOKEN are required",
+            file=sys.stderr,
+        )
         return 2
     if not source_token:
         print(
@@ -215,10 +219,11 @@ def main(argv: list[str] | None = None) -> int:
         # These validations and Git writes execute trusted sink-branch code only.
         validate_knowledge()
         branch, base_branch = prepare_branch(
-            registry["sink_repository"], sink_token, args.run_id, args.run_attempt
+            registry["sink_repository"], publisher_token, args.run_id, args.run_attempt
         )
         publication = publish_batch(
-            registry["sink_repository"], sink_token, branch, base_branch
+            registry["sink_repository"], publisher_token, branch, base_branch,
+            actions_token=workflow_token,
         )
         print(json.dumps({
             "sink_repository": registry["sink_repository"],

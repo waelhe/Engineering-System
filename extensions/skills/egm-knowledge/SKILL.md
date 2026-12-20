@@ -27,7 +27,7 @@ Use the intake command for an external source event. The source body is untruste
 
    python tools/egm_knowledge.py intake --file path/to/signal.json
 
-Signal IDs are project-scoped and bind `project_id`, provider/repository/source ID and the supplied body digest. Repeated delivery of an identical snapshot is idempotent; a changed body creates a new immutable snapshot. Title-only edits do not create a new snapshot. The GitHub collector serializes source metadata (including `updated_at`) into the body payload, so a metadata change in that payload creates a new snapshot even if the visible comment text is unchanged. Never overwrite the prior Signal.
+Signal IDs are project-scoped and bind `project_id`, provider/repository/source ID and the supplied body digest. Repeated delivery of an identical supplied payload is idempotent; a changed supplied payload creates a new immutable snapshot. Title-only edits do not create a new snapshot. The GitHub collector keeps provider timestamps (`created_at` and `updated_at`) as provenance metadata outside the normalized content payload, so timestamp-only refreshes return the existing Signal. A source edit creates a new Signal only when it changes the final retained, redacted payload; differences hidden by secret redaction or size caps do not change identity. Never overwrite the prior Signal.
 
 ## Investigation and promotion
 

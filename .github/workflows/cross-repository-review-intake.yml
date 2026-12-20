@@ -22,11 +22,11 @@ jobs:
     if: ${{ github.repository == 'waelhe/Engineering-System' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # GITHUB_TOKEN is for trusted Actions dispatch and checkout only.
+    # The two Apps have disjoint installation scopes: source read-only and sink publisher.
     permissions:
       actions: write
-      contents: write
-      # Source issue comments are read with the separate read-only App token.
-      pull-requests: write
+      contents: read
     steps:
       - name: Check out the trusted canonical default branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -46,7 +46,7 @@ jobs:
         run: python -m pip install -e ".[test]"
 
       - name: Check whether the read-only source App is configured
-        id: app-config
+        id: source-app-config
         env:
           APP_CLIENT_ID: ${{ vars.EGM_REVIEW_APP_CLIENT_ID }}
           APP_PRIVATE_KEY: ${{ secrets.EGM_REVIEW_APP_PRIVATE_KEY }}
@@ -58,9 +58,9 @@ jobs:
             echo "enabled=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Create a short-lived, read-only token for source repositories
+      - name: Create a short-lived read-only token for source repositories
         id: source-token
-        if: ${{ steps.app-config.outputs.enabled == 'true' }}
+        if: ${{ steps.source-app-config.outputs.enabled == 'true' }}
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.EGM_REVIEW_APP_CLIENT_ID }}
@@ -73,10 +73,39 @@ jobs:
           permission-pull-requests: read
           permission-issues: read
 
+      - name: Check whether the sink-only publisher App is configured
+        id: publisher-app-config
+        env:
+          APP_CLIENT_ID: ${{ vars.EGM_INTAKE_PUBLISHER_APP_CLIENT_ID }}
+          APP_PRIVATE_KEY: ${{ secrets.EGM_INTAKE_PUBLISHER_APP_PRIVATE_KEY }}
+        run: |
+          set -eu
+          if [ -n "$APP_CLIENT_ID" ] && [ -n "$APP_PRIVATE_KEY" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create a short-lived publisher token for Engineering-System only
+        id: publisher-token
+        if: ${{ steps.publisher-app-config.outputs.enabled == 'true' }}
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.EGM_INTAKE_PUBLISHER_APP_CLIENT_ID }}
+          private-key: ${{ secrets.EGM_INTAKE_PUBLISHER_APP_PRIVATE_KEY }}
+          owner: waelhe
+          repositories: |
+            Engineering-System
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: read
+
       - name: Capture source review signals and open a data-only draft PR
-        if: ${{ steps.source-token.outputs.token != '' }}
+        if: ${{ steps.source-token.outputs.token != '' && steps.publisher-token.outputs.token != '' }}
         env:
           EGM_SOURCE_GITHUB_TOKEN: ${{ steps.source-token.outputs.token }}
+          EGM_SINK_GITHUB_TOKEN: ${{ steps.publisher-token.outputs.token }}
+          # This token has Actions write only for trusted validation dispatch.
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_RUN_ID: ${{ github.run_id }}
@@ -90,9 +119,17 @@ jobs:
             --run-id "$GITHUB_RUN_ID" \
             --run-attempt "$GITHUB_RUN_ATTEMPT"
 
-      - name: Report that source intake is not yet authorized
-        if: ${{ steps.app-config.outputs.enabled != 'true' }}
+      - name: Report that source intake is not authorized
+        if: ${{ steps.source-app-config.outputs.enabled != 'true' }}
         run: |
           echo "Cross-repository intake remains disabled."
-          echo "Configure EGM_REVIEW_APP_CLIENT_ID and EGM_REVIEW_APP_PRIVATE_KEY after installing the read-only App on the three registered source repositories."
+          echo "Configure EGM_REVIEW_APP_CLIENT_ID and EGM_REVIEW_APP_PRIVATE_KEY for the read-only source App."
+          echo "No source repository was queried."
+
+      - name: Report that sink publication is not configured
+        if: ${{ steps.publisher-app-config.outputs.enabled != 'true' }}
+        run: |
+          echo "Cross-repository collection/publication was not run."
+          echo "Install the sink-only EGM Intake Publisher App on waelhe/Engineering-System."
+          echo "Configure EGM_INTAKE_PUBLISHER_APP_CLIENT_ID and EGM_INTAKE_PUBLISHER_APP_PRIVATE_KEY."
           echo "No source repository was queried and no PR was created."

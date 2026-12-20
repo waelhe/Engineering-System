@@ -54,6 +54,7 @@ def test_workflow_dispatch_collects_validates_and_publishes_one_data_only_signal
     event_file.write_text("{}", encoding="utf-8")
     monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
     monkeypatch.setenv("GITHUB_TOKEN", "destination-write-token")
+    monkeypatch.setenv("EGM_SINK_GITHUB_TOKEN", "destination-write-token")
     monkeypatch.setenv("EGM_PROJECT_ID", "sample-project")
 
     now = datetime.now(timezone.utc).isoformat()
@@ -241,6 +242,7 @@ def _collector_scenario(tmp_path, monkeypatch, open_prs, reviews_by_pr, failing_
     event_file.write_text("{}", encoding="utf-8")
     monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
     monkeypatch.setenv("GITHUB_TOKEN", "destination-write-token")
+    monkeypatch.setenv("EGM_SINK_GITHUB_TOKEN", "destination-write-token")
     monkeypatch.setenv("EGM_PROJECT_ID", "sample-project")
 
     observations = {"pushed": [], "dispatched": [], "pr_payloads": [], "child_commands": []}

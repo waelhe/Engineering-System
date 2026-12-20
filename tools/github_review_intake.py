@@ -126,6 +126,19 @@ def read_event(path: Path) -> dict[str, Any]:
         raise IntakeError("GitHub event payload must be an object")
     return payload
 
+def is_collector_owned_intake_pr(pull: dict[str, Any], repo: str) -> bool:
+    """Identify sink PRs created by this collector; never ingest their own chatter."""
+    head = pull.get("head") or {}
+    head_repo = (head.get("repo") or {}).get("full_name", "")
+    head_ref = head.get("ref")
+    return (
+        isinstance(head_ref, str)
+        and head_ref.startswith(INTAKE_BRANCH_PREFIX)
+        and isinstance(head_repo, str)
+        and head_repo.lower() == repo.lower()
+    )
+
+
 def recent_open_prs(repo: str, token: str, since_days: int, maximum: int) -> list[int]:
     if not 1 <= since_days <= 90:
         raise IntakeError("since_days must be between 1 and 90")
@@ -139,6 +152,10 @@ def recent_open_prs(repo: str, token: str, since_days: int, maximum: int) -> lis
             continue
         if updated < cutoff:
             break
+        # Collector-owned sink PRs contain intake payloads and bot chatter,
+        # not source reviews. Excluding them prevents a self-ingestion loop.
+        if is_collector_owned_intake_pr(pull, repo):
+            continue
         if isinstance(pull.get("number"), int):
             selected.append(pull["number"])
         if len(selected) >= maximum:
@@ -146,20 +163,26 @@ def recent_open_prs(repo: str, token: str, since_days: int, maximum: int) -> lis
     return selected
 
 def resolve_pr_numbers(repo: str, token: str, event_name: str, payload: dict[str, Any],
-                       explicit_pr: int | None, since_days: int, maximum: int) -> list[int]:
+                       explicit_pr: int | None, since_days: int, maximum: int,
+                       actions_token: str | None = None) -> list[int]:
     if explicit_pr is not None:
         if explicit_pr < 1:
             raise IntakeError("PR number must be positive")
         pr = api_request("GET", f"/repos/{repo}/pulls/{explicit_pr}", token)
         if pr.get("base", {}).get("repo", {}).get("full_name", "").lower() != repo.lower():
             raise IntakeError("PR base repository does not match configured repository")
+        if is_collector_owned_intake_pr(pr, repo):
+            return []
         return [explicit_pr]
     if event_name == "workflow_run":
         run_id = (payload.get("workflow_run") or {}).get("id")
         if not isinstance(run_id, int):
             raise IntakeError("workflow_run event has no run ID")
-        run = api_request("GET", f"/repos/{repo}/actions/runs/{run_id}", token)
-        trusted_workflow = api_request("GET", f"/repos/{repo}/actions/workflows/review-signal-capture.yml", token)
+        # Actions metadata is deliberately read with the workflow token; the
+        # publisher App has no Actions permission.
+        workflow_token = actions_token or token
+        run = api_request("GET", f"/repos/{repo}/actions/runs/{run_id}", workflow_token)
+        trusted_workflow = api_request("GET", f"/repos/{repo}/actions/workflows/review-signal-capture.yml", workflow_token)
         if run.get("workflow_id") != trusted_workflow.get("id"):
             raise IntakeError("workflow_run did not originate from the trusted review-capture workflow: workflow ID mismatch")
         if run.get("path") != ".github/workflows/review-signal-capture.yml":
@@ -174,7 +197,15 @@ def resolve_pr_numbers(repo: str, token: str, event_name: str, payload: dict[str
             raise IntakeError("capture workflow belongs to another repository")
         numbers = [x["number"] for x in run.get("pull_requests", [])
                    if isinstance(x, dict) and isinstance(x.get("number"), int)]
-        return sorted(set(numbers)) if numbers else recent_open_prs(repo, token, min(since_days, 7), maximum)
+        if numbers:
+            source_numbers = []
+            for number in sorted(set(numbers)):
+                source_pr = api_request("GET", f"/repos/{repo}/pulls/{number}", token)
+                if not is_collector_owned_intake_pr(source_pr, repo):
+                    source_numbers.append(number)
+            if source_numbers:
+                return source_numbers
+        return recent_open_prs(repo, token, min(since_days, 7), maximum)
     if event_name in {"schedule", "workflow_dispatch"}:
         return recent_open_prs(repo, token, since_days, maximum)
     raise IntakeError(f"Unsupported collector event: {event_name}")
@@ -197,11 +228,14 @@ def source_payload(repo: str, project_id: str, pr: dict[str, Any], item: dict[st
     # intake size bound; otherwise a PEM/API credential crossing the cap leaks.
     raw_body = str(item.get("body") or "")
     safe_body = redact_excerpt(raw_body, maximum=MAX_SOURCE_BODY)
+    # Keep mutable provider timestamps in the Signal provenance fields above,
+    # not in the content digest. A timestamp-only refresh must remain idempotent;
+    # semantic edits to the review/comment still create a new immutable snapshot.
     body_data = {
         "state": item.get("state"), "body": safe_body, "path": item.get("path"),
         "line": item.get("line"), "original_line": item.get("original_line"),
         "diff_hunk": item.get("diff_hunk"), "commit_id": commit_sha,
-        "created_at": created, "updated_at": updated, "author_login": login,
+        "author_login": login,
         "author_association": item.get("author_association"),
     }
     body = json.dumps(body_data, ensure_ascii=False, separators=(",", ":"))
@@ -228,6 +262,8 @@ def collect_one_pr(repo: str, project_id: str, token: str, number: int,
     pr = api_request("GET", f"/repos/{repo}/pulls/{number}", token)
     if pr.get("base", {}).get("repo", {}).get("full_name", "").lower() != repo.lower():
         raise IntakeError(f"PR #{number} is not based in {repo}")
+    if is_collector_owned_intake_pr(pr, repo):
+        raise IntakeError(f"PR #{number} is a collector-owned intake PR, not a source PR")
     endpoints = (
         ("github_review", f"/repos/{repo}/pulls/{number}/reviews"),
         ("github_comment", f"/repos/{repo}/pulls/{number}/comments"),
@@ -428,7 +464,8 @@ def dispatch_intake_validation(
 
 
 def publish_batch(repo: str, token: str, branch: str, base_branch: str,
-                   failed_prs: list[dict[str, Any]] | None = None) -> dict[str, Any] | None:
+                   failed_prs: list[dict[str, Any]] | None = None, *,
+                   actions_token: str | None = None) -> dict[str, Any] | None:
     """Publish generated inbox/index data on a fresh branch based on trusted main."""
     stage_generated_paths()
     staged = git("diff", "--cached", "--quiet", check=False)
@@ -488,7 +525,9 @@ def publish_batch(repo: str, token: str, branch: str, base_branch: str,
         "body": body,
         "draft": True,
     })
-    validation = dispatch_intake_validation(repo, token, pr, branch, base_branch)
+    # Dispatch uses the narrowly scoped workflow GITHUB_TOKEN; the publisher
+    # App intentionally has no Actions permission.
+    validation = dispatch_intake_validation(repo, actions_token or token, pr, branch, base_branch)
     return {
         "number": pr.get("number"),
         "url": pr.get("html_url"),
@@ -508,20 +547,27 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--project-id", default=os.environ.get("EGM_PROJECT_ID", "egm-engineering-system"))
     args = parser.parse_args(argv)
     repo = os.environ.get("GITHUB_REPOSITORY", "")
-    token = os.environ.get("GITHUB_TOKEN", "")
-    if "/" not in repo or not token:
-        print("GITHUB_REPOSITORY and GITHUB_TOKEN are required", file=sys.stderr)
+    publisher_token = os.environ.get("EGM_SINK_GITHUB_TOKEN", "")
+    workflow_token = os.environ.get("GITHUB_TOKEN", "")
+    if "/" not in repo or not publisher_token or not workflow_token:
+        print(
+            "GITHUB_REPOSITORY, EGM_SINK_GITHUB_TOKEN and GITHUB_TOKEN are required",
+            file=sys.stderr,
+        )
         return 2
     try:
         payload = read_event(args.event_file)
-        numbers = resolve_pr_numbers(repo, token, args.event_name, payload,
-                                     args.pr_number, args.since_days, args.max_prs)
+        numbers = resolve_pr_numbers(
+            repo, publisher_token, args.event_name, payload,
+            args.pr_number, args.since_days, args.max_prs,
+            actions_token=workflow_token,
+        )
         if not numbers:
             # Idle sweep: still run the bounded branch hygiene so stale
             # automation branches do not survive quiet periods (CodeRabbit finding).
             idle_branch = f"{INTAKE_BRANCH_PREFIX}{args.run_id}-{args.run_attempt}"
             try:
-                idle_cleanup = cleanup_intake_branches(repo, token, idle_branch)
+                idle_cleanup = cleanup_intake_branches(repo, publisher_token, idle_branch)
             except IntakeError as exc:
                 idle_cleanup = {"error": str(exc)}
             print(json.dumps({
@@ -529,12 +575,12 @@ def main(argv: list[str] | None = None) -> int:
                 "branch_cleanup": idle_cleanup,
             }, ensure_ascii=False))
             return 0
-        branch, base_branch = prepare_branch(repo, token, args.run_id, args.run_attempt)
+        branch, base_branch = prepare_branch(repo, publisher_token, args.run_id, args.run_attempt)
         totals = {"created": 0, "duplicate": 0, "objects": 0, "prs": 0}
         failed_prs: list[dict[str, Any]] = []
         for number in numbers:
             try:
-                counts = collect_one_pr(repo, args.project_id, token, number, args.event_name)
+                counts = collect_one_pr(repo, args.project_id, publisher_token, number, args.event_name)
             except (IntakeError, KnowledgeError) as exc:
                 # Per-PR fault isolation (Goldfish B3): untrusted per-source
                 # content or a per-source API error must not void the whole
@@ -561,9 +607,12 @@ def main(argv: list[str] | None = None) -> int:
         run_trusted_python("tools/validate_migration.py")
         run_trusted_python("tools/egm_knowledge.py", "index")
         run_trusted_python("tools/egm_knowledge.py", "validate-receipts")
-        published = publish_batch(repo, token, branch, base_branch, failed_prs)
+        published = publish_batch(
+            repo, publisher_token, branch, base_branch, failed_prs,
+            actions_token=workflow_token,
+        )
         try:
-            cleanup = cleanup_intake_branches(repo, token, branch)
+            cleanup = cleanup_intake_branches(repo, publisher_token, branch)
         except IntakeError as exc:
             # Hygiene must not void a successful round's report (review finding):
             # record the failure and keep publishing green. Trusted-side errors

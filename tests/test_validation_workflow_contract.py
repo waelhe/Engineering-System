@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,9 +27,44 @@ def test_cross_repository_collector_is_manual_or_scheduled_and_never_checks_out_
     assert "actions/checkout@" in workflow
     assert "EGM_SOURCE_GITHUB_TOKEN" in workflow
     assert "GITHUB_TOKEN: ${{ github.token }}" in workflow
+    assert "EGM_SINK_GITHUB_TOKEN: ${{ steps.publisher-token.outputs.token }}" in workflow
+    assert "EGM_INTAKE_PUBLISHER_APP_CLIENT_ID" in workflow
+    assert "EGM_INTAKE_PUBLISHER_APP_PRIVATE_KEY" in workflow
     assert "permission-pull-requests: read" in workflow
     assert "permission-issues: read" in workflow
-    assert "permission-contents: write" not in workflow
+    assert "permission-contents: write" in workflow  # Publisher App token only.
+    job_permissions = workflow.split("    permissions:", 1)[1].split("    steps:", 1)[0]
+    assert "actions: write" in job_permissions
+    assert "contents: read" in job_permissions
+    assert "contents: write" not in job_permissions
+    assert "pull-requests: write" not in job_permissions
+
+
+def test_review_signal_collector_uses_sink_only_publisher_app():
+    workflow = (ROOT / ".github" / "workflows" / "review-signal-collector.yml").read_text(encoding="utf-8")
+    assert "EGM_INTAKE_PUBLISHER_APP_CLIENT_ID" in workflow
+    assert "EGM_INTAKE_PUBLISHER_APP_PRIVATE_KEY" in workflow
+    assert "EGM_SINK_GITHUB_TOKEN: ${{ steps.publisher-token.outputs.token }}" in workflow
+    assert "GITHUB_TOKEN: ${{ github.token }}" in workflow
+    assert "permission-contents: write" in workflow
+    job_permissions = workflow.split("    permissions:", 1)[1].split("    steps:", 1)[0]
+    assert "actions: write" in job_permissions
+    assert "contents: read" in job_permissions
+    assert "contents: write" not in job_permissions
+    assert "pull-requests: write" not in job_permissions
+
+
+def test_sink_publisher_manifest_is_minimal_and_does_not_grant_source_or_actions_access():
+    manifest = json.loads(
+        (ROOT / "docs" / "operations" / "egm-intake-publisher-app-manifest.json").read_text(encoding="utf-8")
+    )
+    assert manifest["hook_attributes"]["active"] is False
+    assert manifest["default_permissions"] == {
+        "contents": "write",
+        "pull_requests": "write",
+        "issues": "read",
+    }
+    assert "default_events" not in manifest or manifest["default_events"] == []
 
 
 def test_governance_audit_has_separate_sink_and_read_only_source_tokens():
