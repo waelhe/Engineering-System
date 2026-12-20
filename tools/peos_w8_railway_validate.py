@@ -48,10 +48,26 @@ def validate_w8_railway_status(root: Path = ROOT) -> list[str]:
     except Exception as exc:
         return [f"W8 Railway snapshot/schema cannot be loaded: {exc}"]
 
+    # Detect secret-shaped fields before the schema's early-return path so
+    # callers always receive the explicit security diagnostic as well.
+    for path in _secret_key_paths(payload):
+        errors.append(f"W8 Railway snapshot forbids secret-bearing fields at {path}")
+
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
     for item in validator.iter_errors(payload):
-        location = "/".join(map(str, item.absolute_path))
-        errors.append(f"operations.w8-railway-current.json: {location}: {item.message}")
+        # oneOf/anyOf errors wrap useful nested diagnostics in the context.
+        # Flatten those causes so invalid field types remain actionable instead
+        # of returning only the aggregate "not valid under any schema" message.
+        pending = [item]
+        while pending:
+            current = pending.pop()
+            if current.context:
+                pending.extend(reversed(current.context))
+                continue
+            location = "/".join(map(str, current.absolute_path))
+            errors.append(
+                f"operations.w8-railway-current.json: {location}: {current.message}"
+            )
 
     if not isinstance(payload, dict):
         return errors or ["W8 Railway snapshot root must be a JSON object"]
@@ -236,8 +252,6 @@ def validate_w8_railway_status(root: Path = ROOT) -> list[str]:
         # Online is a Railway deployment observation, not an end-to-end recovery proof.
         pass
 
-    for path in _secret_key_paths(payload):
-        errors.append(f"W8 Railway snapshot forbids secret-bearing fields at {path}")
     return errors
 
 
