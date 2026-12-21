@@ -149,6 +149,10 @@ def validate_w8_railway_status(root: Path = ROOT) -> list[str]:
     if payload.get("deployment_views_disagree") is not observed_disagreement:
         errors.append("Deployment-view disagreement flag must match the two provider observations")
 
+    deployment_verification = payload.get("deployment_verification", {})
+    if not isinstance(deployment_verification, dict):
+        errors.append("W8 deployment verification must be an object")
+        deployment_verification = {}
     backend = payload.get("backend_repository", {})
     if not isinstance(backend, dict):
         errors.append("W8 backend repository reference must be an object")
@@ -210,10 +214,6 @@ def validate_w8_railway_status(root: Path = ROOT) -> list[str]:
         if "no rows" not in build_interpretation or "does not explain" not in build_interpretation:
             errors.append("An empty build-log result must explicitly say that it does not explain the build failure")
 
-    deployment_verification = payload.get("deployment_verification", {})
-    if not isinstance(deployment_verification, dict):
-        errors.append("W8 deployment verification must be an object")
-        deployment_verification = {}
     if latest.get("commit_sha") != deployment_verification.get("deployed_commit_sha"):
         errors.append("Latest deployment SHA must match the independently recorded deployed commit SHA")
     if latest.get("branch") != deployment_verification.get("branch"):
