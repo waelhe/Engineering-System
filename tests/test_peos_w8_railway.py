@@ -211,33 +211,15 @@ def test_latest_deployment_sha_is_bound_to_deployed_sha(tmp_path):
 
 
 def test_recovery_requires_successful_structured_database_probe(tmp_path):
-    payload = _snapshot()
-    payload["service"].update({
-        "state": "online",
-        "status_text": "Online",
-        "active_deployments": [{
-            "id": payload["latest_deployment"]["id"],
-            "status": "SUCCESS",
-            "created_at": payload["latest_deployment"]["created_at"],
-            "updated_at": payload["latest_deployment"]["updated_at"],
-        }],
-        "replica_status": {"running": 1, "crashed": 0, "total": 1},
-    })
-    payload["latest_deployment"]["status"] = "SUCCESS"
-    payload["database_evidence"]["live_connection_probe_performed"] = True
-    payload["database_evidence"]["live_probe"] = {
-        "attempted": True, "result": "connection_failed",
-        "observed_at": "2026-12-10T17:00:00Z", "query": None,
+    payload = _successful_recovery_snapshot()
+    payload["database_evidence"]["live_probe"].update({
+        "result": "connection_failed",
+        "query": None,
         "detail": "The database connection attempt failed before a query ran.",
-    }
-    payload["deployment_verification"]["http_probe"].update({
-        "attempted": True, "result": "http_200", "http_status": 200,
-        "detail": "A successful HTTP 200 response was observed in the test fixture.",
     })
-    payload["recovery_proven"] = True
     errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
     assert any("W8 recovery requires" in error for error in errors)
-    assert any("SELECT 1" in error or "live database probe" in error for error in errors)
+    assert any("SELECT 1" in error for error in errors)
 
 
 def test_successful_database_probe_and_readiness_evidence_can_satisfy_recovery_gate(tmp_path):
