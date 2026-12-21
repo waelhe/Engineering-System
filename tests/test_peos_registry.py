@@ -671,8 +671,8 @@ def test_w3_review_thread_snapshot_covers_all_current_heads_without_claiming_app
 
     assert threads["captured_pr_count"] == threads["open_pr_count"] == queue["open_pr_count"] == 31
     assert threads["total_threads"] == 954
-    assert threads["resolved_threads"] == 484
-    assert threads["unresolved_threads"] == 470
+    assert threads["resolved_threads"] == 487
+    assert threads["unresolved_threads"] == 467
     assert validate_w3_review_threads(threads, queue) == []
 
     records = {item["pr_number"]: item for item in threads["records"]}
@@ -684,7 +684,7 @@ def test_w3_review_thread_snapshot_covers_all_current_heads_without_claiming_app
     tracking_unresolved = sum(records[number]["unresolved_count"] for number in range(806, 812))
     ordinary_unresolved = sum(records[number]["unresolved_count"] for number in (816, 833, 840, 861))
     assert tracking_unresolved == 452
-    assert ordinary_unresolved == 18
+    assert ordinary_unresolved == 15
 
 
 def test_w3_review_thread_snapshot_rejects_stale_heads_and_inconsistent_counts():
@@ -705,3 +705,14 @@ def test_w3_review_thread_snapshot_rejects_stale_heads_and_inconsistent_counts()
     next(item for item in stale["records"] if item["pr_number"] == 833)["unresolved_count"] += 1
     errors = validate_w3_review_threads(stale, queue)
     assert any("unresolved_count summary is inconsistent" in error for error in errors)
+
+
+def test_w3_pr816_resolved_threads_are_reflected_in_current_capture():
+    root = Path(__file__).resolve().parents[1]
+    threads = json.loads(
+        (root / "registry/peos/app-java-v3.w3-review-threads.json").read_text(encoding="utf-8")
+    )
+    record = next(item for item in threads["records"] if item["pr_number"] == 816)
+    assert record["thread_count"] == 25
+    assert record["resolved_count"] == 25
+    assert record["unresolved_count"] == 0

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "w3_review_thread_snapshot",
   "snapshot_date": "2026-12-21",
-  "captured_at": "2026-12-21T11:32:16Z",
+  "captured_at": "2026-12-21T11:40:52Z",
   "sources": [
     {
       "system": "github",
@@ -15,8 +15,8 @@
   "open_pr_count": 31,
   "captured_pr_count": 31,
   "total_threads": 954,
-  "resolved_threads": 484,
-  "unresolved_threads": 470,
+  "resolved_threads": 487,
+  "unresolved_threads": 467,
   "records": [
     {
       "id": "W3-THREADS-PR-787",
@@ -6310,8 +6310,8 @@
       "pr_number": 816,
       "head_sha": "9da02b88d2c81a6695f22b70b553ab30e8f1a448",
       "thread_count": 25,
-      "resolved_count": 22,
-      "unresolved_count": 3,
+      "resolved_count": 25,
+      "unresolved_count": 0,
       "threads": [
         {
           "id": "PRRT_kwDOSDmQP861j52B",
@@ -6513,7 +6513,7 @@
         },
         {
           "id": "PRRT_kwDOSDmQP869MHLz",
-          "is_resolved": false,
+          "is_resolved": true,
           "path": "docs/governance/adversarial-behavioral-review-2026-11-10.md",
           "line": null,
           "outdated": true,
@@ -6522,7 +6522,7 @@
         },
         {
           "id": "PRRT_kwDOSDmQP869MHL2",
-          "is_resolved": false,
+          "is_resolved": true,
           "path": "docs/governance/adversarial-behavioral-review-2026-11-14-open-prs.md",
           "line": null,
           "outdated": true,
@@ -6531,7 +6531,7 @@
         },
         {
           "id": "PRRT_kwDOSDmQP869MHL7",
-          "is_resolved": false,
+          "is_resolved": true,
           "path": "docs/governance/adversarial-behavioral-review-2026-11-14-open-prs.md",
           "line": null,
           "outdated": true,
@@ -6539,7 +6539,7 @@
           "last_comment_at": "2026-11-29T07:48:22Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #816 at exact head 9da02b88d2c81a6695f22b70b553ab30e8f1a448; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread status for PR #816 at exact head 9da02b88d2c81a6695f22b70b553ab30e8f1a448; all 25 inline threads are now resolved. Thread resolution is not an approval."
     },
     {
       "id": "W3-THREADS-PR-819",
@@ -8942,5 +8942,5 @@
     "Thread state is separate from review submissions and Check Runs; resolved does not mean approved.",
     "No review thread is changed by this capture."
   ],
-  "assessment": "Complete read-only review-thread inventory for all 31 current W3 queue heads. 954 threads: 484 resolved and 470 unresolved; 452 unresolved threads belong to tracking-only review shards #806-#811 and must not be merged independently. The remaining 18 unresolved threads are on #816, #833, #840 and #861. Thread resolution is not approval or merge authorization."
+  "assessment": "Complete read-only review-thread inventory for all 31 current W3 queue heads. 954 threads: 487 resolved and 467 unresolved; 452 unresolved threads belong to tracking-only review shards #806-#811 and must not be merged independently. The remaining 15 unresolved threads are on #833 (8), #840 (4), and #861 (3). Thread resolution is not approval or merge authorization."
 }
