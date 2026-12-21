@@ -608,7 +608,7 @@ def test_w3_current_exact_head_check_evidence_covers_current_queue():
         summary["coderabbit"] += item["check_summary"]["current_head_coderabbit_review_count"]
         summary["coderabbit_coverage"] += item["check_summary"]["current_head_coderabbit_file_declaration_count"]
     assert summary == {
-        "checks": 1046, "reviews": 688, "statuses": 31,
+        "checks": 1046, "reviews": 694, "statuses": 31,
         "current_reviews": 6, "approvals": 4, "changes": 0,
         "coderabbit": 5, "coderabbit_coverage": 0,
     }
