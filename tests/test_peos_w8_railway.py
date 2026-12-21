@@ -54,6 +54,16 @@ def _successful_recovery_snapshot() -> dict:
         "updated_at": "2026-12-20T18:04:00Z",
         "commit_sha": deployed_sha,
     })
+    payload["status_card_deployment"].update({
+        "id": deployment_id,
+        "status": "SUCCESS",
+        "created_at": deployment_created_at,
+        "updated_at": "2026-12-20T18:04:00Z",
+        "commit_sha": deployed_sha,
+        "failure_stage": None,
+        "failure_reason": None,
+    })
+    payload["deployment_views_disagree"] = False
     payload["backend_repository"]["current_main_is_deployed"] = True
     payload["deployment_verification"].update({
         "deployed_commit_sha": deployed_sha,
@@ -346,3 +356,21 @@ def test_empty_build_log_window_rejects_false_retention_classification(tmp_path)
     payload["telemetry"]["failed_build_is_outside_retention"] = False
     errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
     assert any("derived from the failed-build time" in error for error in errors)
+
+
+def test_pre_deployment_database_gate_is_valid_but_does_not_prove_recovery(tmp_path):
+    payload = _snapshot()
+    payload["database_evidence"]["live_connection_probe_performed"] = True
+    payload["database_evidence"]["live_probe"] = {
+        "attempted": True,
+        "result": "success",
+        "observed_at": "2026-12-01T10:00:00Z",
+        "query": "SELECT 1",
+        "detail": "Pre-deployment connectivity gate passed before the deployment attempt.",
+        "scope": "pre_deployment_gate",
+        "deployment_id": None,
+        "deployed_commit_sha": None,
+        "recovery_attempt_id": None,
+    }
+    payload["recovery_proven"] = False
+    assert validate_w8_railway_status(_write_snapshot(tmp_path, payload)) == []
