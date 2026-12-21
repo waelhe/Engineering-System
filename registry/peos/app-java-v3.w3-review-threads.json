@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "w3_review_thread_snapshot",
   "snapshot_date": "2026-12-21",
-  "captured_at": "2026-12-21T11:31:23Z",
+  "captured_at": "2026-12-21T11:31:49Z",
   "sources": [
     {
       "system": "github",
@@ -13,10 +13,10 @@
     }
   ],
   "open_pr_count": 31,
-  "captured_pr_count": 10,
-  "total_threads": 716,
-  "resolved_threads": 261,
-  "unresolved_threads": 455,
+  "captured_pr_count": 20,
+  "total_threads": 895,
+  "resolved_threads": 432,
+  "unresolved_threads": 463,
   "records": [
     {
       "id": "W3-THREADS-PR-787",
@@ -6560,11 +6560,1721 @@
       "resolved_count": 0,
       "unresolved_count": 0,
       "threads": []
+    },
+    {
+      "id": "W3-THREADS-PR-821",
+      "pr_number": 821,
+      "head_sha": "191b235357a549ae96b79e23b2fa7b486d380ca7",
+      "thread_count": 6,
+      "resolved_count": 6,
+      "unresolved_count": 0,
+      "threads": [
+        {
+          "id": "PRRT_kwDOSDmQP862HdXR",
+          "is_resolved": true,
+          "path": "marketplace-shared/src/main/java/com/marketplace/shared/api/GlobalExceptionHandler.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-11T10:08:48Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP862HdXW",
+          "is_resolved": true,
+          "path": "marketplace-shared/src/main/java/com/marketplace/shared/api/GlobalExceptionHandler.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-11T10:08:20Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP862_Iju",
+          "is_resolved": true,
+          "path": "marketplace-shared/src/main/java/com/marketplace/shared/api/ProblemDetailRendering.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-13T07:26:10Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863AJYz",
+          "is_resolved": true,
+          "path": "marketplace-shared/src/test/java/com/marketplace/shared/api/ProblemDetailRenderingTest.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-13T08:12:00Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863iaRK",
+          "is_resolved": true,
+          "path": "docs/api/error-contract.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T20:00:02Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863iaRP",
+          "is_resolved": true,
+          "path": "marketplace-shared/src/main/java/com/marketplace/shared/api/GlobalExceptionHandler.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T20:00:02Z"
+        }
+      ]
+    },
+    {
+      "id": "W3-THREADS-PR-822",
+      "pr_number": 822,
+      "head_sha": "828d701ee6f23939adcabc86fcd6497cdb48e705",
+      "thread_count": 5,
+      "resolved_count": 5,
+      "unresolved_count": 0,
+      "threads": [
+        {
+          "id": "PRRT_kwDOSDmQP862OsSL",
+          "is_resolved": true,
+          "path": "marketplace-app/src/main/resources/application-prod.yml",
+          "line": 250,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-11T15:26:48Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP862QPoB",
+          "is_resolved": true,
+          "path": "marketplace-identity/src/main/java/com/marketplace/identity/IdentityMailProperties.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-11T16:16:19Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863IBfF",
+          "is_resolved": true,
+          "path": "marketplace-identity/src/main/java/com/marketplace/identity/IdentityMailProperties.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-13T14:09:33Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863IBfH",
+          "is_resolved": true,
+          "path": "marketplace-identity/src/main/java/com/marketplace/identity/IdentityMailProperties.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-13T14:09:33Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863JyO1",
+          "is_resolved": true,
+          "path": "marketplace-identity/src/main/java/com/marketplace/identity/IdentityMailProperties.java",
+          "line": 138,
+          "outdated": false,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-13T15:13:52Z"
+        }
+      ]
+    },
+    {
+      "id": "W3-THREADS-PR-823",
+      "pr_number": 823,
+      "head_sha": "103724f15f5049b01389c1e606933a42f0509eee",
+      "thread_count": 1,
+      "resolved_count": 1,
+      "unresolved_count": 0,
+      "threads": [
+        {
+          "id": "PRRT_kwDOSDmQP862nq5a",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-10-fix-plan.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-12T12:37:39Z"
+        }
+      ]
+    },
+    {
+      "id": "W3-THREADS-PR-826",
+      "pr_number": 826,
+      "head_sha": "5a23329f5e237d04bcc648820302d804f8b73297",
+      "thread_count": 44,
+      "resolved_count": 44,
+      "unresolved_count": 0,
+      "threads": [
+        {
+          "id": "PRRT_kwDOSDmQP863UUeq",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-13T23:01:20Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863UUet",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": 182,
+          "outdated": false,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-13T23:00:02Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863UUex",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-13T23:00:04Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863UUez",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-13T23:00:07Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863UUe3",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-13T23:00:09Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863UUe5",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-13T23:00:11Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863UUe8",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12.md",
+          "line": 110,
+          "outdated": false,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-13T23:00:13Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863UUfD",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-13T23:00:14Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863WNlb",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T00:50:09Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863WNle",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T00:50:09Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863XGrn",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": 66,
+          "outdated": false,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T01:56:19Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863XGrp",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T01:56:19Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863XGrt",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12.md",
+          "line": 82,
+          "outdated": false,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T01:56:19Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863XGrv",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T01:56:19Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863X_SW",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": 108,
+          "outdated": false,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T03:02:48Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863X_SZ",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T03:02:48Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863X_Sc",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12.md",
+          "line": 82,
+          "outdated": false,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T03:02:48Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863Ymjz",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": 119,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-14T07:08:22Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863Ymj2",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T04:08:10Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863Ymj6",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T04:08:10Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863Ymj9",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": 179,
+          "outdated": false,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T04:08:10Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863ZLiD",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T05:14:19Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863ZLiL",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T05:14:19Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863ZLiO",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T05:14:19Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863ZLiS",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T05:14:19Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863Z3uy",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": 400,
+          "outdated": false,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-14T07:09:12Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863Z3u2",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-14T07:08:47Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863ah8L",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": 117,
+          "outdated": false,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-14T07:50:11Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863ah8P",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": 297,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-14T07:51:40Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863dZJQ",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T11:33:22Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863dZJY",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T11:33:22Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863dZJh",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12.md",
+          "line": 137,
+          "outdated": false,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T11:33:22Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863dZJm",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T11:33:22Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863d3FY",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T12:35:39Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863d3Fb",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T12:35:39Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863d3Fc",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T12:35:39Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863hUCD",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": 400,
+          "outdated": false,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T17:59:17Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863hUCG",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T17:59:17Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863hUCW",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T17:59:18Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863h4qk",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": 25,
+          "outdated": false,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T19:00:29Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863h4ql",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T19:00:29Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863h4qm",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T19:00:29Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863h4qn",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T19:00:29Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863mu6A",
+          "is_resolved": true,
+          "path": "docs/governance/adversarial-behavioral-review-2026-11-12-owner-gate-recommendations.md",
+          "line": 121,
+          "outdated": false,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-16T11:01:36Z"
+        }
+      ]
+    },
+    {
+      "id": "W3-THREADS-PR-827",
+      "pr_number": 827,
+      "head_sha": "ae03cf0267b04080c1add14f9e4667024f66ef28",
+      "thread_count": 3,
+      "resolved_count": 3,
+      "unresolved_count": 0,
+      "threads": [
+        {
+          "id": "PRRT_kwDOSDmQP863crhH",
+          "is_resolved": true,
+          "path": "marketplace-app/src/test/java/com/marketplace/payments/BoundFakePspChannelConfig.java",
+          "line": 50,
+          "outdated": false,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T10:26:25Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863crhN",
+          "is_resolved": true,
+          "path": "marketplace-app/src/test/java/com/marketplace/payments/BoundFakePspChannelConfig.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T10:26:25Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863crhR",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/PaymentsService.java",
+          "line": 727,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-14T13:58:47Z"
+        }
+      ]
+    },
+    {
+      "id": "W3-THREADS-PR-828",
+      "pr_number": 828,
+      "head_sha": "4e6be15376d4dc7467ae6b397287ccd4ffe3c969",
+      "thread_count": 27,
+      "resolved_count": 27,
+      "unresolved_count": 0,
+      "threads": [
+        {
+          "id": "PRRT_kwDOSDmQP863jYP-",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/PaymentsService.java",
+          "line": 941,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-14T22:20:48Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP8635BWX",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/PaymentsService.java",
+          "line": 941,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-16T14:04:53Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP8635BWg",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/PaymentsService.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 5,
+          "last_comment_at": "2026-11-16T14:22:53Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863_3Fs",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/StripePspChannel.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-16T15:48:45Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP864DVNK",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/StripePspChannel.java",
+          "line": 130,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-16T17:51:43Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP864DVNU",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/StripePspChannel.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-16T17:51:37Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP864GhHQ",
+          "is_resolved": true,
+          "path": "marketplace-disputes/src/main/java/com/marketplace/disputes/DisputeService.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-16T20:02:14Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP864GhHW",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/StripePspChannel.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-16T20:01:34Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP864IQYN",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/StripePspChannel.java",
+          "line": 518,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-16T21:00:02Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP864KJRn",
+          "is_resolved": true,
+          "path": "marketplace-disputes/src/main/java/com/marketplace/disputes/DisputeService.java",
+          "line": 165,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-16T22:09:52Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP864KJRz",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/PaymentsService.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-16T22:09:53Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP864MAew",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/StripePspChannel.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-16T23:25:17Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP864VC-o",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/StripePspChannel.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-17T10:13:26Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP864oFuy",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/PaymentsService.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-17T20:07:20Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP864zbfa",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/PaymentsService.java",
+          "line": 370,
+          "outdated": false,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-18T06:16:14Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP865HqkC",
+          "is_resolved": true,
+          "path": "marketplace-app/src/test/java/com/marketplace/payments/RefundCarrierPoisoningIntegrationTest.java",
+          "line": 189,
+          "outdated": false,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-19T07:49:36Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP865HqkK",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/PaymentsService.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-19T07:50:58Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP865HqkR",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/StripePspChannel.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-18T18:02:22Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP865HqkZ",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/StripePspChannel.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-18T18:02:22Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP865YsZI",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/PaymentsService.java",
+          "line": 1323,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-19T11:12:00Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP865it99",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/PaymentsService.java",
+          "line": 1231,
+          "outdated": false,
+          "comment_count": 4,
+          "last_comment_at": "2026-11-20T10:20:52Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP865it-E",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/PspChannel.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-19T15:05:09Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP865it-L",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/StripePspChannel.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 5,
+          "last_comment_at": "2026-11-20T10:14:53Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86573mc",
+          "is_resolved": true,
+          "path": "marketplace-app/src/test/java/test/config/ModuleTestConfig.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-20T10:15:31Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86573mo",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/PaymentsService.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-20T10:11:03Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86573mz",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/test/java/com/marketplace/payments/PaymentsServiceDisputeRefundJournalTest.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-20T10:16:50Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP866ETbO",
+          "is_resolved": true,
+          "path": "marketplace-payments/src/main/java/com/marketplace/payments/PaymentsService.java",
+          "line": 1352,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-20T17:11:53Z"
+        }
+      ]
+    },
+    {
+      "id": "W3-THREADS-PR-831",
+      "pr_number": 831,
+      "head_sha": "029b77e9d364012646a9717c44e1289ebee34110",
+      "thread_count": 0,
+      "resolved_count": 0,
+      "unresolved_count": 0,
+      "threads": []
+    },
+    {
+      "id": "W3-THREADS-PR-832",
+      "pr_number": 832,
+      "head_sha": "8efac0582648f8c3bec8f9a4d6c1a03e5a981295",
+      "thread_count": 12,
+      "resolved_count": 12,
+      "unresolved_count": 0,
+      "threads": [
+        {
+          "id": "PRRT_kwDOSDmQP863g1p2",
+          "is_resolved": true,
+          "path": "marketplace-ledger/src/main/java/com/marketplace/ledger/LedgerService.java",
+          "line": 312,
+          "outdated": false,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-14T17:01:03Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863i7kF",
+          "is_resolved": true,
+          "path": "marketplace-ledger/src/main/java/com/marketplace/ledger/LedgerPaymentEventListener.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-14T21:26:38Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863nPkE",
+          "is_resolved": true,
+          "path": "marketplace-ledger/src/main/java/com/marketplace/ledger/LedgerService.java",
+          "line": 84,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-15T12:22:05Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863nxEz",
+          "is_resolved": true,
+          "path": "marketplace-ledger/src/main/java/com/marketplace/ledger/LedgerPaymentEventListener.java",
+          "line": 160,
+          "outdated": false,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-15T08:27:12Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863otHJ",
+          "is_resolved": true,
+          "path": "marketplace-ledger/src/main/java/com/marketplace/ledger/LedgerEntryRepository.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-15T10:47:42Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863otHL",
+          "is_resolved": true,
+          "path": "marketplace-ledger/src/main/java/com/marketplace/ledger/LedgerPaymentEventListener.java",
+          "line": 587,
+          "outdated": false,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-15T10:47:42Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP865gwTz",
+          "is_resolved": true,
+          "path": "docs/adr/ADR-0014-order-leg-courier-compensation-clearing-claim.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-19T13:48:30Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP865gwT5",
+          "is_resolved": true,
+          "path": "docs/adr/ADR-0014-order-leg-courier-compensation-clearing-claim.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-19T13:47:19Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP865gwUB",
+          "is_resolved": true,
+          "path": "SYSTEM.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-19T13:47:21Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP866G0ho",
+          "is_resolved": true,
+          "path": "docs/adr/ADR-0014-order-leg-courier-compensation-clearing-claim.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 4,
+          "last_comment_at": "2026-11-21T09:53:02Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP866G0hu",
+          "is_resolved": true,
+          "path": "marketplace-ledger/src/main/java/com/marketplace/ledger/LedgerJournalService.java",
+          "line": 115,
+          "outdated": false,
+          "comment_count": 4,
+          "last_comment_at": "2026-12-12T14:01:28Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP866G0h1",
+          "is_resolved": true,
+          "path": "marketplace-ledger/src/main/java/com/marketplace/ledger/LedgerPaymentEventListener.java",
+          "line": 345,
+          "outdated": false,
+          "comment_count": 5,
+          "last_comment_at": "2026-11-21T09:53:08Z"
+        }
+      ]
+    },
+    {
+      "id": "W3-THREADS-PR-833",
+      "pr_number": 833,
+      "head_sha": "b79810cad27d6fe6666fe49d8907f6bef0c64d76",
+      "thread_count": 69,
+      "resolved_count": 61,
+      "unresolved_count": 8,
+      "threads": [
+        {
+          "id": "PRRT_kwDOSDmQP865t73L",
+          "is_resolved": true,
+          "path": "docs/operations/media-upload-staging-lifecycle.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-19T21:11:25Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP865t73R",
+          "is_resolved": true,
+          "path": "marketplace-app/src/main/resources/db/migration/V305__media_upload_staging_keys.sql",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-19T21:11:26Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP865t73X",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/MediaAsset.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-20T10:00:48Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP865t73g",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/MediaPurgeStateService.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-20T10:02:22Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP865t73o",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/S3MediaStorage.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-20T10:02:06Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP865_e_X",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/MediaPurgeStateService.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-20T13:51:51Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869DL7Z",
+          "is_resolved": true,
+          "path": "marketplace-app/src/test/java/com/marketplace/media/MediaUploadFlowIntegrationTest.java",
+          "line": 508,
+          "outdated": false,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-28T11:22:34Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869DL7b",
+          "is_resolved": true,
+          "path": "marketplace-media/src/test/java/com/marketplace/media/S3MediaStorageTest.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-28T11:22:34Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869DL7e",
+          "is_resolved": true,
+          "path": "marketplace-media/src/test/java/com/marketplace/media/S3MediaStorageTest.java",
+          "line": 1440,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-28T11:22:34Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869DL7h",
+          "is_resolved": true,
+          "path": "SYSTEM.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-28T11:22:34Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869FhUu",
+          "is_resolved": true,
+          "path": ".ci/check-openapi-compat.sh",
+          "line": 111,
+          "outdated": false,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-30T05:41:37Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869FhUz",
+          "is_resolved": true,
+          "path": "marketplace-identity/src/main/java/com/marketplace/identity/AccountIdentityContentPurger.java",
+          "line": 71,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-30T05:42:34Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869FhU2",
+          "is_resolved": false,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/MediaService.java",
+          "line": 143,
+          "outdated": false,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-30T05:41:09Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869FhU4",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/MediaService.java",
+          "line": 334,
+          "outdated": false,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-30T05:41:25Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869FhU6",
+          "is_resolved": false,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/MediaService.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-11-28T15:49:32Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869FhU8",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/S3MediaStorage.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-30T05:42:23Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869Xraj",
+          "is_resolved": true,
+          "path": ".ci/check-graphql-compat.sh",
+          "line": 189,
+          "outdated": false,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-30T06:31:29Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869Xral",
+          "is_resolved": true,
+          "path": "marketplace-app/src/test/java/com/marketplace/media/MediaUploadFlowIntegrationTest.java",
+          "line": 426,
+          "outdated": false,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-30T08:20:14Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869Xran",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/MediaService.java",
+          "line": 332,
+          "outdated": false,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-30T08:50:55Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869Xras",
+          "is_resolved": false,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/ReviewMediaService.java",
+          "line": 93,
+          "outdated": false,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-30T08:51:42Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869Xrau",
+          "is_resolved": true,
+          "path": "marketplace-shared/src/main/java/com/marketplace/shared/api/AccountIdentityErased.java",
+          "line": 47,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-30T08:53:32Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869mGhj",
+          "is_resolved": true,
+          "path": "docs/agent-protocol.md",
+          "line": 121,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-30T17:20:22Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869mGhu",
+          "is_resolved": false,
+          "path": "marketplace-identity/src/main/java/com/marketplace/identity/AccountIdentityContentPurger.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-30T17:20:34Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869mGh5",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/S3MediaStorage.java",
+          "line": 293,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-30T17:21:29Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869rKO8",
+          "is_resolved": true,
+          "path": ".ci/check-graphql-compat.sh",
+          "line": 169,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-30T18:56:49Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869rKPF",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/S3MediaStorage.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-30T18:56:37Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869rKPH",
+          "is_resolved": true,
+          "path": "marketplace-shared/src/main/java/com/marketplace/shared/api/AccountIdentityErased.java",
+          "line": 58,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-30T18:56:22Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869uO7H",
+          "is_resolved": true,
+          "path": "docs/security/account-pseudonymization-plan.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-30T20:46:50Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869uO7Q",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/S3MediaStorage.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-30T20:47:39Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869wKEw",
+          "is_resolved": true,
+          "path": ".gitleaks.toml",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-30T22:05:24Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869wKE4",
+          "is_resolved": true,
+          "path": "marketplace-app/src/test/java/com/marketplace/identity/AccountErasurePurgeResilienceIntegrationTest.java",
+          "line": 77,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-30T22:05:16Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP869yAwU",
+          "is_resolved": false,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/MediaService.java",
+          "line": 122,
+          "outdated": false,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-30T23:15:29Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP8695dp3",
+          "is_resolved": true,
+          "path": "docs/operations/media-upload-staging-lifecycle.md",
+          "line": 6,
+          "outdated": false,
+          "comment_count": 2,
+          "last_comment_at": "2026-12-01T06:45:42Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP8695dp6",
+          "is_resolved": true,
+          "path": "docs/operations/media-upload-staging-lifecycle.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-12-01T06:45:55Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP8695dp-",
+          "is_resolved": true,
+          "path": "docs/operations/media-upload-staging-lifecycle.md",
+          "line": 147,
+          "outdated": false,
+          "comment_count": 2,
+          "last_comment_at": "2026-12-01T06:45:57Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP8695dqC",
+          "is_resolved": true,
+          "path": "marketplace-app/src/test/java/com/marketplace/identity/AccountErasurePurgeResilienceIntegrationTest.java",
+          "line": 230,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-12-01T06:47:10Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP8695dqF",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/MediaService.java",
+          "line": 180,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-12-01T06:46:46Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP8695dqK",
+          "is_resolved": false,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/MediaService.java",
+          "line": 369,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-12-01T06:47:09Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP8695dqQ",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/S3MediaStorage.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-12-01T06:47:01Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP8697yfH",
+          "is_resolved": true,
+          "path": "docs/governance/defect-knowledge/evidence-ledger.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-12-01T08:12:06Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP8697yfZ",
+          "is_resolved": true,
+          "path": "docs/operations/media-upload-staging-lifecycle.md",
+          "line": 31,
+          "outdated": false,
+          "comment_count": 2,
+          "last_comment_at": "2026-12-01T08:39:29Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP8697yfk",
+          "is_resolved": true,
+          "path": "docs/operations/media-upload-staging-lifecycle.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-12-01T08:12:06Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP8697yfq",
+          "is_resolved": true,
+          "path": "marketplace-app/src/test/java/com/marketplace/identity/AccountErasurePurgeResilienceIntegrationTest.java",
+          "line": 200,
+          "outdated": false,
+          "comment_count": 2,
+          "last_comment_at": "2026-12-01T08:39:31Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP8697yfy",
+          "is_resolved": true,
+          "path": "marketplace-app/src/test/java/com/marketplace/media/MediaUploadFlowIntegrationTest.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-12-01T08:12:07Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP8697yf3",
+          "is_resolved": true,
+          "path": "marketplace-identity/src/main/java/com/marketplace/identity/AccountIdentityContentPurger.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-12-01T08:12:07Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP8697yf8",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/MediaService.java",
+          "line": 189,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-12-01T08:42:35Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP8697yf-",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/MediaService.java",
+          "line": 592,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-12-01T08:40:40Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP8697ygE",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/S3MediaStorage.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-12-01T08:39:37Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP8697ygI",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/S3MediaStorage.java",
+          "line": 454,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-12-01T08:41:11Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86-Dyvy",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/MediaService.java",
+          "line": 435,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-12-01T13:36:28Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86-Dyv4",
+          "is_resolved": true,
+          "path": "SYSTEM.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-12-01T13:36:01Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86-Iijn",
+          "is_resolved": true,
+          "path": ".ci/check-openapi-compat.sh",
+          "line": 111,
+          "outdated": false,
+          "comment_count": 2,
+          "last_comment_at": "2026-12-01T15:44:18Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86-Iij5",
+          "is_resolved": true,
+          "path": "deploy/storage/r2-media-upload-staging-lifecycle.json",
+          "line": 2,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-12-01T15:46:04Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86-IikA",
+          "is_resolved": true,
+          "path": "marketplace-identity/src/main/java/com/marketplace/identity/AuthoredContentPurgeService.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-12-01T15:45:21Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86-IikH",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/MediaService.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-12-01T15:46:38Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86-IikS",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/S3MediaStorage.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-12-01T15:45:58Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86-IikY",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/S3MediaStorage.java",
+          "line": 741,
+          "outdated": false,
+          "comment_count": 3,
+          "last_comment_at": "2026-12-01T15:46:20Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86-Ly9q",
+          "is_resolved": true,
+          "path": ".ci/check-openapi-compat.sh",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-12-01T17:25:10Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86-Ly9y",
+          "is_resolved": true,
+          "path": "docs/operations/media-upload-staging-lifecycle.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-12-01T17:26:57Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86-Ly94",
+          "is_resolved": true,
+          "path": "docs/operations/media-upload-staging-lifecycle.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-12-01T17:27:31Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86-Ly99",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/MediaConfig.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-12-01T17:25:17Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86-Ly-G",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/MediaService.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-12-01T17:25:19Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86-Ly-M",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/S3MediaStorage.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-12-01T17:28:18Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86-OPYe",
+          "is_resolved": true,
+          "path": "docs/operations/media-upload-staging-lifecycle.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-12-01T18:32:08Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86-OPYp",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/S3MediaStorage.java",
+          "line": 288,
+          "outdated": false,
+          "comment_count": 1,
+          "last_comment_at": "2026-12-01T18:32:08Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86-OPY1",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/S3MediaStorage.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-12-01T18:32:08Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86-OPZC",
+          "is_resolved": false,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/S3MediaStorage.java",
+          "line": 536,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-12-01T18:32:08Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86-OPZH",
+          "is_resolved": false,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/S3MediaStorage.java",
+          "line": null,
+          "outdated": true,
+          "comment_count": 1,
+          "last_comment_at": "2026-12-01T18:32:09Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP86-OPZO",
+          "is_resolved": true,
+          "path": "marketplace-media/src/main/java/com/marketplace/media/spi/MediaPurgeAdapter.java",
+          "line": 48,
+          "outdated": false,
+          "comment_count": 1,
+          "last_comment_at": "2026-12-01T18:32:09Z"
+        }
+      ]
+    },
+    {
+      "id": "W3-THREADS-PR-834",
+      "pr_number": 834,
+      "head_sha": "9662f4bcecd5b26cc9cbafdc15cb69f9b5a5297d",
+      "thread_count": 12,
+      "resolved_count": 12,
+      "unresolved_count": 0,
+      "threads": [
+        {
+          "id": "PRRT_kwDOSDmQP863MPcM",
+          "is_resolved": true,
+          "path": ".ci/check_defect_knowledge.py",
+          "line": 110,
+          "outdated": false,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-14T17:46:28Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863MPcO",
+          "is_resolved": true,
+          "path": ".ci/check_defect_knowledge.py",
+          "line": 286,
+          "outdated": false,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-14T17:46:33Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863MPcV",
+          "is_resolved": true,
+          "path": ".ci/check_defect_knowledge.py",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-14T17:46:37Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863MPcg",
+          "is_resolved": true,
+          "path": ".ci/check_defect_knowledge.py",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-14T17:48:25Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863MPco",
+          "is_resolved": true,
+          "path": ".ci/check_defect_knowledge.py",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-14T17:47:31Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863MPcx",
+          "is_resolved": true,
+          "path": ".ci/defect_knowledge_intake.py",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-14T17:48:33Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863MPc3",
+          "is_resolved": true,
+          "path": ".github/workflows/defect-knowledge-intake.yml",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-14T17:48:27Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863MPc9",
+          "is_resolved": true,
+          "path": "docs/agent-skill.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-14T17:47:02Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863MPdB",
+          "is_resolved": true,
+          "path": "docs/governance/defect-knowledge/change-protocol.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-14T17:47:06Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863MPdE",
+          "is_resolved": true,
+          "path": "docs/governance/defect-knowledge/enforcement-map.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 3,
+          "last_comment_at": "2026-11-14T17:49:00Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863MPdK",
+          "is_resolved": true,
+          "path": "docs/governance/defect-knowledge/rules/async-events-and-reconciliation.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-14T17:47:15Z"
+        },
+        {
+          "id": "PRRT_kwDOSDmQP863MPd9",
+          "is_resolved": true,
+          "path": "docs/governance/defect-knowledge/rules/signal-triage-and-evidence.md",
+          "line": null,
+          "outdated": true,
+          "comment_count": 2,
+          "last_comment_at": "2026-11-14T17:47:20Z"
+        }
+      ]
     }
   ],
   "anomalies": [
     "Thread state is separate from review submissions and Check Runs; resolved does not mean approved.",
     "No review thread is changed by this capture."
   ],
-  "assessment": "Read-only review-thread inventory partial capture: 10/31 PR heads. Not merge approval."
+  "assessment": "Read-only review-thread inventory partial capture: 20/31 PR heads. Not merge approval."
 }
