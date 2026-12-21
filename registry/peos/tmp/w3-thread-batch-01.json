@@ -1,0 +1,4160 @@
+[
+  {
+    "pr_number": 787,
+    "head_sha": "bd606d8f88732ab9f215708c824d56d72679be6b",
+    "total_threads": 5,
+    "resolved_threads": 5,
+    "unresolved_threads": []
+  },
+  {
+    "pr_number": 806,
+    "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+    "total_threads": 216,
+    "resolved_threads": 70,
+    "unresolved_threads": [
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yZpvH",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/AccountLifecycleDataFetcher.java",
+        "line": 17,
+        "original_line": 17,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yZpvI",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/AccountLifecycleDataFetcher.java",
+        "line": 232,
+        "original_line": 182,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yZpvJ",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/AgentOneGraphQlMappers.java",
+        "line": null,
+        "original_line": 138,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yZpvL",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CheckoutDataFetcher.java",
+        "line": 5,
+        "original_line": 5,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yZpvN",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CmsNavigationDataFetcher.java",
+        "line": 673,
+        "original_line": 529,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yZpvO",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CmsPageDataFetcher.java",
+        "line": 683,
+        "original_line": 512,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yZpvQ",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/PerCallerRateLimitGuard.java",
+        "line": null,
+        "original_line": 153,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yZpvR",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/ProductVariantGraphQlMapper.java",
+        "line": 5,
+        "original_line": 5,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yZpvU",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/SaleorMutationErrors.java",
+        "line": null,
+        "original_line": 64,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yZpvV",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/TokenDataFetcher.java",
+        "line": null,
+        "original_line": 84,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yZpvW",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/TokenDataFetcher.java",
+        "line": null,
+        "original_line": 157,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yZpvZ",
+        "path": "marketplace-app/src/main/resources/graphql/agent-3-orders-events.graphqls",
+        "line": 127,
+        "original_line": 117,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yaycS",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/AccountLifecycleDataFetcher.java",
+        "line": null,
+        "original_line": 64,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yayca",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CheckoutGraphQlMapper.java",
+        "line": null,
+        "original_line": 63,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yaycb",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CmsNavigationDataFetcher.java",
+        "line": null,
+        "original_line": 716,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yaycj",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CmsPageDataFetcher.java",
+        "line": 488,
+        "original_line": 426,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yaycl",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/MarketplaceGraphQlContext.java",
+        "line": 75,
+        "original_line": 63,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86ybg_A",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CheckoutDataFetcher.java",
+        "line": 669,
+        "original_line": 424,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86ycH7t",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/PerCallerRateLimitGuard.java",
+        "line": 302,
+        "original_line": 142,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86ycH7z",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/PerCallerRateLimitGuard.java",
+        "line": null,
+        "original_line": 338,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yeaa4",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/AttributeDataFetcher.java",
+        "line": 16,
+        "original_line": 16,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yeaa8",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CheckoutDataFetcher.java",
+        "line": null,
+        "original_line": 167,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yeaa-",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CmsPageGraphQlMapper.java",
+        "line": 5,
+        "original_line": 5,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yeabA",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/OrderMutationDataFetcher.java",
+        "line": null,
+        "original_line": 76,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yeabC",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/SaleorMutationErrors.java",
+        "line": null,
+        "original_line": 130,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yeabF",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/UserManagementDataFetcher.java",
+        "line": null,
+        "original_line": 305,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yeabL",
+        "path": "marketplace-app/src/main/resources/graphql/agent-2-catalog-pricing.graphqls",
+        "line": 1956,
+        "original_line": 1897,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86ye-gs",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/ProductMutationDataFetcher.java",
+        "line": null,
+        "original_line": 219,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86ye-gw",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/ProductVariantMutationDataFetcher.java",
+        "line": 345,
+        "original_line": 317,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86ye-g1",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/SaleorMutationErrors.java",
+        "line": 168,
+        "original_line": 113,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86ye-g9",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/UserManagementDataFetcher.java",
+        "line": null,
+        "original_line": 135,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86ye-hF",
+        "path": "marketplace-app/src/main/resources/graphql/agent-2-catalog-pricing.graphqls",
+        "line": 1948,
+        "original_line": 1889,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yfuFF",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/SaleorMutationErrors.java",
+        "line": 218,
+        "original_line": 154,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yfuFK",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/UserManagementDataFetcher.java",
+        "line": null,
+        "original_line": 171,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yfuFP",
+        "path": "marketplace-app/src/main/resources/graphql/agent-2-catalog-pricing.graphqls",
+        "line": 348,
+        "original_line": 340,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yg5LS",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CheckoutDataFetcher.java",
+        "line": null,
+        "original_line": 495,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yg5LW",
+        "path": "marketplace-app/src/main/resources/graphql/agent-1-identity-cms.graphqls",
+        "line": 250,
+        "original_line": 250,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zBPKl",
+        "path": "docs/agent-handoffs/agent-1-roots.csv",
+        "line": null,
+        "original_line": 67,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zBPKs",
+        "path": "docs/governance/plans/saleor-contract-divergences.csv",
+        "line": null,
+        "original_line": 27,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zBPKu",
+        "path": "docs/governance/plans/saleor-contract-divergences.csv",
+        "line": null,
+        "original_line": 56,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zBPKy",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/AddressDataFetcher.java",
+        "line": 16,
+        "original_line": 16,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zBPK5",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CheckoutDataFetcher.java",
+        "line": null,
+        "original_line": 238,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zBPLQ",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/UserManagementDataFetcher.java",
+        "line": 214,
+        "original_line": 185,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zBPLY",
+        "path": "marketplace-app/src/main/resources/application-prod.yml",
+        "line": null,
+        "original_line": 146,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zErUH",
+        "path": ".coderabbit.yaml",
+        "line": null,
+        "original_line": 25,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zErUe",
+        "path": "docs/governance/plans/saleor-contract-divergences.csv",
+        "line": null,
+        "original_line": 21,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zErUj",
+        "path": "docs/governance/plans/saleor-contract-divergences.csv",
+        "line": null,
+        "original_line": 24,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zErUq",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CategoryMutationDataFetcher.java",
+        "line": 16,
+        "original_line": 16,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zErUz",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CheckoutDataFetcher.java",
+        "line": 466,
+        "original_line": 310,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zErVI",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/ProductGraphQlMapper.java",
+        "line": 5,
+        "original_line": 5,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zErVX",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/UuidScalar.java",
+        "line": 29,
+        "original_line": 29,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zH85m",
+        "path": "docs/agent-handoffs/agent-1-roots.csv",
+        "line": null,
+        "original_line": 67,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zH851",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CheckoutDataFetcher.java",
+        "line": null,
+        "original_line": 330,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zH86B",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/PreLoginGraphQlGate.java",
+        "line": null,
+        "original_line": 97,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zH86J",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/TokenDataFetcher.java",
+        "line": null,
+        "original_line": 30,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86znWs3",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/AttributeMutationDataFetcher.java",
+        "line": null,
+        "original_line": 312,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86znWtw",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/ProductDataFetcher.java",
+        "line": null,
+        "original_line": 296,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86znWuH",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/VoucherDataFetcher.java",
+        "line": 164,
+        "original_line": 157,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86znYah",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/AccountLifecycleDataFetcher.java",
+        "line": 360,
+        "original_line": 285,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86znYav",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/AgentOneGraphQlMappers.java",
+        "line": 109,
+        "original_line": 102,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86znYa7",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CmsPageDataFetcher.java",
+        "line": 375,
+        "original_line": 364,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86znYbG",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CmsPageDataFetcher.java",
+        "line": 676,
+        "original_line": 638,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86znYbQ",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CollectionDataFetcher.java",
+        "line": 338,
+        "original_line": 324,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86znYbh",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/PermissionGroupDataFetcher.java",
+        "line": 145,
+        "original_line": 139,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86znYbw",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/PreLoginGraphQlGate.java",
+        "line": 205,
+        "original_line": 173,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86znYb3",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/ProductMediaMutationDataFetcher.java",
+        "line": 113,
+        "original_line": 100,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86znYcC",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/UserManagementDataFetcher.java",
+        "line": 90,
+        "original_line": 89,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86znYcP",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/VoucherMutationDataFetcher.java",
+        "line": 245,
+        "original_line": 225,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86znaPl",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CheckoutDataFetcher.java",
+        "line": 180,
+        "original_line": 159,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86znaP0",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CheckoutDataFetcher.java",
+        "line": 202,
+        "original_line": 181,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86znaQb",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CmsNavigationDataFetcher.java",
+        "line": null,
+        "original_line": 596,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86znaQt",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/OrderDataFetcher.java",
+        "line": 154,
+        "original_line": 148,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86znaRI",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/PerCallerRateLimitGuard.java",
+        "line": 710,
+        "original_line": 399,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86znaRT",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/PerCallerRateLimitGuard.java",
+        "line": 962,
+        "original_line": 573,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86znaRY",
+        "path": "marketplace-app/src/main/resources/application.yml",
+        "line": 701,
+        "original_line": 701,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zpWOZ",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/PlatformTokenGrantService.java",
+        "line": null,
+        "original_line": 386,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zpWPG",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/PreLoginGraphQlGate.java",
+        "line": 205,
+        "original_line": 173,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zpYTA",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/AccountLifecycleDataFetcher.java",
+        "line": 307,
+        "original_line": 259,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zpYTw",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/AddressDataFetcher.java",
+        "line": 91,
+        "original_line": 68,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zpYUG",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/AgentOneGraphQlMappers.java",
+        "line": 106,
+        "original_line": 99,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zpYUN",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CmsNavigationDataFetcher.java",
+        "line": 424,
+        "original_line": 375,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zpYUU",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CmsPageDataFetcher.java",
+        "line": 372,
+        "original_line": 361,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zpYUg",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CollectionDataFetcher.java",
+        "line": 334,
+        "original_line": 320,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zpYUn",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CustomerDataFetcher.java",
+        "line": 160,
+        "original_line": 145,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zpYUx",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CustomerTypeDataFetcher.java",
+        "line": null,
+        "original_line": 265,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zpYU4",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/UserManagementDataFetcher.java",
+        "line": 85,
+        "original_line": 85,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zpYU_",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/UserManagementDataFetcher.java",
+        "line": 151,
+        "original_line": 147,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zpYVI",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/VoucherMutationDataFetcher.java",
+        "line": 142,
+        "original_line": 130,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zpYVU",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/VoucherWireMoneyConverter.java",
+        "line": 126,
+        "original_line": 126,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zpaYa",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/AttributeMutationDataFetcher.java",
+        "line": null,
+        "original_line": 313,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zpaYr",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/ProductVariantMutationDataFetcher.java",
+        "line": 211,
+        "original_line": 207,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zpaY-",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/VoucherDataFetcher.java",
+        "line": 164,
+        "original_line": 157,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NVfx",
+        "path": "docs/governance/plans/adversarial-review-fixes-plan.md",
+        "line": null,
+        "original_line": 358,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NVgH",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CollectionDataFetcher.java",
+        "line": null,
+        "original_line": 329,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NVgO",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CollectionDataFetcher.java",
+        "line": null,
+        "original_line": 330,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NVgW",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/ProductMediaMutationDataFetcher.java",
+        "line": null,
+        "original_line": 98,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NVgl",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/PromotionDataFetcher.java",
+        "line": 143,
+        "original_line": 138,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NXJ3",
+        "path": "docs/governance/plans/saleor-source-pins.json",
+        "line": 6,
+        "original_line": 6,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NXKF",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/AccountLifecycleDataFetcher.java",
+        "line": null,
+        "original_line": 81,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NXKv",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/AccountLifecycleDataFetcher.java",
+        "line": 312,
+        "original_line": 264,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NXLB",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/AgentOneGraphQlMappers.java",
+        "line": null,
+        "original_line": 100,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NXLQ",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CmsNavigationDataFetcher.java",
+        "line": null,
+        "original_line": 377,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NXLW",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CmsNavigationDataFetcher.java",
+        "line": null,
+        "original_line": 593,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NXLu",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/MarketplaceGraphQlContext.java",
+        "line": 87,
+        "original_line": 87,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NXL7",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/PermissionGroupDataFetcher.java",
+        "line": 141,
+        "original_line": 135,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NXMF",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/PlatformTokenGrantService.java",
+        "line": null,
+        "original_line": 246,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NXMR",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/PlatformTokenGrantService.java",
+        "line": null,
+        "original_line": 505,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NXMa",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/PreLoginGraphQlGate.java",
+        "line": null,
+        "original_line": 164,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NXMj",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/RefreshTokenRotationStore.java",
+        "line": null,
+        "original_line": 36,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NXNK",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/UserManagementDataFetcher.java",
+        "line": 351,
+        "original_line": 339,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NXNU",
+        "path": "marketplace-app/src/main/resources/db/migration/V299__consumed_refresh_tokens.sql",
+        "line": 15,
+        "original_line": 15,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NZGL",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/AttributeDataFetcher.java",
+        "line": 170,
+        "original_line": 164,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NZGZ",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/AttributeMutationDataFetcher.java",
+        "line": null,
+        "original_line": 312,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NZGy",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/PerCallerRateLimitGuard.java",
+        "line": null,
+        "original_line": 199,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NZHO",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/ProductTypeDataLoader.java",
+        "line": 60,
+        "original_line": 60,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860NZHU",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/TokenDataFetcher.java",
+        "line": null,
+        "original_line": 237,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860lYtB",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CmsNavigationDataFetcher.java",
+        "line": 272,
+        "original_line": 250,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860lYtP",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CmsNavigationDataFetcher.java",
+        "line": 593,
+        "original_line": 547,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860lYtZ",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CmsPageDataFetcher.java",
+        "line": 244,
+        "original_line": 233,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860lYtt",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/PerCallerRateLimitGuard.java",
+        "line": 822,
+        "original_line": 566,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860lYt5",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/PlatformTokenGrantService.java",
+        "line": 414,
+        "original_line": 354,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860lYt-",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/PreLoginGraphQlGate.java",
+        "line": 255,
+        "original_line": 224,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860lax4",
+        "path": "docs/governance/plans/saleor-contract-divergences.csv",
+        "line": null,
+        "original_line": 60,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860layB",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/AccountLifecycleDataFetcher.java",
+        "line": null,
+        "original_line": 236,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860layJ",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/AddressDataFetcher.java",
+        "line": 237,
+        "original_line": 237,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860layQ",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CustomerDataFetcher.java",
+        "line": 165,
+        "original_line": 157,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860layc",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CustomerTypeDataFetcher.java",
+        "line": 325,
+        "original_line": 311,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860lay2",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/SaleorPermissionCatalog.java",
+        "line": 70,
+        "original_line": 70,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861DcV2",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/JdbcRefreshTokenRotationStore.java",
+        "line": null,
+        "original_line": 134,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861DcV-",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/PlatformTokenGrantService.java",
+        "line": 259,
+        "original_line": 265,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861DcWL",
+        "path": "marketplace-app/src/main/resources/application.yml",
+        "line": 1286,
+        "original_line": 1286,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861Dc0U",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CmsPageDataFetcher.java",
+        "line": 673,
+        "original_line": 662,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861LcJy",
+        "path": "marketplace-app/src/main/resources/graphql/agent-3-orders-events.graphqls",
+        "line": 134,
+        "original_line": 134,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861TGap",
+        "path": "marketplace-app/src/main/resources/db/migration/V303__orders_cancel_author.sql",
+        "line": 1,
+        "original_line": 1,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861TzmZ",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/PlatformTokenGrantService.java",
+        "line": 367,
+        "original_line": 367,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861vDPA",
+        "path": "docs/agent-handoffs/agent-3-roots.csv",
+        "line": 6,
+        "original_line": 6,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861vDPK",
+        "path": "docs/governance/plans/saleor-contract-divergences.csv",
+        "line": 37,
+        "original_line": 37,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861vDPT",
+        "path": "docs/METHODOLOGY.md",
+        "line": 74,
+        "original_line": 74,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861vDPY",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CmsNavigationDataFetcher.java",
+        "line": 958,
+        "original_line": 958,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861vDPj",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CmsPageDataFetcher.java",
+        "line": 319,
+        "original_line": 319,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861vDPp",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CmsPageDataFetcher.java",
+        "line": 404,
+        "original_line": 404,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861vDPw",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/CmsPageDataFetcher.java",
+        "line": 773,
+        "original_line": 773,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861vDP3",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/TokenDataFetcher.java",
+        "line": 46,
+        "original_line": 46,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861vDP9",
+        "path": "marketplace-app/src/main/java/com/marketplace/app/graphql/TranslationMutationDataFetcher.java",
+        "line": 234,
+        "original_line": 234,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866UQ4g",
+        "path": "marketplace-app/src/main/resources/db/migration/V305__oauth2_authorization_token_lookup_indexes.sql",
+        "line": 27,
+        "original_line": 27,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866iYz6",
+        "path": "Dockerfile",
+        "line": 231,
+        "original_line": 231,
+        "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+        "is_outdated": false,
+        "comment_count": 1
+      }
+    ]
+  },
+  {
+    "pr_number": 807,
+    "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+    "total_threads": 51,
+    "resolved_threads": 9,
+    "unresolved_threads": [
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yr8aR",
+        "path": "marketplace-app/src/test/java/com/marketplace/app/graphql/AccountAnonymousBudgetOrderingIntegrationTest.java",
+        "line": 179,
+        "original_line": 154,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yr8aq",
+        "path": "marketplace-app/src/test/java/com/marketplace/app/graphql/AgentOneMutationDgsTest.java",
+        "line": 12,
+        "original_line": 12,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yr8ax",
+        "path": "marketplace-app/src/test/java/com/marketplace/app/graphql/AttributeDataFetcherDgsTest.java",
+        "line": 27,
+        "original_line": 27,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yr8a3",
+        "path": "marketplace-app/src/test/java/com/marketplace/app/graphql/AttributeGraphQlIntegrationTest.java",
+        "line": null,
+        "original_line": 984,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yr8a8",
+        "path": "marketplace-app/src/test/java/com/marketplace/app/graphql/PlatformTokenGrantServiceTest.java",
+        "line": 196,
+        "original_line": 149,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yr8bC",
+        "path": "marketplace-app/src/test/java/com/marketplace/app/graphql/ProductVariantGraphQlIntegrationTest.java",
+        "line": 961,
+        "original_line": 961,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yr8cB",
+        "path": "marketplace-app/src/test/java/com/marketplace/app/graphql/ServiceDataFetcherTest.java",
+        "line": 62,
+        "original_line": 62,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86y5CTe",
+        "path": "marketplace-app/src/test/resources/migration-checksums.properties",
+        "line": null,
+        "original_line": 216,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86y6VW0",
+        "path": "marketplace-app/src/test/java/com/marketplace/app/graphql/ProductMediaMutationDataFetcherDgsTest.java",
+        "line": 559,
+        "original_line": 493,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86y7Yqg",
+        "path": "marketplace-app/src/test/java/com/marketplace/app/graphql/CollectionGraphQlIntegrationTest.java",
+        "line": 766,
+        "original_line": 666,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86y7Yqo",
+        "path": "marketplace-app/src/test/java/com/marketplace/config/PlatformGovernanceFilesTest.java",
+        "line": 906,
+        "original_line": 906,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86y7Yqr",
+        "path": "marketplace-app/src/test/java/com/marketplace/config/PlatformGovernanceFilesTest.java",
+        "line": 1105,
+        "original_line": 1105,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86y7Yqv",
+        "path": "marketplace-app/src/test/java/com/marketplace/config/PlatformGovernanceFilesTest.java",
+        "line": 1134,
+        "original_line": 1134,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zqgVQ",
+        "path": "marketplace-app/src/test/java/com/marketplace/app/graphql/AttributeValueMutationDataFetcherDgsTest.java",
+        "line": 341,
+        "original_line": 337,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zqgVq",
+        "path": "marketplace-app/src/test/java/com/marketplace/app/graphql/CheckoutWriteJourneyIntegrationTest.java",
+        "line": null,
+        "original_line": 299,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zqgV2",
+        "path": "marketplace-app/src/test/java/com/marketplace/app/graphql/KeysetCursorGateTest.java",
+        "line": 50,
+        "original_line": 50,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zqgWF",
+        "path": "marketplace-app/src/test/java/com/marketplace/app/graphql/ProductDataFetcherDgsTest.java",
+        "line": null,
+        "original_line": 406,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86zqgWO",
+        "path": "marketplace-app/src/test/java/com/marketplace/config/GraphQlRootCoverageGuardTest.java",
+        "line": null,
+        "original_line": 63,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860OYNK",
+        "path": "marketplace-app/src/test/java/com/marketplace/media/MediaServiceOwnershipTest.java",
+        "line": 99,
+        "original_line": 99,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861H-cw",
+        "path": "marketplace-app/src/test/java/com/marketplace/app/graphql/GraphQlExceptionResolverTest.java",
+        "line": 111,
+        "original_line": 111,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861H-cy",
+        "path": "marketplace-app/src/test/java/com/marketplace/app/graphql/SaleorPermissionCatalogTest.java",
+        "line": 31,
+        "original_line": 31,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861H-cz",
+        "path": "marketplace-app/src/test/java/com/marketplace/catalog/RequiredAttributeMigrationIntegrationTest.java",
+        "line": 235,
+        "original_line": 235,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861H-c1",
+        "path": "marketplace-app/src/test/java/com/marketplace/config/JavaSerializationFilterTest.java",
+        "line": 116,
+        "original_line": 116,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861H-c2",
+        "path": "marketplace-app/src/test/java/com/marketplace/config/ObservationCoverageFilesTest.java",
+        "line": 153,
+        "original_line": 153,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861H-c4",
+        "path": "marketplace-app/src/test/java/com/marketplace/config/ProductTypeAssignmentSerializationIntegrationTest.java",
+        "line": 189,
+        "original_line": 189,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861H-c8",
+        "path": "marketplace-app/src/test/resources/migration-checksums.properties",
+        "line": null,
+        "original_line": 223,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861H_A6",
+        "path": "marketplace-app/src/test/java/com/marketplace/identity/UserServiceSecurityTest.java",
+        "line": 160,
+        "original_line": 160,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861H_BJ",
+        "path": "marketplace-platform-infra/src/main/java/com/marketplace/shared/security/DisabledAccountRefusingAuthorizationService.java",
+        "line": 56,
+        "original_line": 56,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861MO82",
+        "path": "marketplace-app/src/test/java/com/marketplace/app/graphql/AttributeMutationDataFetcherDgsTest.java",
+        "line": 10,
+        "original_line": 10,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861MO9B",
+        "path": "marketplace-app/src/test/java/com/marketplace/config/GraphQlRootCoverageGuardTest.java",
+        "line": 113,
+        "original_line": 113,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861MO9H",
+        "path": "marketplace-app/src/test/java/com/marketplace/config/ProductTypeAssignmentSerializationIntegrationTest.java",
+        "line": 162,
+        "original_line": 162,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861MO9P",
+        "path": "marketplace-app/src/test/java/com/marketplace/config/RateLimiterDeclarationGuardTest.java",
+        "line": 102,
+        "original_line": 102,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861MO9W",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/EmailVerificationService.java",
+        "line": null,
+        "original_line": 202,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861MQj8",
+        "path": "marketplace-app/src/test/java/com/marketplace/app/graphql/GraphQlExceptionResolverTest.java",
+        "line": 272,
+        "original_line": 272,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861MQkm",
+        "path": "marketplace-platform-infra/src/main/java/com/marketplace/shared/security/DisabledAccountRefusingAuthorizationService.java",
+        "line": 64,
+        "original_line": 64,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861QT1Q",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/EmailVerificationService.java",
+        "line": null,
+        "original_line": 213,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861Rk_a",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/EmailVerificationService.java",
+        "line": 199,
+        "original_line": 199,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861Rk_t",
+        "path": "marketplace-platform-infra/src/main/java/com/marketplace/shared/email/EmailService.java",
+        "line": null,
+        "original_line": 156,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866m00V",
+        "path": "marketplace-app/src/test/java/com/marketplace/app/graphql/PlatformTokenGrantServiceTest.java",
+        "line": null,
+        "original_line": 791,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866m00X",
+        "path": "marketplace-app/src/test/java/com/marketplace/app/graphql/PlatformTokenGrantServiceTest.java",
+        "line": null,
+        "original_line": 831,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866m00a",
+        "path": "marketplace-app/src/test/java/com/marketplace/config/PlatformGovernanceFilesTest.java",
+        "line": null,
+        "original_line": 1268,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866nbIO",
+        "path": "marketplace-app/src/test/java/com/marketplace/catalog/CollectionMembershipPositionRaceIntegrationTest.java",
+        "line": null,
+        "original_line": 254,
+        "head_sha": "a38839a9be4c6f98c6a8dbe970357ba419a4e858",
+        "is_outdated": true,
+        "comment_count": 1
+      }
+    ]
+  },
+  {
+    "pr_number": 808,
+    "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+    "total_threads": 183,
+    "resolved_threads": 110,
+    "unresolved_threads": [
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yoGBW",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/AttributeWriteService.java",
+        "line": 739,
+        "original_line": 356,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yoGBp",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/CatalogAttributeOption.java",
+        "line": 66,
+        "original_line": 63,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yoGCg",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductReadService.java",
+        "line": 113,
+        "original_line": 104,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86yoGDh",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductTypeWriteService.java",
+        "line": 286,
+        "original_line": 214,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z7xQr",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/AttributeValueWriteService.java",
+        "line": 350,
+        "original_line": 221,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z7xQ5",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductTypeAttributeWriteService.java",
+        "line": null,
+        "original_line": 87,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z7xRQ",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductVariantWriteService.java",
+        "line": 585,
+        "original_line": 314,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860JX4x",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/AttributeWriteService.java",
+        "line": 409,
+        "original_line": 304,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860JX5E",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/CollectionReadService.java",
+        "line": 8,
+        "original_line": 8,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860JX5U",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/CollectionReadService.java",
+        "line": 308,
+        "original_line": 294,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860JX6Y",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductTypeAttributeWriteService.java",
+        "line": null,
+        "original_line": 348,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860JX7F",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/spi/CategoryWriteSpi.java",
+        "line": null,
+        "original_line": 39,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860PyYZ",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/spi/CategoryWriteSpi.java",
+        "line": null,
+        "original_line": 69,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860mg_9",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/AttributeValueWriteService.java",
+        "line": null,
+        "original_line": 140,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860mhAI",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/CategoryWriteService.java",
+        "line": 338,
+        "original_line": 269,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860mhAL",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/CollectionWriteService.java",
+        "line": 10,
+        "original_line": 10,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860mhAQ",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/CollectionWriteService.java",
+        "line": 485,
+        "original_line": 339,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860mhAi",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/CollectionWriteService.java",
+        "line": 507,
+        "original_line": 361,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860mhAn",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductRepository.java",
+        "line": 80,
+        "original_line": 67,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860mhA_",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductTypeWriteService.java",
+        "line": 246,
+        "original_line": 212,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860miua",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/AttributeWriteService.java",
+        "line": null,
+        "original_line": 314,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860miuy",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductVariantReadService.java",
+        "line": null,
+        "original_line": 210,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860rppX",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductTypeAttributeAssignmentRepository.java",
+        "line": 33,
+        "original_line": 18,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860s87w",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductVariantWriteService.java",
+        "line": 186,
+        "original_line": 144,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860s871",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductWriteService.java",
+        "line": 578,
+        "original_line": 444,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860s-Wn",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductService.java",
+        "line": 104,
+        "original_line": 104,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860wjp2",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductVariantRepository.java",
+        "line": 276,
+        "original_line": 213,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860xXCL",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/CollectionWriteService.java",
+        "line": null,
+        "original_line": 312,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860xXCc",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductVariantWriteService.java",
+        "line": 226,
+        "original_line": 190,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860xXCj",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/spi/CollectionPage.java",
+        "line": 15,
+        "original_line": 15,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860xXCl",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/TranslationWriteService.java",
+        "line": 260,
+        "original_line": 204,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8600NjA",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductVariantService.java",
+        "line": 112,
+        "original_line": 112,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8603NWY",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductTypeAttributeService.java",
+        "line": 313,
+        "original_line": 276,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8605fwn",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/CollectionWriteService.java",
+        "line": 195,
+        "original_line": 152,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8606yTu",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/AttributeValueWriteService.java",
+        "line": null,
+        "original_line": 152,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8606yT6",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/AttributeWriteService.java",
+        "line": 169,
+        "original_line": 131,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8606yUG",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/CollectionWriteService.java",
+        "line": null,
+        "original_line": 516,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8606yUH",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/spi/CollectionProductsPage.java",
+        "line": 15,
+        "original_line": 15,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8606yUJ",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/TranslationWriteService.java",
+        "line": 20,
+        "original_line": 20,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8606yw2",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductReadService.java",
+        "line": 6,
+        "original_line": 6,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8606yw4",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductService.java",
+        "line": 103,
+        "original_line": 103,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8606yw5",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductService.java",
+        "line": 402,
+        "original_line": 391,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8606yxO",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductVariantAttributeValueRepository.java",
+        "line": 37,
+        "original_line": 26,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8606yxR",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductWriteService.java",
+        "line": 10,
+        "original_line": 10,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8608P51",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/PositionSequences.java",
+        "line": 108,
+        "original_line": 93,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8608P54",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductTypeAttributeWriteService.java",
+        "line": 218,
+        "original_line": 185,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8608QjD",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/CategoryWriteService.java",
+        "line": 70,
+        "original_line": 70,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8608QjL",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductVariantReadService.java",
+        "line": 6,
+        "original_line": 6,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8608QjW",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductVariantWriteService.java",
+        "line": 11,
+        "original_line": 11,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8608uI6",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/AttributeWriteService.java",
+        "line": 330,
+        "original_line": 320,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861BXzq",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductWriteService.java",
+        "line": null,
+        "original_line": 353,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861BXzs",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/TranslationWriteService.java",
+        "line": null,
+        "original_line": 131,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861B-WG",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/AttributeWriteService.java",
+        "line": 501,
+        "original_line": 481,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861B-WM",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/AttributeWriteService.java",
+        "line": 705,
+        "original_line": 686,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861B-WT",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/CollectionWriteService.java",
+        "line": null,
+        "original_line": 600,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861B-WY",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductService.java",
+        "line": null,
+        "original_line": 515,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861B-Wc",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductVariantReadService.java",
+        "line": 301,
+        "original_line": 260,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861B-Wd",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductVariantWriteService.java",
+        "line": 347,
+        "original_line": 314,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861B-Wf",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductWriteService.java",
+        "line": 124,
+        "original_line": 124,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861B-Wh",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductWriteService.java",
+        "line": 465,
+        "original_line": 449,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861CxkT",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductService.java",
+        "line": 328,
+        "original_line": 328,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861CxkW",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductTypeReadService.java",
+        "line": 6,
+        "original_line": 6,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861D3HW",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/AttributeWriteService.java",
+        "line": 625,
+        "original_line": 601,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861D3H9",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/ProductWriteService.java",
+        "line": 371,
+        "original_line": 371,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861D3nR",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/AttributeWriteService.java",
+        "line": 372,
+        "original_line": 372,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861WUTZ",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/CatalogAttributeService.java",
+        "line": 129,
+        "original_line": 129,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861WUTj",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/CollectionWriteService.java",
+        "line": 650,
+        "original_line": 650,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861WUTr",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/CollectionWriteService.java",
+        "line": 716,
+        "original_line": 716,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8662Evh",
+        "path": "marketplace-notifications/src/test/java/com/marketplace/notifications/NotificationServiceTest.java",
+        "line": 1115,
+        "original_line": 1115,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8662Evm",
+        "path": "marketplace-orders/src/main/java/com/marketplace/orders/Order.java",
+        "line": 246,
+        "original_line": 246,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8662Evr",
+        "path": "marketplace-orders/src/main/java/com/marketplace/orders/spi/OrdersContentPurgeAdapter.java",
+        "line": 155,
+        "original_line": 115,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8662Evy",
+        "path": "marketplace-orders/src/main/java/com/marketplace/orders/spi/OrdersContentPurgeAdapter.java",
+        "line": 167,
+        "original_line": 127,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8662Ev8",
+        "path": "marketplace-shared/src/main/java/com/marketplace/shared/api/CommercialPricingPort.java",
+        "line": 88,
+        "original_line": 88,
+        "head_sha": "071288174661b6e3b5a9d0d5bbcd91a62c454591",
+        "is_outdated": false,
+        "comment_count": 1
+      }
+    ]
+  },
+  {
+    "pr_number": 809,
+    "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+    "total_threads": 41,
+    "resolved_threads": 0,
+    "unresolved_threads": [
+      {
+        "thread_id": "PRRT_kwDOSDmQP860IBIZ",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/spi/CollectionReadSpi.java",
+        "line": 74,
+        "original_line": 74,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860IBIj",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/spi/CollectionWriteSpi.java",
+        "line": 58,
+        "original_line": 58,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860IBIt",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/spi/ProductMutationResult.java",
+        "line": 41,
+        "original_line": 30,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860IBJF",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/spi/ProductTypeAttributeWriteSpi.java",
+        "line": 103,
+        "original_line": 103,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860IBJP",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/spi/ProductVariantWriteSpi.java",
+        "line": null,
+        "original_line": 59,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860IBJY",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/spi/TranslationBulkOutcome.java",
+        "line": 29,
+        "original_line": 29,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860IBJb",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/spi/TranslationWriteSpi.java",
+        "line": 46,
+        "original_line": 46,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860IBJg",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/ProductTypeAttributeWriteServiceTest.java",
+        "line": null,
+        "original_line": 242,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860IBJn",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/ProductWriteServiceTest.java",
+        "line": 171,
+        "original_line": 159,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860IBJz",
+        "path": "marketplace-media/src/main/java/com/marketplace/media/MediaProperties.java",
+        "line": 83,
+        "original_line": 83,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860IBJ8",
+        "path": "marketplace-media/src/main/java/com/marketplace/media/ProductMediaWriteService.java",
+        "line": 218,
+        "original_line": 218,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860IDGP",
+        "path": ".github/workflows/ci.yml",
+        "line": 650,
+        "original_line": 645,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860IDGd",
+        "path": ".github/workflows/ci.yml",
+        "line": 658,
+        "original_line": 653,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860IDGm",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/ProductReadServiceTest.java",
+        "line": 58,
+        "original_line": 58,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860IDGx",
+        "path": "marketplace-media/src/main/java/com/marketplace/media/MediaProperties.java",
+        "line": 81,
+        "original_line": 81,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860IDG_",
+        "path": "marketplace-media/src/main/java/com/marketplace/media/MediaService.java",
+        "line": null,
+        "original_line": 226,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860RUCV",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/ProductWriteServiceTest.java",
+        "line": null,
+        "original_line": 492,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860RUCh",
+        "path": "marketplace-orders/src/test/java/com/marketplace/orders/OrdersDeliveryPortTest.java",
+        "line": 59,
+        "original_line": 59,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861PAI6",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/spi/ProductMutationResult.java",
+        "line": 16,
+        "original_line": 16,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861PAJA",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/spi/ProductVariantWriteSpi.java",
+        "line": 135,
+        "original_line": 135,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861PAJF",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/ProductReadServiceTest.java",
+        "line": 58,
+        "original_line": 58,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861PAJH",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/ProductServiceTest.java",
+        "line": 125,
+        "original_line": 125,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861PAJO",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/ProductVariantReadServiceTest.java",
+        "line": 74,
+        "original_line": 74,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861PAJU",
+        "path": "marketplace-media/src/main/java/com/marketplace/media/PendingUploadCleanupJob.java",
+        "line": 84,
+        "original_line": 84,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861PAJa",
+        "path": "marketplace-media/src/main/java/com/marketplace/media/PendingUploadCleanupJob.java",
+        "line": 93,
+        "original_line": 93,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861PAJd",
+        "path": "marketplace-media/src/main/java/com/marketplace/media/PendingUploadCleanupJob.java",
+        "line": 105,
+        "original_line": 105,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866uBaN",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/AttributeValueWriteServiceTest.java",
+        "line": null,
+        "original_line": 652,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866uBab",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/AttributeWriteServiceTest.java",
+        "line": null,
+        "original_line": 431,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866uBa0",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/AttributeWriteServiceTest.java",
+        "line": null,
+        "original_line": 797,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866uBa4",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/CollectionReadServiceTest.java",
+        "line": 401,
+        "original_line": 401,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866uBbA",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/CollectionReadServiceTest.java",
+        "line": 519,
+        "original_line": 503,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866uBbE",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/CollectionWriteServiceTest.java",
+        "line": null,
+        "original_line": 776,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866uBbJ",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/CollectionWriteServiceTest.java",
+        "line": 847,
+        "original_line": 834,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866uBbN",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/ProductTypeAttributeWriteServiceTest.java",
+        "line": null,
+        "original_line": 609,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866uBbZ",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/ProductVariantWriteServiceTest.java",
+        "line": null,
+        "original_line": 925,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866uBbe",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/ProductVariantWriteServiceTest.java",
+        "line": 1267,
+        "original_line": 1191,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866uBbl",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/TranslationWriteServiceTest.java",
+        "line": null,
+        "original_line": 78,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866uBbp",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/TranslationWriteServiceTest.java",
+        "line": 496,
+        "original_line": 490,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866uBbt",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/TranslationWriteServiceTest.java",
+        "line": null,
+        "original_line": 592,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866uBbz",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/TranslationWriteServiceTest.java",
+        "line": null,
+        "original_line": 663,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866uBb7",
+        "path": "marketplace-catalog/src/test/java/com/marketplace/catalog/TranslationWriteServiceTest.java",
+        "line": 703,
+        "original_line": 665,
+        "head_sha": "aa5c8ad38aec1d92172c0824e6487a54a94468fb",
+        "is_outdated": false,
+        "comment_count": 1
+      }
+    ]
+  },
+  {
+    "pr_number": 810,
+    "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+    "total_threads": 128,
+    "resolved_threads": 23,
+    "unresolved_threads": [
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TI_m",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/CustomerTypeService.java",
+        "line": null,
+        "original_line": 98,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TI_r",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/CustomerTypeService.java",
+        "line": 389,
+        "original_line": 329,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TI_z",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/UserRepository.java",
+        "line": 139,
+        "original_line": 88,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TKa7",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsMenuRepository.java",
+        "line": null,
+        "original_line": 18,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TKbH",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsNavigationAdminService.java",
+        "line": 134,
+        "original_line": 114,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TKbX",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsNavigationAdminService.java",
+        "line": 245,
+        "original_line": 201,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TKbh",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsNavigationAdminService.java",
+        "line": null,
+        "original_line": 222,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TKbl",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsNavigationAdminService.java",
+        "line": null,
+        "original_line": 241,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TKbs",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsNavigationAdminService.java",
+        "line": 359,
+        "original_line": 262,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TKbz",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsNavigationAdminService.java",
+        "line": 408,
+        "original_line": 285,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TKcQ",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/CustomerTypeService.java",
+        "line": null,
+        "original_line": 229,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TKch",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/CustomerTypeService.java",
+        "line": 294,
+        "original_line": 256,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TKcq",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/CustomerTypeService.java",
+        "line": 434,
+        "original_line": 357,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TKcz",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/UserAccountAdminService.java",
+        "line": null,
+        "original_line": 238,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TKc-",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/UserAccountAdminService.java",
+        "line": null,
+        "original_line": 309,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TMiM",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/AccountAddress.java",
+        "line": 36,
+        "original_line": 36,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TMiY",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/AccountAddressService.java",
+        "line": null,
+        "original_line": 174,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TMi3",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/StaffNotificationRecipientService.java",
+        "line": 69,
+        "original_line": 61,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TMjD",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/StaffNotificationRecipientService.java",
+        "line": 80,
+        "original_line": 66,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TMjN",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/StaffNotificationRecipientService.java",
+        "line": 93,
+        "original_line": 79,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TMjU",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/UserAccountAdminService.java",
+        "line": 241,
+        "original_line": 207,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TMjd",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/UserAccountAdminService.java",
+        "line": null,
+        "original_line": 375,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TMji",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/UserAccountAdminService.java",
+        "line": null,
+        "original_line": 388,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TMju",
+        "path": "marketplace-pricing/src/main/java/com/marketplace/pricing/VoucherWriteService.java",
+        "line": 260,
+        "original_line": 172,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TMj5",
+        "path": "marketplace-pricing/src/main/java/com/marketplace/pricing/VoucherWriteService.java",
+        "line": null,
+        "original_line": 185,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TMkC",
+        "path": "marketplace-pricing/src/main/java/com/marketplace/pricing/VoucherWriteService.java",
+        "line": null,
+        "original_line": 255,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TMkI",
+        "path": "marketplace-pricing/src/main/java/com/marketplace/pricing/VoucherWriteService.java",
+        "line": 404,
+        "original_line": 273,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TMkL",
+        "path": "marketplace-pricing/src/test/java/com/marketplace/pricing/VoucherWriteServiceTest.java",
+        "line": null,
+        "original_line": 78,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TMkR",
+        "path": "marketplace-shared/src/main/java/com/marketplace/shared/api/CommercialPricingPort.java",
+        "line": null,
+        "original_line": 88,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TOG5",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsPage.java",
+        "line": null,
+        "original_line": 152,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TOHA",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsPageAdminService.java",
+        "line": 76,
+        "original_line": 75,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TOHE",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsPageAdminService.java",
+        "line": 105,
+        "original_line": 95,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TOHN",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsPageAdminService.java",
+        "line": 127,
+        "original_line": 110,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TOHW",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsPageAdminService.java",
+        "line": null,
+        "original_line": 198,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TOHb",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsPageAdminService.java",
+        "line": 484,
+        "original_line": 332,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TOHg",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsPageAdminService.java",
+        "line": 486,
+        "original_line": 334,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TOHm",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsPageAdminService.java",
+        "line": 562,
+        "original_line": 379,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TOHz",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsPageAdminService.java",
+        "line": 831,
+        "original_line": 551,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TOH2",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/spi/CmsPageSpi.java",
+        "line": 105,
+        "original_line": 91,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TOH6",
+        "path": "marketplace-console/src/test/java/com/marketplace/console/CmsPageAdminServiceTest.java",
+        "line": 406,
+        "original_line": 275,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TOH-",
+        "path": "marketplace-pricing/src/main/java/com/marketplace/pricing/DiscountReadService.java",
+        "line": 154,
+        "original_line": 154,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TOII",
+        "path": "marketplace-pricing/src/test/java/com/marketplace/pricing/VoucherWriteServiceTest.java",
+        "line": 503,
+        "original_line": 458,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TOIS",
+        "path": "marketplace-shared/src/main/java/com/marketplace/shared/api/GlobalExceptionHandler.java",
+        "line": null,
+        "original_line": 265,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TPiy",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/AccountEmailChangeService.java",
+        "line": null,
+        "original_line": 135,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TPjT",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/AccountEmailChangeService.java",
+        "line": null,
+        "original_line": 163,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TPjh",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/AccountLifecycleSpiAdapter.java",
+        "line": 64,
+        "original_line": 59,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TPjw",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/AccountLifecycleSpiAdapter.java",
+        "line": 139,
+        "original_line": 79,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TPkE",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/UserService.java",
+        "line": 653,
+        "original_line": 614,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TPkJ",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/UserService.java",
+        "line": 677,
+        "original_line": 633,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TPkR",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/UserService.java",
+        "line": null,
+        "original_line": 1239,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TPkx",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/UserService.java",
+        "line": 1473,
+        "original_line": 1263,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TPlI",
+        "path": "marketplace-notifications/src/test/java/com/marketplace/notifications/NotificationServiceTest.java",
+        "line": null,
+        "original_line": 1113,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860TQ7S",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/AccountEmailChangeService.java",
+        "line": 272,
+        "original_line": 180,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860faEv",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsNavigationAdminService.java",
+        "line": 758,
+        "original_line": 682,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860faEy",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsPage.java",
+        "line": null,
+        "original_line": 161,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860faE9",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsPageAdminService.java",
+        "line": 317,
+        "original_line": 249,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860faFC",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsPageAdminService.java",
+        "line": null,
+        "original_line": 304,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860faFH",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsPageTranslation.java",
+        "line": null,
+        "original_line": 140,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860faFQ",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/CustomerTypeService.java",
+        "line": null,
+        "original_line": 232,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860faFY",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/UserAccountAdminService.java",
+        "line": null,
+        "original_line": 171,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860faFf",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/UserAccountAdminService.java",
+        "line": null,
+        "original_line": 252,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860faFo",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/UserRepository.java",
+        "line": null,
+        "original_line": 115,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860faFx",
+        "path": "marketplace-pricing/src/main/java/com/marketplace/pricing/VoucherWriteService.java",
+        "line": 165,
+        "original_line": 122,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860fbdn",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/AccountLifecycleSpiAdapter.java",
+        "line": null,
+        "original_line": 85,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860fbdw",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/TokenRevocationService.java",
+        "line": 3,
+        "original_line": 3,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860fbd0",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/UserService.java",
+        "line": null,
+        "original_line": 252,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860fbd5",
+        "path": "marketplace-notifications/src/main/java/com/marketplace/notifications/EmailNotificationService.java",
+        "line": null,
+        "original_line": 86,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8609GVp",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/AccountAddressService.java",
+        "line": 114,
+        "original_line": 113,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8609GVt",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/UserAccountAdminService.java",
+        "line": null,
+        "original_line": 115,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8609Gww",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/spi/IdentitySpi.java",
+        "line": 231,
+        "original_line": 231,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8609Gw1",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/spi/IdentitySpi.java",
+        "line": 297,
+        "original_line": 276,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8609Gw5",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/UserService.java",
+        "line": 274,
+        "original_line": 256,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8609GxL",
+        "path": "marketplace-notifications/src/main/java/com/marketplace/notifications/EmailNotificationService.java",
+        "line": null,
+        "original_line": 92,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-5E4",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/CustomerTypeService.java",
+        "line": 78,
+        "original_line": 78,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-5E7",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/CustomerTypeService.java",
+        "line": 126,
+        "original_line": 126,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-5E8",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/UserRepository.java",
+        "line": 47,
+        "original_line": 47,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-5gJ",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsNavigationAdminService.java",
+        "line": 132,
+        "original_line": 132,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-5gM",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsNavigationAdminService.java",
+        "line": 833,
+        "original_line": 833,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-5gS",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsPage.java",
+        "line": 166,
+        "original_line": 166,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-5gW",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsPageAdminService.java",
+        "line": 580,
+        "original_line": 515,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-5gX",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsPageAdminService.java",
+        "line": 839,
+        "original_line": 757,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-5gZ",
+        "path": "marketplace-console/src/test/java/com/marketplace/console/CmsPageAdminServiceTest.java",
+        "line": 541,
+        "original_line": 501,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-5gb",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/UserAccountAdminService.java",
+        "line": 145,
+        "original_line": 145,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-58m",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsNavigationAdminService.java",
+        "line": 90,
+        "original_line": 90,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-58o",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsNavigationAdminService.java",
+        "line": 169,
+        "original_line": 169,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-58s",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsNavigationAdminService.java",
+        "line": 286,
+        "original_line": 286,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-58u",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsNavigationAdminService.java",
+        "line": 423,
+        "original_line": 423,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-58x",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsNavigationAdminService.java",
+        "line": 470,
+        "original_line": 470,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-58z",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/PasswordResetService.java",
+        "line": 278,
+        "original_line": 264,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-580",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/spi/AddressFields.java",
+        "line": 23,
+        "original_line": 23,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-582",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/UserService.java",
+        "line": 351,
+        "original_line": 351,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-584",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/UserService.java",
+        "line": 1640,
+        "original_line": 1609,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-588",
+        "path": "marketplace-pricing/src/main/java/com/marketplace/pricing/DiscountReadService.java",
+        "line": 93,
+        "original_line": 93,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-58-",
+        "path": "marketplace-shared/src/main/java/com/marketplace/shared/api/GlobalExceptionHandler.java",
+        "line": null,
+        "original_line": 265,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-6XY",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsPageAdminService.java",
+        "line": 272,
+        "original_line": 247,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860_l0e",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/AccountEmailChangeService.java",
+        "line": 129,
+        "original_line": 129,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 3
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861TGXv",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/AccountEmailChangeService.java",
+        "line": 222,
+        "original_line": 210,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861TGX0",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/UserAccountAdminService.java",
+        "line": 401,
+        "original_line": 401,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866ytLR",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsPageAdminService.java",
+        "line": null,
+        "original_line": 164,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866ytLd",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsPageAdminService.java",
+        "line": null,
+        "original_line": 167,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866ytLm",
+        "path": "marketplace-console/src/main/java/com/marketplace/console/CmsPageAdminService.java",
+        "line": null,
+        "original_line": 264,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866ytLs",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/AccountEmailChangeService.java",
+        "line": 151,
+        "original_line": 151,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866ytL2",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/AccountEmailChangeService.java",
+        "line": 214,
+        "original_line": 203,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866ytL9",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/AccountEmailChangeService.java",
+        "line": 253,
+        "original_line": 241,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP866ytMF",
+        "path": "marketplace-pricing/src/main/java/com/marketplace/pricing/VoucherWriteService.java",
+        "line": null,
+        "original_line": 103,
+        "head_sha": "de0c7668d5c17f8621154ec218d8d0626c58e611",
+        "is_outdated": true,
+        "comment_count": 1
+      }
+    ]
+  },
+  {
+    "pr_number": 811,
+    "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+    "total_threads": 66,
+    "resolved_threads": 21,
+    "unresolved_threads": [
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z88a1",
+        "path": "marketplace-app/src/test/java/com/marketplace/config/PlatformGovernanceFilesTest.java",
+        "line": null,
+        "original_line": 906,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z88a5",
+        "path": "marketplace-orders/src/main/java/com/marketplace/orders/OrderReadService.java",
+        "line": 109,
+        "original_line": 96,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z88bP",
+        "path": "marketplace-orders/src/main/java/com/marketplace/orders/OrdersService.java",
+        "line": null,
+        "original_line": 1156,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z89dr",
+        "path": ".ci/check-saleor-root-signatures.py",
+        "line": 132,
+        "original_line": 132,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z89d4",
+        "path": ".ci/check-saleor-root-signatures.py",
+        "line": 218,
+        "original_line": 218,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z89eB",
+        "path": ".github/workflows/gate-health.yml",
+        "line": 225,
+        "original_line": 212,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z89eF",
+        "path": ".github/workflows/gate-health.yml",
+        "line": 227,
+        "original_line": 214,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z89eL",
+        "path": ".github/workflows/gate-health.yml",
+        "line": 279,
+        "original_line": 247,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z89eN",
+        "path": ".github/workflows/gate-health.yml",
+        "line": 298,
+        "original_line": 266,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z89eQ",
+        "path": ".github/workflows/gate-health.yml",
+        "line": 329,
+        "original_line": 297,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z89eV",
+        "path": ".github/workflows/gate-health.yml",
+        "line": 335,
+        "original_line": 303,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z89ed",
+        "path": ".github/workflows/gate-health.yml",
+        "line": 347,
+        "original_line": 315,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z89eg",
+        "path": ".github/workflows/gate-health.yml",
+        "line": 345,
+        "original_line": 313,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z89el",
+        "path": ".github/workflows/gate-health.yml",
+        "line": 367,
+        "original_line": 335,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z89ev",
+        "path": ".github/workflows/saleor-backend-compatibility.yml",
+        "line": 154,
+        "original_line": 154,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z89e1",
+        "path": "docs/governance/campaign/A0-EXECUTION-DIRECTIVE-20261028.md",
+        "line": 195,
+        "original_line": 195,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z89e5",
+        "path": "marketplace-app/src/test/java/com/marketplace/config/PlatformGovernanceFilesTest.java",
+        "line": null,
+        "original_line": 1258,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z89e9",
+        "path": "marketplace-orders/src/main/java/com/marketplace/orders/OrdersService.java",
+        "line": 654,
+        "original_line": 578,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86z89fB",
+        "path": "marketplace-orders/src/main/java/com/marketplace/orders/spi/OrdersContentPurgeAdapter.java",
+        "line": null,
+        "original_line": 79,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860T3sN",
+        "path": ".ci/check-saleor-root-signatures.py",
+        "line": 312,
+        "original_line": 312,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860T3sX",
+        "path": ".github/workflows/gate-health.yml",
+        "line": null,
+        "original_line": 69,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860T3so",
+        "path": "docs/agent-handoffs/handoff-a0-d-addr-001.md",
+        "line": null,
+        "original_line": 55,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860T3st",
+        "path": "docs/agent-handoffs/handoff-a0-prelogin-graphql-security.md",
+        "line": null,
+        "original_line": 144,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860T3s9",
+        "path": "docs/governance/campaign/decisions/D-UUID-001.md",
+        "line": null,
+        "original_line": 40,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860T3tB",
+        "path": "docs/governance/campaign/sdl/P1/a1-permission-groups-read.graphqls",
+        "line": 129,
+        "original_line": 129,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860T3tG",
+        "path": "docs/governance/campaign/sdl/P2/b4-a-categories-read.graphqls",
+        "line": null,
+        "original_line": 19,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860T3tL",
+        "path": "docs/governance/campaign/sdl/P2/b4-c-products-read.graphqls",
+        "line": 126,
+        "original_line": 126,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860T3tM",
+        "path": "docs/governance/coderabbit-agent-findings-2026-10-26.md",
+        "line": null,
+        "original_line": 372,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860T3tS",
+        "path": "docs/governance/plans/saleor-dashboard-full-commerce-canonical-plan.md",
+        "line": null,
+        "original_line": 89,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860T3tb",
+        "path": "marketplace-orders/src/main/java/com/marketplace/orders/spi/OrdersContentPurgeAdapter.java",
+        "line": null,
+        "original_line": 99,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860T3tf",
+        "path": "marketplace-orders/src/main/java/com/marketplace/orders/spi/OrdersContentPurgeAdapter.java",
+        "line": null,
+        "original_line": 110,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860eGxm",
+        "path": "docs/agent-handoffs/agent-3-gate-trigger-proposal.md",
+        "line": null,
+        "original_line": 23,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860eGxv",
+        "path": "marketplace-shared/src/main/java/com/marketplace/shared/api/AccountDeletionRequestedEvent.java",
+        "line": 19,
+        "original_line": 19,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860eGyL",
+        "path": "marketplace-shared/src/main/java/com/marketplace/shared/api/EmailChangeRequestedEvent.java",
+        "line": 24,
+        "original_line": 24,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-JlV",
+        "path": ".github/workflows/gate-health.yml",
+        "line": 264,
+        "original_line": 245,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-JlX",
+        "path": ".github/workflows/railway-deploy.yml",
+        "line": 38,
+        "original_line": 38,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-JlY",
+        "path": ".github/workflows/saleor-backend-compatibility.yml",
+        "line": 108,
+        "original_line": 108,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-Jld",
+        "path": "marketplace-orders/src/main/java/com/marketplace/orders/Order.java",
+        "line": null,
+        "original_line": 67,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP860-Jle",
+        "path": "marketplace-orders/src/main/java/com/marketplace/orders/OrdersService.java",
+        "line": 140,
+        "original_line": 119,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861A277",
+        "path": "marketplace-platform-infra/src/main/java/com/marketplace/shared/security/SecurityConfig.java",
+        "line": 475,
+        "original_line": 475,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861A27-",
+        "path": "marketplace-platform-infra/src/main/java/com/marketplace/shared/security/SecurityConfig.java",
+        "line": 633,
+        "original_line": 633,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861A28B",
+        "path": "marketplace-platform-infra/src/main/java/com/marketplace/shared/security/SecurityConfig.java",
+        "line": 904,
+        "original_line": 904,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861TGUh",
+        "path": "marketplace-orders/src/main/java/com/marketplace/orders/spi/OrdersContentPurgeAdapter.java",
+        "line": null,
+        "original_line": 107,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861TGUl",
+        "path": "marketplace-orders/src/main/java/com/marketplace/orders/OrderRepository.java",
+        "line": 59,
+        "original_line": 59,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP861TGUp",
+        "path": "marketplace-orders/src/main/java/com/marketplace/orders/OrdersService.java",
+        "line": 421,
+        "original_line": 352,
+        "head_sha": "2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f",
+        "is_outdated": false,
+        "comment_count": 1
+      }
+    ]
+  },
+  {
+    "pr_number": 816,
+    "head_sha": "9da02b88d2c81a6695f22b70b553ab30e8f1a448",
+    "total_threads": 25,
+    "resolved_threads": 22,
+    "unresolved_threads": [
+      {
+        "thread_id": "PRRT_kwDOSDmQP869MHLz",
+        "path": "docs/governance/adversarial-behavioral-review-2026-11-10.md",
+        "line": null,
+        "original_line": 864,
+        "head_sha": "9da02b88d2c81a6695f22b70b553ab30e8f1a448",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP869MHL2",
+        "path": "docs/governance/adversarial-behavioral-review-2026-11-14-open-prs.md",
+        "line": null,
+        "original_line": 13,
+        "head_sha": "9da02b88d2c81a6695f22b70b553ab30e8f1a448",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP869MHL7",
+        "path": "docs/governance/adversarial-behavioral-review-2026-11-14-open-prs.md",
+        "line": null,
+        "original_line": 131,
+        "head_sha": "9da02b88d2c81a6695f22b70b553ab30e8f1a448",
+        "is_outdated": true,
+        "comment_count": 1
+      }
+    ]
+  }
+]
