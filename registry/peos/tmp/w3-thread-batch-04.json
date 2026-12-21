@@ -1,0 +1,61 @@
+[
+  {
+    "pr_number": 862,
+    "head_sha": "dceff6d6e44d5140d98b20240d3104b7f63027fc",
+    "total_threads": 0,
+    "resolved_threads": 0,
+    "unresolved_threads": []
+  },
+  {
+    "pr_number": 863,
+    "head_sha": "5fa0fefebf6e7264c50be5de2517e5fba096fffd",
+    "total_threads": 0,
+    "resolved_threads": 0,
+    "unresolved_threads": []
+  },
+  {
+    "pr_number": 866,
+    "head_sha": "422e5cf3b8eaedb9b1c23d56570b11c01c946dbf",
+    "total_threads": 0,
+    "resolved_threads": 0,
+    "unresolved_threads": []
+  },
+  {
+    "pr_number": 867,
+    "head_sha": "1d22b61250d785ce40f77fc8fa2b3132fc9208ba",
+    "total_threads": 0,
+    "resolved_threads": 0,
+    "unresolved_threads": []
+  },
+  {
+    "pr_number": 872,
+    "head_sha": "7a32b2f6023d25e0a75f46409ac5746cdf74db80",
+    "total_threads": 0,
+    "resolved_threads": 0,
+    "unresolved_threads": []
+  },
+  {
+    "pr_number": 874,
+    "head_sha": "9c1116abd125ac95af7c10829ba8d7b316ed6454",
+    "total_threads": 0,
+    "resolved_threads": 0,
+    "unresolved_threads": []
+  },
+  {
+    "pr_number": 875,
+    "head_sha": "900ecf96d2e30c6ad603369022e7fe22323d9acb",
+    "total_threads": 5,
+    "resolved_threads": 4,
+    "unresolved_threads": [
+      {
+        "thread_id": "PRRT_kwDOSDmQP87G6XEk",
+        "path": ".ci/check_coderabbit_review_coverage.py",
+        "line": 465,
+        "original_line": 465,
+        "head_sha": "900ecf96d2e30c6ad603369022e7fe22323d9acb",
+        "is_outdated": false,
+        "comment_count": 1
+      }
+    ]
+  }
+]
