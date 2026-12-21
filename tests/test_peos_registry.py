@@ -583,39 +583,64 @@ def test_w3_base_comparison_validator_rejects_mismatched_comparison_url():
 
 
 
-def test_w3_exact_head_check_evidence_is_complete_against_its_historical_queue():
+def test_w3_current_exact_head_check_evidence_covers_current_queue():
     root = Path(__file__).resolve().parents[1]
-    live_queue = json.loads(
+    queue = json.loads(
         (root / "registry/peos/app-java-v3.w3-pr-queue.json").read_text(encoding="utf-8")
-    )
-    archived_queue = json.loads(
-        (
-            root / "registry/peos/history/"
-            "app-java-v3.w3-pr-queue-2026-11-29.json"
-        ).read_text(encoding="utf-8")
     )
     evidence = json.loads(
         (root / "registry/peos/app-java-v3.w3-pr-checks.json").read_text(encoding="utf-8")
     )
+    assert evidence["snapshot_date"] == "2026-12-21"
+    assert evidence["sources"][0]["commit_sha"] == queue["sources"][0]["commit_sha"]
+    assert evidence["open_pr_count"] == queue["open_pr_count"] == 31
+    assert len(evidence["records"]) == 31
+    assert validate_w3_check_evidence(evidence, queue) == []
 
-    assert evidence["snapshot_date"] == "2026-11-29"
-    assert archived_queue["snapshot_date"] == evidence["snapshot_date"]
-    assert archived_queue["sources"][0]["commit_sha"] == evidence["sources"][0]["commit_sha"]
-    assert validate_w3_check_evidence(evidence, archived_queue) == []
-    # Historical checks must not be presented as current evidence for the 2026-12-21 queue.
-    assert validate_w3_check_evidence(evidence, live_queue)
+    summary = {k: 0 for k in ("checks", "reviews", "statuses", "current_reviews", "approvals", "changes", "coderabbit", "coderabbit_coverage")}
+    for item in evidence["records"]:
+        summary["checks"] += len(item["check_runs"])
+        summary["reviews"] += len(item["reviews"])
+        summary["statuses"] += len(item["commit_statuses"])
+        summary["current_reviews"] += item["check_summary"]["current_head_review_count"]
+        summary["approvals"] += item["check_summary"]["current_head_approval_count"]
+        summary["changes"] += item["check_summary"]["current_head_changes_requested_count"]
+        summary["coderabbit"] += item["check_summary"]["current_head_coderabbit_review_count"]
+        summary["coderabbit_coverage"] += item["check_summary"]["current_head_coderabbit_file_declaration_count"]
+    assert summary == {
+        "checks": 1046, "reviews": 688, "statuses": 31,
+        "current_reviews": 6, "approvals": 4, "changes": 0,
+        "coderabbit": 5, "coderabbit_coverage": 0,
+    }
 
     stale = json.loads(json.dumps(evidence))
     stale_record = next(item for item in stale["records"] if item["pr_number"] == 820)
     stale_record["head_sha"] = "0" * 40
-    errors = validate_w3_check_evidence(stale, archived_queue)
+    errors = validate_w3_check_evidence(stale, queue)
     assert any("refs/state/draft do not match" in item for item in errors)
 
     stale = json.loads(json.dumps(evidence))
     status_record = next(item for item in stale["records"] if item["pr_number"] == 820)
     status_record["commit_statuses"][0]["queried_sha"] = "0" * 40
-    errors = validate_w3_check_evidence(stale, archived_queue)
+    errors = validate_w3_check_evidence(stale, queue)
     assert any("commit status" in item and "queried exact head_sha" in item for item in errors)
+
+
+def test_w3_historical_check_evidence_remains_bound_to_its_archived_queue():
+    root = Path(__file__).resolve().parents[1]
+    queue = json.loads(
+        (root / "registry/peos/history/app-java-v3.w3-pr-queue-2026-11-29.json").read_text(encoding="utf-8")
+    )
+    evidence = json.loads(
+        (root / "registry/peos/history/app-java-v3.w3-pr-checks-2026-11-29.json").read_text(encoding="utf-8")
+    )
+    current_queue = json.loads(
+        (root / "registry/peos/app-java-v3.w3-pr-queue.json").read_text(encoding="utf-8")
+    )
+    assert evidence["snapshot_date"] == queue["snapshot_date"] == "2026-11-29"
+    assert queue["sources"][0]["commit_sha"] == evidence["sources"][0]["commit_sha"]
+    assert validate_w3_check_evidence(evidence, queue) == []
+    assert validate_w3_check_evidence(evidence, current_queue)
 
 
 def test_w3_current_queue_records_pr837_as_merged_disposition_not_open_stack():

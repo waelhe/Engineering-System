@@ -796,46 +796,68 @@ def validate_registry(root: Path = ROOT) -> list[str]:
         ),
         {},
     )
-    if check_source.get("commit_sha") == w3_source.get("commit_sha"):
-        errors.extend(validate_w3_check_evidence(w3_check_evidence, w3))
-    else:
-        # Exact-head evidence remains immutable and must be checked against the
-        # queue captured at the same time. It is not compared with today's live queue.
-        history_path = (
-            root / "registry" / "peos" / "history"
-            / "app-java-v3.w3-pr-queue-2026-11-29.json"
+    if (
+        check_source.get("ref") != "main"
+        or check_source.get("commit_sha") != w3_source.get("commit_sha")
+        or w3_check_evidence.get("snapshot_date") != w3.get("snapshot_date")
+        or w3_check_evidence.get("open_pr_count") != w3.get("open_pr_count")
+    ):
+        errors.append("W3 current Check Run/review snapshot must match the current queue capture")
+    errors.extend(validate_w3_check_evidence(w3_check_evidence, w3))
+
+    # Preserve the 2026-11-29 exact-head capture as an immutable pair. It is
+    # validated against its archived queue and never promoted to current proof.
+    history_queue_path = (
+        root / "registry" / "peos" / "history"
+        / "app-java-v3.w3-pr-queue-2026-11-29.json"
+    )
+    history_checks_path = (
+        root / "registry" / "peos" / "history"
+        / "app-java-v3.w3-pr-checks-2026-11-29.json"
+    )
+    try:
+        historical_queue = read_json(history_queue_path)
+        historical_checks = read_json(history_checks_path)
+        historical_source = next(
+            (
+                item for item in historical_queue.get("sources", [])
+                if item.get("repository") == "waelhe/app-java-v3"
+            ),
+            {},
         )
-        try:
-            historical_queue = read_json(history_path)
-            if historical_queue.get("snapshot_date") != w3_check_evidence.get("snapshot_date"):
-                errors.append("W3 historical queue/check snapshots must share the same capture date")
-            historical_source = next(
-                (
-                    item for item in historical_queue.get("sources", [])
-                    if item.get("repository") == "waelhe/app-java-v3"
-                ),
-                {},
-            )
-            if (
-                historical_source.get("ref") != check_source.get("ref")
-                or historical_source.get("commit_sha") != check_source.get("commit_sha")
-                or historical_queue.get("open_pr_count") != w3_check_evidence.get("open_pr_count")
+        historical_check_source = next(
+            (
+                item for item in historical_checks.get("sources", [])
+                if item.get("repository") == "waelhe/app-java-v3"
+            ),
+            {},
+        )
+        if (
+            historical_queue.get("snapshot_date") != "2026-11-29"
+            or historical_checks.get("snapshot_date") != historical_queue.get("snapshot_date")
+            or historical_source.get("ref") != historical_check_source.get("ref")
+            or historical_source.get("commit_sha") != historical_check_source.get("commit_sha")
+            or historical_queue.get("open_pr_count") != historical_checks.get("open_pr_count")
+        ):
+            errors.append("W3 historical queue/check archive is not an exact same-capture pair")
+        if current_schema is not None:
+            for label, payload in (
+                ("historical W3 queue", historical_queue),
+                ("historical W3 checks", historical_checks),
             ):
-                errors.append("W3 historical queue archive is not the exact source baseline for its check snapshot")
-            if current_schema is not None:
                 archived_errors = list(
                     Draft202012Validator(
                         current_schema, format_checker=FormatChecker()
-                    ).iter_errors(historical_queue)
+                    ).iter_errors(payload)
                 )
                 for item in archived_errors:
                     errors.append(
-                        f"historical W3 queue: {'/'.join(map(str, item.absolute_path))}: {item.message}"
+                        f"{label}: {'/'.join(map(str, item.absolute_path))}: {item.message}"
                     )
-            errors.extend(validate_w3_base_comparisons(historical_queue))
-            errors.extend(validate_w3_check_evidence(w3_check_evidence, historical_queue))
-        except ValueError as exc:
-            errors.append(f"missing/invalid historical W3 queue archive: {exc}")
+        errors.extend(validate_w3_base_comparisons(historical_queue))
+        errors.extend(validate_w3_check_evidence(historical_checks, historical_queue))
+    except ValueError as exc:
+        errors.append(f"missing/invalid historical W3 queue/check archive: {exc}")
 
     w5 = current_payloads.get("w5_backend_commerce_snapshot", {})
     w5_source = next(
