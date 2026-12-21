@@ -30,6 +30,71 @@ def _snapshot() -> dict:
     )
 
 
+
+def _successful_recovery_snapshot() -> dict:
+    payload = _snapshot()
+    deployment_id = payload["latest_deployment"]["id"]
+    deployed_sha = payload["backend_repository"]["current_main_sha"]
+    recovery_attempt_id = "recovery-attempt-2026-12-20T180500Z"
+    deployment_created_at = "2026-12-20T18:00:00Z"
+    payload["service"].update({
+        "state": "online",
+        "status_text": "Online",
+        "active_deployments": [{
+            "id": deployment_id,
+            "status": "SUCCESS",
+            "created_at": deployment_created_at,
+            "updated_at": "2026-12-20T18:04:00Z",
+        }],
+        "replica_status": {"running": 1, "crashed": 0, "total": 1},
+    })
+    payload["latest_deployment"].update({
+        "status": "SUCCESS",
+        "created_at": deployment_created_at,
+        "updated_at": "2026-12-20T18:04:00Z",
+        "commit_sha": deployed_sha,
+    })
+    payload["backend_repository"]["current_main_is_deployed"] = True
+    payload["deployment_verification"].update({
+        "deployed_commit_sha": deployed_sha,
+        "current_main_is_deployed": True,
+        "recovery_attempt_id": recovery_attempt_id,
+    })
+    payload["database_evidence"]["live_connection_probe_performed"] = True
+    payload["database_evidence"]["live_probe"] = {
+        "attempted": True,
+        "result": "success",
+        "observed_at": "2026-12-20T18:06:00Z",
+        "query": "SELECT 1",
+        "detail": "A live read-only PostgreSQL connection and SELECT 1 succeeded after the deployment.",
+        "scope": "recovery_attempt",
+        "deployment_id": deployment_id,
+        "deployed_commit_sha": deployed_sha,
+        "recovery_attempt_id": recovery_attempt_id,
+    }
+    payload["database_evidence"]["interpretation"] = (
+        "The current deployment is bound to a successful read-only SELECT 1 probe."
+    )
+    payload["deployment_verification"]["http_probe"] = {
+        "attempted": True,
+        "result": "http_200",
+        "paths": ["/actuator/health/readiness"],
+        "http_status": 200,
+        "detail": "Independent readiness HTTP 200 observed after deployment.",
+        "observations": [{
+            "path": "/actuator/health/readiness",
+            "attempted": True,
+            "result": "http_200",
+            "http_status": 200,
+            "observed_at": "2026-12-20T18:07:00Z",
+            "deployment_id": deployment_id,
+            "deployed_commit_sha": deployed_sha,
+            "recovery_attempt_id": recovery_attempt_id,
+        }],
+    }
+    payload["recovery_proven"] = True
+    return payload
+
 def test_current_railway_recheck_is_valid_and_does_not_claim_recovery():
     payload = _snapshot()
     assert payload["service"]["state"] == "offline"
@@ -175,34 +240,54 @@ def test_recovery_requires_successful_structured_database_probe(tmp_path):
     assert any("SELECT 1" in error or "live database probe" in error for error in errors)
 
 
-def test_successful_database_probe_and_http_evidence_can_satisfy_recovery_gate(tmp_path):
+def test_successful_database_probe_and_readiness_evidence_can_satisfy_recovery_gate(tmp_path):
+    payload = _successful_recovery_snapshot()
+    assert validate_w8_railway_status(_write_snapshot(tmp_path, payload)) == []
+
+
+def test_root_http_200_cannot_prove_readiness_recovery(tmp_path):
+    payload = _successful_recovery_snapshot()
+    probe = payload["deployment_verification"]["http_probe"]
+    probe["paths"] = ["/"]
+    probe["observations"][0]["path"] = "/"
+    errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
+    assert any("W8 recovery requires" in error for error in errors)
+
+
+def test_old_database_probe_cannot_prove_recovery_of_a_newer_deployment(tmp_path):
+    payload = _successful_recovery_snapshot()
+    payload["database_evidence"]["live_probe"]["observed_at"] = "2026-12-10T17:00:00Z"
+    errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
+    assert any("after the current deployment creation time" in error for error in errors)
+
+
+def test_deployment_current_main_flags_must_agree(tmp_path):
     payload = _snapshot()
-    payload["service"].update({
-        "state": "online",
-        "status_text": "Online",
-        "active_deployments": [{
-            "id": payload["latest_deployment"]["id"],
-            "status": "SUCCESS",
-            "created_at": payload["latest_deployment"]["created_at"],
-            "updated_at": payload["latest_deployment"]["updated_at"],
-        }],
-        "replica_status": {"running": 1, "crashed": 0, "total": 1},
+    payload["deployment_verification"]["current_main_is_deployed"] = True
+    errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
+    assert any("current_main_is_deployed flag" in error for error in errors)
+
+
+def test_status_card_schema_accepts_success_without_failure_only_fields(tmp_path):
+    payload = _snapshot()
+    payload["status_card_deployment"].update({
+        "status": "SUCCESS",
+        "failure_stage": None,
+        "failure_reason": None,
     })
-    payload["latest_deployment"]["status"] = "SUCCESS"
-    payload["database_evidence"]["live_connection_probe_performed"] = True
-    payload["database_evidence"]["live_probe"] = {
-        "attempted": True, "result": "success",
-        "observed_at": "2026-12-10T17:00:00Z", "query": "SELECT 1",
-        "detail": "The read-only SELECT 1 query completed successfully in this test fixture.",
-    }
-    payload["database_evidence"]["interpretation"] = (
-        "A fresh read-only PostgreSQL connection and SELECT 1 query succeeded in this test fixture."
-    )
-    payload["deployment_verification"]["http_probe"].update({
-        "attempted": True, "result": "http_200", "http_status": 200,
-        "detail": "A successful HTTP 200 response was observed in the test fixture.",
-    })
-    payload["recovery_proven"] = True
+    assert validate_w8_railway_status(_write_snapshot(tmp_path, payload)) == []
+
+
+def test_empty_build_log_query_for_recent_failure_does_not_claim_retention_expiry(tmp_path):
+    payload = _snapshot()
+    status_card = payload["status_card_deployment"]
+    status_card["id"] = "recent-failed-build"
+    status_card["created_at"] = "2026-12-19T10:00:00Z"
+    status_card["updated_at"] = "2026-12-19T10:01:00Z"
+    payload["telemetry"]["failed_build_deployment_id"] = "recent-failed-build"
+    payload["telemetry"]["failed_build_at"] = "2026-12-19T10:00:00Z"
+    payload["telemetry"]["failed_build_is_outside_retention"] = False
+    payload["telemetry"]["build_logs_returned"] = 0
     assert validate_w8_railway_status(_write_snapshot(tmp_path, payload)) == []
 
 
@@ -210,7 +295,20 @@ def test_http_200_result_requires_attempted_request_and_actual_200_status(tmp_pa
     for index, attempted, status in ((0, False, 503), (1, True, 503), (2, False, 200)):
         payload = _snapshot()
         payload["deployment_verification"]["http_probe"].update({
-            "attempted": attempted, "result": "http_200", "http_status": status,
+            "attempted": attempted,
+            "result": "http_200",
+            "http_status": status,
+            "paths": ["/"] if attempted else [],
+            "observations": [{
+                "path": "/",
+                "attempted": attempted,
+                "result": "http_200",
+                "http_status": status,
+                "observed_at": "2026-12-20T18:00:00Z" if attempted else None,
+                "deployment_id": None,
+                "deployed_commit_sha": None,
+                "recovery_attempt_id": None,
+            }] if attempted else [],
         })
         errors = validate_w8_railway_status(_write_snapshot(tmp_path / str(index), payload))
         assert any("http_200 requires attempted=true and http_status=200" in error for error in errors)
@@ -261,8 +359,8 @@ def test_post_shutdown_telemetry_silence_is_not_health_proof(tmp_path):
     assert any("not proof of health" in error for error in errors)
 
 
-def test_empty_build_log_window_does_not_claim_to_explain_old_build_failure(tmp_path):
+def test_empty_build_log_window_rejects_false_retention_classification(tmp_path):
     payload = _snapshot()
     payload["telemetry"]["failed_build_is_outside_retention"] = False
     errors = validate_w8_railway_status(_write_snapshot(tmp_path, payload))
-    assert any("old failure was explained" in error for error in errors)
+    assert any("derived from the failed-build time" in error for error in errors)

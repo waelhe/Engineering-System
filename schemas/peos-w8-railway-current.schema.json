@@ -23,7 +23,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": 2
+      "const": 3
     },
     "kind": {
       "const": "w8_railway_production_status"
@@ -296,7 +296,11 @@
             "result",
             "observed_at",
             "query",
-            "detail"
+            "detail",
+            "scope",
+            "deployment_id",
+            "deployed_commit_sha",
+            "recovery_attempt_id"
           ],
           "properties": {
             "attempted": {
@@ -335,6 +339,46 @@
             "detail": {
               "type": "string",
               "minLength": 30
+            },
+            "scope": {
+              "enum": [
+                "not_attempted",
+                "pre_deployment_gate",
+                "recovery_attempt"
+              ]
+            },
+            "deployment_id": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "deployed_commit_sha": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "recovery_attempt_id": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
           }
         }
@@ -350,7 +394,8 @@
         "http_probe",
         "tracing",
         "current_main_commit_sha",
-        "current_main_is_deployed"
+        "current_main_is_deployed",
+        "recovery_attempt_id"
       ],
       "properties": {
         "branch": {
@@ -373,7 +418,8 @@
             "result",
             "paths",
             "http_status",
-            "detail"
+            "detail",
+            "observations"
           ],
           "properties": {
             "attempted": {
@@ -404,6 +450,92 @@
             "detail": {
               "type": "string",
               "minLength": 20
+            },
+            "observations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "path",
+                  "attempted",
+                  "result",
+                  "http_status",
+                  "observed_at",
+                  "deployment_id",
+                  "deployed_commit_sha",
+                  "recovery_attempt_id"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "attempted": {
+                    "type": "boolean"
+                  },
+                  "result": {
+                    "enum": [
+                      "not_attempted",
+                      "dns_resolution_failed",
+                      "http_200",
+                      "http_non_200"
+                    ]
+                  },
+                  "http_status": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 100,
+                    "maximum": 599
+                  },
+                  "observed_at": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "deployment_id": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "deployed_commit_sha": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{40}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "recovery_attempt_id": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
             }
           }
         },
@@ -445,6 +577,17 @@
         },
         "current_main_is_deployed": {
           "type": "boolean"
+        },
+        "recovery_attempt_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -474,7 +617,16 @@
           "minLength": 1
         },
         "status": {
-          "const": "FAILED"
+          "enum": [
+            "SUCCESS",
+            "FAILED",
+            "CRASHED",
+            "REMOVED",
+            "BUILDING",
+            "DEPLOYING",
+            "QUEUED",
+            "INITIALIZING"
+          ]
         },
         "created_at": {
           "type": "string",
@@ -493,12 +645,26 @@
           "pattern": "^[0-9a-f]{40}$"
         },
         "failure_stage": {
-          "type": "string",
-          "minLength": 1
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "failure_reason": {
-          "type": "string",
-          "minLength": 20
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 20
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -555,7 +721,10 @@
         "build_logs_window_end",
         "build_logs_returned",
         "build_logs_retention_days",
-        "failed_build_is_outside_retention"
+        "failed_build_is_outside_retention",
+        "failed_build_deployment_id",
+        "failed_build_at",
+        "build_logs_interpretation"
       ],
       "properties": {
         "window_start": {
@@ -642,6 +811,18 @@
         },
         "failed_build_is_outside_retention": {
           "type": "boolean"
+        },
+        "failed_build_deployment_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "failed_build_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "build_logs_interpretation": {
+          "type": "string",
+          "minLength": 40
         }
       }
     }

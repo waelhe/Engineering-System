@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +21,16 @@ def _read_json(path: Path) -> Any:
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise ValueError(f"{path}: invalid JSON: {exc}") from exc
+
+
+def _parse_timestamp(value: Any) -> datetime | None:
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo is not None else None
 
 
 def _secret_key_paths(value: Any, path: str = "$") -> list[str]:
@@ -142,10 +153,20 @@ def validate_w8_railway_status(root: Path = ROOT) -> list[str]:
     if not isinstance(backend, dict):
         errors.append("W8 backend repository reference must be an object")
         backend = {}
-    if backend.get("current_main_is_deployed") is not (
-        backend.get("current_main_sha") == payload.get("deployment_verification", {}).get("deployed_commit_sha")
-    ):
+    backend_main_sha = backend.get("current_main_sha")
+    deployed_sha = deployment_verification.get("deployed_commit_sha")
+    verification_main_sha = deployment_verification.get("current_main_commit_sha")
+    expected_current_main_deployed = backend_main_sha == deployed_sha
+    if backend.get("current_main_is_deployed") is not expected_current_main_deployed:
         errors.append("Backend main/deployed SHA relationship must be recorded accurately")
+    if verification_main_sha != backend_main_sha:
+        errors.append("Backend and deployment-verification current main SHAs must match")
+    if deployment_verification.get("current_main_is_deployed") is not (
+        verification_main_sha == deployed_sha
+    ):
+        errors.append("Deployment-verification current_main_is_deployed flag must match its SHA values")
+    if deployment_verification.get("current_main_is_deployed") is not backend.get("current_main_is_deployed"):
+        errors.append("Backend and deployment-verification current_main_is_deployed flags must match")
 
     telemetry = payload.get("telemetry", {})
     if not isinstance(telemetry, dict):
@@ -163,8 +184,31 @@ def validate_w8_railway_status(root: Path = ROOT) -> list[str]:
                 errors.append(f"Offline post-shutdown telemetry must not claim observations for {field}")
         if telemetry.get("cpu_time_samples_after_shutdown", 0) > 0 and telemetry.get("cpu_time_all_zero") is not True:
             errors.append("Zero CPU-time telemetry must be explicitly identified as all-zero samples")
-    if telemetry.get("build_logs_returned") == 0 and telemetry.get("failed_build_is_outside_retention") is not True:
-        errors.append("An empty bounded build-log query must not imply the old failure was explained")
+    failed_at = _parse_timestamp(telemetry.get("failed_build_at"))
+    build_query_end = _parse_timestamp(telemetry.get("build_logs_window_end"))
+    retention_days = telemetry.get("build_logs_retention_days")
+    if failed_at is None or build_query_end is None:
+        errors.append("W8 failed-build and build-log query timestamps must be valid timezone-aware values")
+    elif isinstance(retention_days, int) and not isinstance(retention_days, bool):
+        if build_query_end < failed_at:
+            errors.append("Build-log query end cannot precede the failed build record")
+        else:
+            outside_retention = (build_query_end - failed_at).total_seconds() > retention_days * 86400
+            if telemetry.get("failed_build_is_outside_retention") is not outside_retention:
+                errors.append("failed_build_is_outside_retention must be derived from the failed-build time and provider retention window")
+    if status_card.get("status") == "FAILED":
+        if telemetry.get("failed_build_deployment_id") != status_card.get("id"):
+            errors.append("Failed build telemetry must identify the failed status-card deployment")
+        if telemetry.get("failed_build_at") != status_card.get("created_at"):
+            errors.append("Failed build timestamp must match the captured failed deployment creation time")
+        if not status_card.get("failure_stage") or not status_card.get("failure_reason"):
+            errors.append("FAILED status-card deployment must include failure stage and reason")
+    elif status_card.get("failure_stage") is not None or status_card.get("failure_reason") is not None:
+        errors.append("Non-failed status-card deployments must not carry failure-only fields")
+    if telemetry.get("build_logs_returned") == 0:
+        build_interpretation = str(telemetry.get("build_logs_interpretation", "")).lower()
+        if "no rows" not in build_interpretation or "does not explain" not in build_interpretation:
+            errors.append("An empty build-log result must explicitly say that it does not explain the build failure")
 
     deployment_verification = payload.get("deployment_verification", {})
     if not isinstance(deployment_verification, dict):
@@ -224,11 +268,20 @@ def validate_w8_railway_status(root: Path = ROOT) -> list[str]:
         live_probe = {}
     probe_attempted = live_probe.get("attempted")
     probe_result = live_probe.get("result")
+    probe_scope = live_probe.get("scope")
     if database.get("live_connection_probe_performed") is not probe_attempted:
         errors.append("Database live_connection_probe_performed must match live_probe.attempted")
     if probe_result == "not_attempted":
-        if probe_attempted is not False or live_probe.get("observed_at") is not None or live_probe.get("query") is not None:
-            errors.append("A not_attempted database probe must have attempted=false and null timestamp/query")
+        if (
+            probe_attempted is not False
+            or probe_scope != "not_attempted"
+            or live_probe.get("observed_at") is not None
+            or live_probe.get("query") is not None
+            or live_probe.get("deployment_id") is not None
+            or live_probe.get("deployed_commit_sha") is not None
+            or live_probe.get("recovery_attempt_id") is not None
+        ):
+            errors.append("A not_attempted database probe must not carry timestamp, query, deployment or recovery bindings")
         interpretation = str(database.get("interpretation", "")).lower()
         if "historical" not in interpretation or "not a fresh probe" not in interpretation:
             errors.append("Historical database error must be explicitly identified as historical and not a fresh probe")
@@ -239,6 +292,24 @@ def validate_w8_railway_status(root: Path = ROOT) -> list[str]:
             errors.append("A query_failed or successful database probe must identify the read-only query")
         if probe_result == "success" and live_probe.get("query") != "SELECT 1":
             errors.append("A successful recovery database probe must record the read-only SELECT 1 query")
+        if probe_scope == "pre_deployment_gate":
+            if any(live_probe.get(field) is not None for field in ("deployment_id", "deployed_commit_sha", "recovery_attempt_id")):
+                errors.append("Pre-deployment database probes must not be presented as deployment-bound recovery evidence")
+        elif probe_scope == "recovery_attempt":
+            probe_time = _parse_timestamp(live_probe.get("observed_at"))
+            deployment_time = _parse_timestamp(latest.get("created_at"))
+            if (
+                live_probe.get("deployment_id") != latest.get("id")
+                or live_probe.get("deployed_commit_sha") != latest.get("commit_sha")
+                or not live_probe.get("recovery_attempt_id")
+                or live_probe.get("recovery_attempt_id") != deployment_verification.get("recovery_attempt_id")
+            ):
+                errors.append("Recovery database probe must match the current deployment ID, SHA and recovery attempt")
+            if probe_time is None or deployment_time is None or probe_time < deployment_time:
+                errors.append("Recovery database probe must be observed at or after the current deployment creation time")
+        else:
+            errors.append("Attempted database probes must be scoped as pre_deployment_gate or recovery_attempt")
+
 
     http_probe = deployment_verification.get("http_probe", {})
     if not isinstance(http_probe, dict):
@@ -247,18 +318,61 @@ def validate_w8_railway_status(root: Path = ROOT) -> list[str]:
     http_result = http_probe.get("result")
     http_attempted = http_probe.get("attempted")
     http_status = http_probe.get("http_status")
-    if http_result == "http_200" and (http_attempted is not True or http_status != 200):
-        errors.append("HTTP result http_200 requires attempted=true and http_status=200")
+    observations = http_probe.get("observations", [])
+    observation_paths = [item.get("path") for item in observations if isinstance(item, dict)]
+    if http_probe.get("paths") != observation_paths:
+        errors.append("HTTP probe paths must match the individually recorded observations")
+    if http_result == "not_attempted":
+        if http_attempted is not False or http_status is not None or observations:
+            errors.append("HTTP result not_attempted requires attempted=false, no status and no observations")
+    elif http_attempted is not True or not observations:
+        errors.append("Attempted HTTP probes require per-path observations")
+    for observation in observations if isinstance(observations, list) else []:
+        result = observation.get("result")
+        attempted = observation.get("attempted")
+        status = observation.get("http_status")
+        if result == "http_200" and (attempted is not True or status != 200):
+            errors.append(f"HTTP observation {observation.get('path')!r}: http_200 requires attempted=true and status 200")
+        elif result == "http_non_200" and (
+            attempted is not True or not isinstance(status, int) or isinstance(status, bool) or status == 200
+        ):
+            errors.append(f"HTTP observation {observation.get('path')!r}: http_non_200 requires an actual non-200 status")
+        elif result == "dns_resolution_failed" and (attempted is not True or status is not None):
+            errors.append(f"HTTP observation {observation.get('path')!r}: DNS failure requires attempted=true and no HTTP status")
+        elif result == "not_attempted" and (attempted is not False or status is not None):
+            errors.append(f"HTTP observation {observation.get('path')!r}: not_attempted must have attempted=false and no status")
+        if observation.get("recovery_attempt_id") is not None:
+            observation_time = _parse_timestamp(observation.get("observed_at"))
+            deployment_time = _parse_timestamp(latest.get("created_at"))
+            if (
+                observation.get("deployment_id") != latest.get("id")
+                or observation.get("deployed_commit_sha") != latest.get("commit_sha")
+                or observation.get("recovery_attempt_id") != deployment_verification.get("recovery_attempt_id")
+            ):
+                errors.append(f"HTTP observation {observation.get('path')!r} is not bound to the current deployment and recovery attempt")
+            if observation_time is None or deployment_time is None or observation_time < deployment_time:
+                errors.append(f"HTTP observation {observation.get('path')!r} predates the current deployment")
+    if http_result == "http_200":
+        if http_attempted is not True or http_status != 200:
+            errors.append("HTTP result http_200 requires attempted=true and http_status=200")
+        if not any(item.get("result") == "http_200" and item.get("http_status") == 200 for item in observations):
+            errors.append("HTTP summary http_200 requires a matching per-path 200 observation")
     if http_result == "http_non_200" and (
         http_attempted is not True or not isinstance(http_status, int) or isinstance(http_status, bool) or http_status == 200
     ):
         errors.append("HTTP result http_non_200 requires an attempted request with a non-200 HTTP status")
     if http_result == "dns_resolution_failed" and (http_attempted is not True or http_status is not None):
         errors.append("DNS resolution failure requires attempted=true and no HTTP status")
-    if http_result == "not_attempted" and (http_attempted is not False or http_status is not None):
-        errors.append("HTTP result not_attempted requires attempted=false and no HTTP status")
     if http_result != "http_200" and payload.get("recovery_proven") is True:
         errors.append("Recovery cannot be proven without an independently observed HTTP 200 response")
+    readiness_observations = [
+        item for item in observations
+        if item.get("path") == "/actuator/health/readiness"
+        and item.get("attempted") is True
+        and item.get("result") == "http_200"
+        and item.get("http_status") == 200
+    ]
+
 
     tracing = deployment_verification.get("tracing", {})
     if not isinstance(tracing, dict):
@@ -269,28 +383,46 @@ def validate_w8_railway_status(root: Path = ROOT) -> list[str]:
         if "not proof" not in interpretation:
             errors.append("Disabled tracing with zero spans must not be treated as proof of no traffic or health")
 
-    if payload.get("recovery_proven") is True and (
-        service.get("state") != "online"
-        or latest.get("status") != "SUCCESS"
-        or database.get("live_connection_probe_performed") is not True
-        or live_probe.get("attempted") is not True
-        or live_probe.get("result") != "success"
-        or live_probe.get("query") != "SELECT 1"
-        or not live_probe.get("observed_at")
-        or http_probe.get("attempted") is not True
-        or http_probe.get("http_status") != 200
-        or http_probe.get("result") != "http_200"
-    ):
-        errors.append("W8 recovery requires an online service, successful deployment, live database probe and HTTP 200")
-    elif payload.get("recovery_proven") is False and (
-        service.get("state") == "online"
-        and (
-            database.get("live_connection_probe_performed") is not True
-            or http_probe.get("result") != "http_200"
+    if payload.get("recovery_proven") is True:
+        current_deploy_active = any(
+            item.get("id") == latest.get("id") and item.get("status") == "SUCCESS"
+            for item in service.get("active_deployments", [])
+            if isinstance(item, dict)
         )
-    ):
-        # Online is a Railway deployment observation, not an end-to-end recovery proof.
-        pass
+        ready_bound = any(
+            item.get("deployment_id") == latest.get("id")
+            and item.get("deployed_commit_sha") == latest.get("commit_sha")
+            and item.get("recovery_attempt_id") == deployment_verification.get("recovery_attempt_id")
+            and _parse_timestamp(item.get("observed_at")) is not None
+            and _parse_timestamp(latest.get("created_at")) is not None
+            and _parse_timestamp(item.get("observed_at")) >= _parse_timestamp(latest.get("created_at"))
+            for item in readiness_observations
+        )
+        database_bound = (
+            live_probe.get("scope") == "recovery_attempt"
+            and live_probe.get("deployment_id") == latest.get("id")
+            and live_probe.get("deployed_commit_sha") == latest.get("commit_sha")
+            and live_probe.get("recovery_attempt_id") == deployment_verification.get("recovery_attempt_id")
+        )
+        if (
+            service.get("state") != "online"
+            or latest.get("status") != "SUCCESS"
+            or not current_deploy_active
+            or not isinstance(service.get("replica_status"), dict)
+            or service["replica_status"].get("running", 0) < 1
+            or service["replica_status"].get("crashed", 0) != 0
+            or deployment_verification.get("current_main_is_deployed") is not True
+            or database.get("live_connection_probe_performed") is not True
+            or live_probe.get("attempted") is not True
+            or live_probe.get("result") != "success"
+            or live_probe.get("query") != "SELECT 1"
+            or not live_probe.get("observed_at")
+            or not database_bound
+            or not ready_bound
+            or not deployment_verification.get("recovery_attempt_id")
+        ):
+            errors.append("W8 recovery requires the current successful deployment, a deployment-bound SELECT 1 and /actuator/health/readiness HTTP 200 in the same recovery attempt")
+
 
     return errors
 

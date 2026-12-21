@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "kind": "w8_railway_production_status",
   "capture_date": "2026-12-20",
   "source": {
@@ -70,7 +70,11 @@
       "result": "not_attempted",
       "observed_at": null,
       "query": null,
-      "detail": "No PostgreSQL connection or SELECT 1 probe was executed during the 2026-12-20 read-only Railway observation."
+      "detail": "No PostgreSQL connection or SELECT 1 probe was executed during the 2026-12-20 read-only Railway observation.",
+      "scope": "not_attempted",
+      "deployment_id": null,
+      "deployed_commit_sha": null,
+      "recovery_attempt_id": null
     }
   },
   "deployment_verification": {
@@ -84,7 +88,8 @@
       "result": "not_attempted",
       "paths": [],
       "http_status": null,
-      "detail": "No independent external HTTP smoke probe was executed. Historical Railway edge HTTP logs are recorded separately and do not establish current reachability."
+      "detail": "No independent external HTTP smoke probe was executed. Historical Railway edge HTTP logs are recorded separately and do not establish current reachability.",
+      "observations": []
     },
     "tracing": {
       "enabled": false,
@@ -92,7 +97,8 @@
       "window_start": "2026-12-19T00:00:00Z",
       "window_end": "2026-12-20T19:00:00Z",
       "interpretation": "Tracing is disabled; zero service spans in this window are missing observability evidence, not proof of no traffic or application health."
-    }
+    },
+    "recovery_attempt_id": null
   },
   "telemetry": {
     "window_start": "2026-12-16T09:05:00Z",
@@ -116,8 +122,11 @@
     "build_logs_window_end": "2026-12-20T19:00:00Z",
     "build_logs_returned": 0,
     "build_logs_retention_days": 7,
-    "failed_build_is_outside_retention": true
+    "failed_build_is_outside_retention": true,
+    "failed_build_deployment_id": "b725182f-91d9-4dcc-a811-7922ac6a7eaa",
+    "failed_build_at": "2026-11-20T14:02:55.482Z",
+    "build_logs_interpretation": "The bounded build-log query returned no rows. The failed deployment record predates the seven-day retention window; this empty result does not explain the generic Dockerfile validation failure."
   },
   "recovery_proven": false,
-  "assessment": "At the 2026-12-20 read-only capture, Railway reports app-java-v3 Offline with no active deployment, no pending work and no replica status. Railway reports zero current issue counters, but this does not change the Offline state. Deployment-history and service-status views disagree: list_deployments returns the 2026-12-01 deployment as the newest-created record and REMOVED, updated 2026-12-16; get_status and describe_service surface an older 2026-11-20 FAILED BUILD_IMAGE record. The current backend main SHA 866af7f9c55715cc17d97fa887acdab7ebc9c220 is not the deployment SHA captured in Railway. Runtime logs show container shutdown at 2026-12-16 09:04:47.889; no runtime logs, HTTP requests, memory values or resource-limit samples were returned after that boundary. Tracing is disabled and zero spans are not health evidence. The PostgreSQL SQLSTATE 53000 remains historical; no live DB probe, external HTTP smoke test or recovery proof was performed."
+  "assessment": "At the 2026-12-20 read-only capture, Railway reports app-java-v3 Offline with no active deployment, no pending work and no replica status. Railway reports zero current issue counters, but this does not change the Offline state. Deployment-history and service-status views disagree: list_deployments returns the 2026-12-01 deployment as the newest-created record and REMOVED, updated 2026-12-16; get_status and describe_service surface an older 2026-11-20 FAILED BUILD_IMAGE record. The current backend main SHA 866af7f9c55715cc17d97fa887acdab7ebc9c220 is not the deployment SHA captured in Railway. Runtime logs show container shutdown at 2026-12-16 09:04:47.889; no runtime logs, HTTP requests, memory values or resource-limit samples were returned after that boundary. Tracing is disabled and zero spans are not health evidence. The PostgreSQL SQLSTATE 53000 remains historical; no live DB probe, external HTTP smoke test or recovery proof was performed. Schema v3 binds PostgreSQL and readiness responses to the exact deployment and recovery attempt; an HTTP 200 on another path or a stale probe cannot prove recovery."
 }
