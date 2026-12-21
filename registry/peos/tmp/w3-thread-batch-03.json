@@ -1,0 +1,196 @@
+[
+  {
+    "pr_number": 831,
+    "head_sha": "029b77e9d364012646a9717c44e1289ebee34110",
+    "total_threads": 0,
+    "resolved_threads": 0,
+    "unresolved_threads": []
+  },
+  {
+    "pr_number": 832,
+    "head_sha": "8efac0582648f8c3bec8f9a4d6c1a03e5a981295",
+    "total_threads": 12,
+    "resolved_threads": 12,
+    "unresolved_threads": []
+  },
+  {
+    "pr_number": 833,
+    "head_sha": "b79810cad27d6fe6666fe49d8907f6bef0c64d76",
+    "total_threads": 69,
+    "resolved_threads": 61,
+    "unresolved_threads": [
+      {
+        "thread_id": "PRRT_kwDOSDmQP869FhU2",
+        "path": "marketplace-media/src/main/java/com/marketplace/media/MediaService.java",
+        "line": 143,
+        "original_line": 138,
+        "head_sha": "b79810cad27d6fe6666fe49d8907f6bef0c64d76",
+        "is_outdated": false,
+        "comment_count": 2
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP869FhU6",
+        "path": "marketplace-media/src/main/java/com/marketplace/media/MediaService.java",
+        "line": null,
+        "original_line": 310,
+        "head_sha": "b79810cad27d6fe6666fe49d8907f6bef0c64d76",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP869Xras",
+        "path": "marketplace-media/src/main/java/com/marketplace/media/ReviewMediaService.java",
+        "line": 93,
+        "original_line": 88,
+        "head_sha": "b79810cad27d6fe6666fe49d8907f6bef0c64d76",
+        "is_outdated": false,
+        "comment_count": 2
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP869mGhu",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/AccountIdentityContentPurger.java",
+        "line": null,
+        "original_line": 87,
+        "head_sha": "b79810cad27d6fe6666fe49d8907f6bef0c64d76",
+        "is_outdated": true,
+        "comment_count": 2
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP869yAwU",
+        "path": "marketplace-media/src/main/java/com/marketplace/media/MediaService.java",
+        "line": 122,
+        "original_line": 117,
+        "head_sha": "b79810cad27d6fe6666fe49d8907f6bef0c64d76",
+        "is_outdated": false,
+        "comment_count": 2
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP8695dqK",
+        "path": "marketplace-media/src/main/java/com/marketplace/media/MediaService.java",
+        "line": 369,
+        "original_line": 349,
+        "head_sha": "b79810cad27d6fe6666fe49d8907f6bef0c64d76",
+        "is_outdated": false,
+        "comment_count": 3
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86-OPZC",
+        "path": "marketplace-media/src/main/java/com/marketplace/media/S3MediaStorage.java",
+        "line": 536,
+        "original_line": 498,
+        "head_sha": "b79810cad27d6fe6666fe49d8907f6bef0c64d76",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86-OPZH",
+        "path": "marketplace-media/src/main/java/com/marketplace/media/S3MediaStorage.java",
+        "line": null,
+        "original_line": 521,
+        "head_sha": "b79810cad27d6fe6666fe49d8907f6bef0c64d76",
+        "is_outdated": true,
+        "comment_count": 1
+      }
+    ]
+  },
+  {
+    "pr_number": 834,
+    "head_sha": "9662f4bcecd5b26cc9cbafdc15cb69f9b5a5297d",
+    "total_threads": 12,
+    "resolved_threads": 12,
+    "unresolved_threads": []
+  },
+  {
+    "pr_number": 840,
+    "head_sha": "ae9aa86f5d77347016c2d78a01ffee68a1856183",
+    "total_threads": 22,
+    "resolved_threads": 18,
+    "unresolved_threads": [
+      {
+        "thread_id": "PRRT_kwDOSDmQP869CAcj",
+        "path": "marketplace-notifications/src/main/java/com/marketplace/notifications/NotificationService.java",
+        "line": null,
+        "original_line": 776,
+        "head_sha": "ae9aa86f5d77347016c2d78a01ffee68a1856183",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP869CmR2",
+        "path": "marketplace-notifications/src/main/java/com/marketplace/notifications/NotificationService.java",
+        "line": null,
+        "original_line": 330,
+        "head_sha": "ae9aa86f5d77347016c2d78a01ffee68a1856183",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP869CmR3",
+        "path": "marketplace-notifications/src/main/java/com/marketplace/notifications/NotificationService.java",
+        "line": null,
+        "original_line": 433,
+        "head_sha": "ae9aa86f5d77347016c2d78a01ffee68a1856183",
+        "is_outdated": true,
+        "comment_count": 1
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP869pAcs",
+        "path": "marketplace-notifications/src/main/java/com/marketplace/notifications/EmailNotificationService.java",
+        "line": 90,
+        "original_line": 72,
+        "head_sha": "ae9aa86f5d77347016c2d78a01ffee68a1856183",
+        "is_outdated": false,
+        "comment_count": 2
+      }
+    ]
+  },
+  {
+    "pr_number": 841,
+    "head_sha": "e9175bd5f53139566fb99866a81156971b85e9e0",
+    "total_threads": 6,
+    "resolved_threads": 6,
+    "unresolved_threads": []
+  },
+  {
+    "pr_number": 860,
+    "head_sha": "7b743b4803d06fa38a19017e148ec3ae379bb3e4",
+    "total_threads": 18,
+    "resolved_threads": 18,
+    "unresolved_threads": []
+  },
+  {
+    "pr_number": 861,
+    "head_sha": "c0be3579cbfb87851570f47552b8ae0bc3ae72a9",
+    "total_threads": 6,
+    "resolved_threads": 3,
+    "unresolved_threads": [
+      {
+        "thread_id": "PRRT_kwDOSDmQP86-qx_n",
+        "path": "marketplace-app/src/main/resources/application.yml",
+        "line": null,
+        "original_line": 756,
+        "head_sha": "c0be3579cbfb87851570f47552b8ae0bc3ae72a9",
+        "is_outdated": true,
+        "comment_count": 3
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86-qx_t",
+        "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/AdClickController.java",
+        "line": null,
+        "original_line": 38,
+        "head_sha": "c0be3579cbfb87851570f47552b8ae0bc3ae72a9",
+        "is_outdated": true,
+        "comment_count": 3
+      },
+      {
+        "thread_id": "PRRT_kwDOSDmQP86-qx_y",
+        "path": "marketplace-identity/src/main/java/com/marketplace/identity/AuthController.java",
+        "line": null,
+        "original_line": 92,
+        "head_sha": "c0be3579cbfb87851570f47552b8ae0bc3ae72a9",
+        "is_outdated": true,
+        "comment_count": 3
+      }
+    ]
+  }
+]
