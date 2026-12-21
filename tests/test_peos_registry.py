@@ -3,7 +3,12 @@ import json
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from tools.peos_validate import (\n    validate_registry,\n    validate_risk_snapshot_alignment,\n    validate_w3_base_comparisons,\n    validate_w3_check_evidence,\n)
+from tools.peos_validate import (
+    validate_registry,
+    validate_risk_snapshot_alignment,
+    validate_w3_base_comparisons,
+    validate_w3_check_evidence,
+)
 
 
 def test_w0_inventory_is_consistent():
