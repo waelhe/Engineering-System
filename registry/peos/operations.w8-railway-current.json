@@ -1,20 +1,20 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
   "kind": "w8_railway_production_status",
-  "capture_date": "2026-12-01",
+  "capture_date": "2026-12-20",
   "source": {
     "provider": "railway",
     "project_id": "c8985750-82a2-42eb-8431-ee0f49352818",
     "environment_id": "c324c1a0-e4db-4a9a-8dc0-30ca1f3935d0",
     "service_id": "43b1b64b-9087-45d4-88ca-358a40c5a583",
-    "capture_method": "Read-only Railway environment status, deployment history, service metrics and deploy-log queries."
+    "capture_method": "Read-only Railway production status, service description, deployment history, tracing coverage and bounded RailQL log/metric queries; GitHub main branch read for deployment SHA comparison. No production settings, variables, database or deployment were changed."
   },
   "service": {
     "name": "app-java-v3",
     "state": "offline",
     "status_text": "Offline",
-    "has_issues": true,
-    "critical_issue_count": 1,
+    "has_issues": false,
+    "critical_issue_count": 0,
     "warning_issue_count": 0,
     "recent_failures_24h": 0,
     "active_deployments": [],
@@ -22,27 +22,39 @@
     "replica_status": null
   },
   "latest_deployment": {
-    "id": "b76e73fd-5ad7-469d-8aa5-e68f7b09ab3f",
+    "id": "1a9b7d37-ae03-49df-a896-cca7330fe0b0",
     "status": "REMOVED",
-    "created_at": "2026-11-22T07:57:55.608Z",
-    "updated_at": "2026-11-23T08:07:10.870Z",
+    "created_at": "2026-12-01T20:47:03.323Z",
+    "updated_at": "2026-12-16T09:04:47.423Z",
     "branch": "main",
-    "commit_sha": "9b5e29afd0a5a344a8ac04a51a51da32fe134d10"
+    "commit_sha": "5969f00578961be291ef3ad6b7f90fb6aa275bdc"
+  },
+  "status_card_deployment": {
+    "id": "b725182f-91d9-4dcc-a811-7922ac6a7eaa",
+    "status": "FAILED",
+    "created_at": "2026-11-20T14:02:55.482Z",
+    "updated_at": "2026-11-20T14:03:06.971Z",
+    "branch": "main",
+    "commit_sha": "8ab2c667aef190b58d88cb116d8ce004bf948cf9",
+    "failure_stage": "BUILD_IMAGE",
+    "failure_reason": "The Dockerfile failed validation. Please check the build logs for more details."
+  },
+  "deployment_views_disagree": true,
+  "backend_repository": {
+    "repository": "waelhe/app-java-v3",
+    "branch": "main",
+    "current_main_sha": "866af7f9c55715cc17d97fa887acdab7ebc9c220",
+    "current_main_is_deployed": false
   },
   "metrics": {
-    "sample_count_per_series": 289,
-    "series": [
-      { "measurement": "CPU_USAGE", "current": 0, "average": 0, "min": 0, "max": 0, "sample_count": 289 },
-      { "measurement": "CPU_LIMIT", "current": 0, "average": 0, "min": 0, "max": 0, "sample_count": 289 },
-      { "measurement": "MEMORY_USAGE_GB", "current": 0, "average": 0, "min": 0, "max": 0, "sample_count": 289 },
-      { "measurement": "MEMORY_LIMIT_GB", "current": 0, "average": 0, "min": 0, "max": 0, "sample_count": 289 }
-    ],
-    "interpretation": "The provider returned zero values while the service was Offline and had no active deployment. These samples are not proof of health, available capacity, database connectivity or successful recovery."
+    "sample_count_per_series": 0,
+    "series": [],
+    "interpretation": "In the post-shutdown window, memory usage and CPU/memory-limit queries returned no samples; CPU time returned 212 zero-valued samples. This absence/zero telemetry is not proof of health or available capacity; no capacity is inferred."
   },
   "logs": {
     "scope": "service",
     "status": "REMOVED",
-    "deployment_id": "b76e73fd-5ad7-469d-8aa5-e68f7b09ab3f",
+    "deployment_id": "1a9b7d37-ae03-49df-a896-cca7330fe0b0",
     "returned_entries": 0
   },
   "database_evidence": {
@@ -52,8 +64,69 @@
       "sql_state": "53000",
       "message": "Your account or project has exceeded the quota. Upgrade your plan to increase limits."
     },
-    "interpretation": "SQLSTATE 53000 is the last confirmed direct PostgreSQL refusal from 2026-11-22. No new database connection was possible to verify on 2026-12-01 because the Railway service was Offline; this historical error is not represented as a fresh probe."
+    "interpretation": "SQLSTATE 53000 is historical direct PostgreSQL evidence from 2026-11-22. No new PostgreSQL connection or read-only query was performed during this capture; the old error is not a fresh probe.",
+    "live_probe": {
+      "attempted": false,
+      "result": "not_attempted",
+      "observed_at": null,
+      "query": null,
+      "detail": "No PostgreSQL connection or SELECT 1 probe was executed during the 2026-12-20 read-only Railway observation.",
+      "scope": "not_attempted",
+      "deployment_id": null,
+      "deployed_commit_sha": null,
+      "recovery_attempt_id": null
+    }
+  },
+  "deployment_verification": {
+    "branch": "main",
+    "deployed_commit_sha": "5969f00578961be291ef3ad6b7f90fb6aa275bdc",
+    "current_main_commit_sha": "866af7f9c55715cc17d97fa887acdab7ebc9c220",
+    "current_main_is_deployed": false,
+    "railway_domain": "app-java-v3-production.up.railway.app",
+    "http_probe": {
+      "attempted": false,
+      "result": "not_attempted",
+      "paths": [],
+      "http_status": null,
+      "detail": "No independent external HTTP smoke probe was executed. Historical Railway edge HTTP logs are recorded separately and do not establish current reachability.",
+      "observations": []
+    },
+    "tracing": {
+      "enabled": false,
+      "span_count": 0,
+      "window_start": "2026-12-19T00:00:00Z",
+      "window_end": "2026-12-20T19:00:00Z",
+      "interpretation": "Tracing is disabled; zero service spans in this window are missing observability evidence, not proof of no traffic or application health."
+    },
+    "recovery_attempt_id": null
+  },
+  "telemetry": {
+    "window_start": "2026-12-16T09:05:00Z",
+    "window_end": "2026-12-20T19:00:00Z",
+    "runtime_logs_returned_after_shutdown": 0,
+    "http_requests_returned_after_shutdown": 0,
+    "memory_usage_samples_after_shutdown": 0,
+    "cpu_limit_samples_after_shutdown": 0,
+    "memory_limit_samples_after_shutdown": 0,
+    "cpu_time_samples_after_shutdown": 212,
+    "cpu_time_all_zero": true,
+    "latest_runtime_log_before_shutdown_at": "2026-12-16 09:04:47.889",
+    "latest_runtime_log_before_shutdown_message": "Stopping Container",
+    "latest_http_event_before_shutdown_at": "2026-12-16 07:30:04.242",
+    "latest_http_event_before_shutdown_path": "/actuator/health/readiness",
+    "latest_http_event_before_shutdown_status": 200,
+    "health_503_before_shutdown_at": "2026-12-16 07:30:01.987",
+    "health_503_path": "/actuator/health",
+    "health_503_status": 503,
+    "build_logs_window_start": "2026-12-16T09:05:00Z",
+    "build_logs_window_end": "2026-12-20T19:00:00Z",
+    "build_logs_returned": 0,
+    "build_logs_retention_days": 7,
+    "failed_build_is_outside_retention": true,
+    "failed_build_deployment_id": "b725182f-91d9-4dcc-a811-7922ac6a7eaa",
+    "failed_build_at": "2026-11-20T14:02:55.482Z",
+    "build_logs_interpretation": "The bounded build-log query returned no rows. The failed deployment record predates the seven-day retention window; this empty result does not explain the generic Dockerfile validation failure."
   },
   "recovery_proven": false,
-  "assessment": "At the 2026-12-01 read-only recheck, app-java-v3 is Offline with no active deployment, no pending Railway work and one critical issue. The last deployment is REMOVED. Zero-valued metrics are non-live observations and do not establish recovery. The PostgreSQL quota refusal remains the last confirmed direct database error, not a newly repeated test. No production, billing, database or credential changes were made."
+  "assessment": "At the 2026-12-20 read-only capture, Railway reports app-java-v3 Offline with no active deployment, no pending work and no replica status. Railway reports zero current issue counters, but this does not change the Offline state. Deployment-history and service-status views disagree: list_deployments returns the 2026-12-01 deployment as the newest-created record and REMOVED, updated 2026-12-16; get_status and describe_service surface an older 2026-11-20 FAILED BUILD_IMAGE record. The current backend main SHA 866af7f9c55715cc17d97fa887acdab7ebc9c220 is not the deployment SHA captured in Railway. Runtime logs show container shutdown at 2026-12-16 09:04:47.889; no runtime logs, HTTP requests, memory values or resource-limit samples were returned after that boundary. Tracing is disabled and zero spans are not health evidence. The PostgreSQL SQLSTATE 53000 remains historical; no live DB probe, external HTTP smoke test or recovery proof was performed. Schema v3 binds PostgreSQL and readiness responses to the exact deployment and recovery attempt; an HTTP 200 on another path or a stale probe cannot prove recovery."
 }

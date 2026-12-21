@@ -46,19 +46,28 @@ jobs:
             app-java-v3
             marketplace-admin
             mobile-marketplace
-          permission-pull-requests: read
-          permission-issues: read
+          permission-metadata: read
+          permission-contents: read
 
-      - name: Audit active main-branch rulesets
+      - name: Audit all registered repositories
         if: ${{ steps.source-token.outputs.token != '' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
           EGM_SOURCE_GITHUB_TOKEN: ${{ steps.source-token.outputs.token }}
         run: python tools/audit_repository_governance.py --config registry/peos/repository-governance.json
 
-      - name: Report that source repository access is not configured
+      - name: Audit Engineering-System when the source App is not configured
+        if: ${{ steps.app-config.outputs.enabled != 'true' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/audit_repository_governance.py --config registry/peos/repository-governance.json --sink-only
+
+      - name: Report external repositories not checked
         if: ${{ steps.app-config.outputs.enabled != 'true' }}
         run: |
-          echo "Repository governance audit skipped."
-          echo "Install the read-only EGM Review App on the three source repositories and configure EGM_REVIEW_APP_CLIENT_ID plus EGM_REVIEW_APP_PRIVATE_KEY in Engineering-System."
-          echo "No source repository was queried and no ruleset was changed."
+          {
+            echo "## External repository audit not run"
+            echo
+            echo "Only Engineering-System was audited. The three source repositories remain not_checked until the read-only App is installed and configured."
+            echo "No source repository was queried and no ruleset was changed."
+          } >> "$GITHUB_STEP_SUMMARY"
