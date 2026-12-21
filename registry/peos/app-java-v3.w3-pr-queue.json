@@ -895,9 +895,9 @@
       "base_branch": "main",
       "base_sha": "866af7f9c55715cc17d97fa887acdab7ebc9c220",
       "head_branch": "fix/coderabbit-skipped-file-coverage-20261220",
-      "head_sha": "900ecf96d2e30c6ad603369022e7fe22323d9acb",
+      "head_sha": "07620cb8f2d4f18d4234604d56620710620b8ff1",
       "head_repository": "waelhe/app-java-v3",
-      "updated_at": "2026-12-21T07:50:12Z",
+      "updated_at": "2026-12-21T11:19:56Z",
       "category": "review_coverage",
       "merge_policy": "ordinary_review_required",
       "base_relation": "base_matches_current_main",
@@ -911,7 +911,8 @@
         "compare_url": null
       },
       "observed_workflows": "not_collected_in_this_queue_capture; exact-head Check Runs, commit statuses, reviews and review-thread state are separate evidence and are not represented here",
-      "assessment": "CI review-coverage verifier correction; current-head validation and independent review remain necessary."
+      "assessment": "CI review-coverage verifier correction; current-head validation and independent review remain necessary.",
+      "changed_files": 2
     }
   ],
   "anomalies": [
@@ -922,7 +923,8 @@
     "No open PR base is ahead of main or diverged. The 29 stale-base branches were not synchronized; base evidence is not permission to rewrite or merge branches.",
     "PR #837 is closed and merged into PR #787's integration branch; it is retained only as a disposition record.",
     "Exact-head Check Runs, commit statuses, review verdicts, processed-file declarations and review-thread state were not recaptured in this W3 queue snapshot. The 2026-11-29 exact-head evidence remains historical; the 2026-12-10 live supplement is also historical.",
-    "PR #787 remains the single full-commerce candidate; PRs #806-#811 remain tracking-only and DO NOT MERGE."
+    "PR #787 remains the single full-commerce candidate; PRs #806-#811 remain tracking-only and DO NOT MERGE.",
+    "PR #875 exact-head refresh: recaptured after the branch advanced to 07620cb8f2d4f18d4234604d56620710620b8ff1; earlier 900ecf9 review/check evidence is not counted as current."
   ],
-  "assessment": "Read-only W3 queue recapture against app-java-v3/main@866af7f9 on 2026-12-21. Queue/base ancestry proofs are current for this capture only. CI/review evidence and owner authorization are separate and have not been refreshed here. No branch synchronization, review action, merge or source mutation is authorized by this snapshot."
+  "assessment": "W3 queue remains a 31-PR capture against app-java-v3/main@866af7f9. PR #875 head SHA was refreshed on 2026-12-21 after an update; all other queue rows retain the initially verified heads. Exact-head status/review and thread evidence are separate captures; no branch sync, approval or merge is inferred."
 }
