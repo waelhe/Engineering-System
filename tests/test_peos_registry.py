@@ -3,7 +3,7 @@ import json
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from tools.peos_validate import validate_registry, validate_w3_base_comparisons, validate_w3_check_evidence
+from tools.peos_validate import validate_registry, validate_w3_base_comparisons, validate_w3_check_evidence, validate_w3_review_threads
 
 
 def test_w0_inventory_is_consistent():
@@ -203,38 +203,39 @@ def test_w5_w6_w7_snapshots_are_schema_valid_and_keep_unknowns_explicit():
     for kind, relative_path in paths.items():
         payload = json.loads((root / relative_path).read_text(encoding="utf-8"))
         assert payload["kind"] == kind
-        expected_snapshot_date = "2026-11-29" if kind == "w3_pr_queue_snapshot" else "2026-11-21"
+        expected_snapshot_date = "2026-12-21" if kind == "w3_pr_queue_snapshot" else "2026-11-21"
         assert payload["snapshot_date"] == expected_snapshot_date
         assert not list(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(payload))
         payloads[kind] = payload
 
     w3 = payloads["w3_pr_queue_snapshot"]
     w3_by_number = {item["pr_number"]: item for item in w3["records"]}
-    assert len(w3_by_number) == 25
+    assert len(w3_by_number) == 31
+    assert w3["open_pr_count"] == 31
+    assert w3["sources"][0]["commit_sha"] == "866af7f9c55715cc17d97fa887acdab7ebc9c220"
     assert w3_by_number[787]["merge_policy"] == "single_full_commerce_candidate"
+    assert w3_by_number[787]["base_relation"] == "base_behind_current_main"
+    assert w3_by_number[787]["base_comparison"]["ahead_by"] == 2
+    assert w3_by_number[787]["base_comparison"]["behind_by"] == 0
     assert all(w3_by_number[number]["merge_policy"] == "tracking_only_do_not_merge" for number in range(806, 812))
-    assert w3_by_number[837]["base_relation"] == "stacked_base_behind_candidate"
+    assert all(w3_by_number[number]["base_relation"] == "base_behind_current_main" for number in range(806, 812))
     assert w3_by_number[840]["draft"] is True
-    assert 839 not in w3_by_number
-    assert w3["sources"][0]["commit_sha"] == "9b5e29afd0a5a344a8ac04a51a51da32fe134d10"
-    assert w3_by_number[787]["base_relation"] == "base_matches_current_main"
-    assert w3_by_number[787]["base_comparison"]["status"] == "identical"
-    assert all(w3_by_number[number]["base_relation"] == "base_matches_current_main" for number in range(806, 812))
-    assert w3_by_number[832]["base_relation"] == "base_matches_current_main"
-    assert w3_by_number[832]["base_sha"] == w3["sources"][0]["commit_sha"]
-    assert w3_by_number[832]["base_comparison"]["status"] == "identical"
-    assert w3_by_number[832]["base_comparison"]["ahead_by"] == 0
-    assert w3_by_number[832]["base_comparison"]["behind_by"] == 0
-    assert w3["special_rules"]["stacked_prs"][0]["ahead_by"] == 7
-    stack_proof = w3["special_rules"]["stacked_prs"][0]
-    assert stack_proof["behind_by"] == 0
-    assert stack_proof["compare_url"].endswith(f"/compare/{stack_proof['base_sha']}...{stack_proof['candidate_head_sha']}")
-    assert sum(item["base_branch"] == "main" for item in w3["records"]) == 24
-    assert sum(item["base_relation"] == "base_matches_current_main" for item in w3["records"]) == 24
-    assert sum(item["base_relation"] == "base_behind_current_main" for item in w3["records"]) == 0
+    assert 837 not in w3_by_number
+    assert w3["special_rules"]["stacked_prs"] == []
+    assert w3["dispositions"][0]["pr_number"] == 837
+    assert w3["dispositions"][0]["merged"] is True
+    assert w3["dispositions"][0]["merge_commit_is_candidate_head"] is True
+    assert w3_by_number[874]["merge_policy"] == "not_authorized_pending_adjudication"
+    assert w3_by_number[875]["category"] == "review_coverage"
+    assert sum(item["base_branch"] == "main" for item in w3["records"]) == 31
+    assert sum(item["base_relation"] == "base_matches_current_main" for item in w3["records"]) == 2
+    assert sum(item["base_relation"] == "base_behind_current_main" for item in w3["records"]) == 29
     assert sum(item["base_relation"] == "base_diverged_from_current_main" for item in w3["records"]) == 0
-    assert w3_by_number[850]["category"] == "unclassified"
-    assert w3_by_number[850]["merge_policy"] == "not_authorized_pending_adjudication"
+    assert w3["base_sha_distribution"] == {
+        "9b5e29afd0a5a344a8ac04a51a51da32fe134d10": 15,
+        "5969f00578961be291ef3ad6b7f90fb6aa275bdc": 14,
+        "866af7f9c55715cc17d97fa887acdab7ebc9c220": 2,
+    }
 
     w5 = {item["pr_number"]: item for item in payloads["w5_backend_commerce_snapshot"]["records"]}
     assert w5[787]["state"] == "open"
@@ -558,7 +559,7 @@ def test_w3_base_comparison_validator_rejects_incorrect_relation_label():
     root = Path(__file__).resolve().parents[1]
     payload = json.loads((root / "registry/peos/app-java-v3.w3-pr-queue.json").read_text(encoding="utf-8"))
     stale = next(item for item in payload["records"] if item["pr_number"] == 787)
-    stale["base_relation"] = "base_behind_current_main"
+    stale["base_relation"] = "base_matches_current_main"
     errors = validate_w3_base_comparisons(payload)
     assert any("does not match Compare API result" in error for error in errors)
 
@@ -582,7 +583,7 @@ def test_w3_base_comparison_validator_rejects_mismatched_comparison_url():
 
 
 
-def test_w3_exact_head_check_evidence_is_complete_and_matches_queue():
+def test_w3_current_exact_head_check_evidence_covers_current_queue():
     root = Path(__file__).resolve().parents[1]
     queue = json.loads(
         (root / "registry/peos/app-java-v3.w3-pr-queue.json").read_text(encoding="utf-8")
@@ -590,7 +591,27 @@ def test_w3_exact_head_check_evidence_is_complete_and_matches_queue():
     evidence = json.loads(
         (root / "registry/peos/app-java-v3.w3-pr-checks.json").read_text(encoding="utf-8")
     )
+    assert evidence["snapshot_date"] == "2026-12-21"
+    assert evidence["sources"][0]["commit_sha"] == queue["sources"][0]["commit_sha"]
+    assert evidence["open_pr_count"] == queue["open_pr_count"] == 31
+    assert len(evidence["records"]) == 31
     assert validate_w3_check_evidence(evidence, queue) == []
+
+    summary = {k: 0 for k in ("checks", "reviews", "statuses", "current_reviews", "approvals", "changes", "coderabbit", "coderabbit_coverage")}
+    for item in evidence["records"]:
+        summary["checks"] += len(item["check_runs"])
+        summary["reviews"] += len(item["reviews"])
+        summary["statuses"] += len(item["commit_statuses"])
+        summary["current_reviews"] += item["check_summary"]["current_head_review_count"]
+        summary["approvals"] += item["check_summary"]["current_head_approval_count"]
+        summary["changes"] += item["check_summary"]["current_head_changes_requested_count"]
+        summary["coderabbit"] += item["check_summary"]["current_head_coderabbit_review_count"]
+        summary["coderabbit_coverage"] += item["check_summary"]["current_head_coderabbit_file_declaration_count"]
+    assert summary == {
+        "checks": 1046, "reviews": 694, "statuses": 31,
+        "current_reviews": 6, "approvals": 4, "changes": 0,
+        "coderabbit": 5, "coderabbit_coverage": 0,
+    }
 
     stale = json.loads(json.dumps(evidence))
     stale_record = next(item for item in stale["records"] if item["pr_number"] == 820)
@@ -603,3 +624,108 @@ def test_w3_exact_head_check_evidence_is_complete_and_matches_queue():
     status_record["commit_statuses"][0]["queried_sha"] = "0" * 40
     errors = validate_w3_check_evidence(stale, queue)
     assert any("commit status" in item and "queried exact head_sha" in item for item in errors)
+
+
+def test_w3_historical_check_evidence_remains_bound_to_its_archived_queue():
+    root = Path(__file__).resolve().parents[1]
+    queue = json.loads(
+        (root / "registry/peos/history/app-java-v3.w3-pr-queue-2026-11-29.json").read_text(encoding="utf-8")
+    )
+    evidence = json.loads(
+        (root / "registry/peos/history/app-java-v3.w3-pr-checks-2026-11-29.json").read_text(encoding="utf-8")
+    )
+    current_queue = json.loads(
+        (root / "registry/peos/app-java-v3.w3-pr-queue.json").read_text(encoding="utf-8")
+    )
+    assert evidence["snapshot_date"] == queue["snapshot_date"] == "2026-11-29"
+    assert queue["sources"][0]["commit_sha"] == evidence["sources"][0]["commit_sha"]
+    assert validate_w3_check_evidence(evidence, queue) == []
+    assert validate_w3_check_evidence(evidence, current_queue)
+
+
+def test_w3_current_queue_records_pr837_as_merged_disposition_not_open_stack():
+    root = Path(__file__).resolve().parents[1]
+    queue = json.loads(
+        (root / "registry/peos/app-java-v3.w3-pr-queue.json").read_text(encoding="utf-8")
+    )
+    records = {item["pr_number"]: item for item in queue["records"]}
+    disposition = next(item for item in queue["dispositions"] if item["pr_number"] == 837)
+    assert 837 not in records
+    assert disposition["state"] == "closed"
+    assert disposition["merged"] is True
+    assert disposition["candidate_pr"] == 787
+    assert disposition["merge_commit_sha"] == records[787]["head_sha"]
+
+
+def test_w3_review_thread_snapshot_covers_all_current_heads_without_claiming_approval():
+    root = Path(__file__).resolve().parents[1]
+    queue = json.loads(
+        (root / "registry/peos/app-java-v3.w3-pr-queue.json").read_text(encoding="utf-8")
+    )
+    threads = json.loads(
+        (root / "registry/peos/app-java-v3.w3-review-threads.json").read_text(encoding="utf-8")
+    )
+    checks = json.loads(
+        (root / "registry/peos/app-java-v3.w3-pr-checks.json").read_text(encoding="utf-8")
+    )
+
+    assert threads["captured_pr_count"] == threads["open_pr_count"] == queue["open_pr_count"] == 31
+    assert threads["total_threads"] == 954
+    assert threads["resolved_threads"] == 490
+    assert threads["unresolved_threads"] == 464
+    assert validate_w3_review_threads(threads, queue) == []
+
+    records = {item["pr_number"]: item for item in threads["records"]}
+    checks_by_pr = {item["pr_number"]: item for item in checks["records"]}
+    # Closed discussion threads are not an approval signal.
+    assert records[787]["unresolved_count"] == 0
+    assert checks_by_pr[787]["check_summary"]["current_head_approval_count"] == 0
+
+    tracking_unresolved = sum(records[number]["unresolved_count"] for number in range(806, 812))
+    ordinary_unresolved = sum(records[number]["unresolved_count"] for number in (816, 833, 840, 861))
+    assert tracking_unresolved == 452
+    assert ordinary_unresolved == 12
+
+
+def test_w3_review_thread_snapshot_rejects_stale_heads_and_inconsistent_counts():
+    root = Path(__file__).resolve().parents[1]
+    queue = json.loads(
+        (root / "registry/peos/app-java-v3.w3-pr-queue.json").read_text(encoding="utf-8")
+    )
+    threads = json.loads(
+        (root / "registry/peos/app-java-v3.w3-review-threads.json").read_text(encoding="utf-8")
+    )
+
+    stale = json.loads(json.dumps(threads))
+    next(item for item in stale["records"] if item["pr_number"] == 875)["head_sha"] = "0" * 40
+    errors = validate_w3_review_threads(stale, queue)
+    assert any("not bound to the current queued head SHA" in error for error in errors)
+
+    stale = json.loads(json.dumps(threads))
+    next(item for item in stale["records"] if item["pr_number"] == 833)["unresolved_count"] += 1
+    errors = validate_w3_review_threads(stale, queue)
+    assert any("unresolved_count summary is inconsistent" in error for error in errors)
+
+
+def test_w3_pr816_resolved_threads_are_reflected_in_current_capture():
+    root = Path(__file__).resolve().parents[1]
+    threads = json.loads(
+        (root / "registry/peos/app-java-v3.w3-review-threads.json").read_text(encoding="utf-8")
+    )
+    record = next(item for item in threads["records"] if item["pr_number"] == 816)
+    assert record["thread_count"] == 25
+    assert record["resolved_count"] == 25
+    assert record["unresolved_count"] == 0
+
+
+def test_w3_pr840_thread_inventory_retains_the_owner_gated_email_policy():
+    root = Path(__file__).resolve().parents[1]
+    threads = json.loads(
+        (root / "registry/peos/app-java-v3.w3-review-threads.json").read_text(encoding="utf-8")
+    )
+    record = next(item for item in threads["records"] if item["pr_number"] == 840)
+    unresolved = [item for item in record["threads"] if not item["is_resolved"]]
+    assert record["thread_count"] == 22
+    assert record["resolved_count"] == 21
+    assert record["unresolved_count"] == 1
+    assert unresolved[0]["id"] == "PRRT_kwDOSDmQP869pAcs"

@@ -381,6 +381,104 @@ def validate_w3_check_evidence(snapshot: dict[str, Any], queue: dict[str, Any]) 
     return errors
 
 
+
+def validate_w3_review_threads(snapshot: dict[str, Any], queue: dict[str, Any]) -> list[str]:
+    """Bind every review-thread resolution record to the exact W3 PR head."""
+    errors: list[str] = []
+    queue_source = next(
+        (item for item in queue.get("sources", []) if item.get("repository") == "waelhe/app-java-v3"),
+        {},
+    )
+    evidence_source = next(
+        (item for item in snapshot.get("sources", []) if item.get("repository") == "waelhe/app-java-v3"),
+        {},
+    )
+    if (
+        evidence_source.get("ref") != "main"
+        or evidence_source.get("commit_sha") != queue_source.get("commit_sha")
+        or snapshot.get("snapshot_date") != queue.get("snapshot_date")
+    ):
+        errors.append("W3 review-thread evidence must match the current queue source SHA and snapshot date")
+
+    queue_records = {
+        item.get("pr_number"): item
+        for item in queue.get("records", [])
+        if isinstance(item.get("pr_number"), int)
+    }
+    evidence_list = snapshot.get("records", [])
+    numbers = [item.get("pr_number") for item in evidence_list]
+    evidence_by_number = {
+        item.get("pr_number"): item
+        for item in evidence_list
+        if isinstance(item.get("pr_number"), int)
+    }
+    if (
+        snapshot.get("open_pr_count") != queue.get("open_pr_count")
+        or snapshot.get("captured_pr_count") != queue.get("open_pr_count")
+        or len(evidence_list) != queue.get("open_pr_count")
+    ):
+        errors.append("W3 review-thread evidence must cover the complete open-PR queue")
+    if len(numbers) != len(set(numbers)):
+        errors.append("W3 review-thread PR numbers must be unique")
+    if set(evidence_by_number) != set(queue_records):
+        errors.append("W3 review-thread evidence must cover exactly the current W3 open-PR inventory")
+
+    all_thread_ids: set[str] = set()
+    total_threads = resolved_threads = unresolved_threads = 0
+    for number, queued in queue_records.items():
+        record = evidence_by_number.get(number)
+        if record is None:
+            continue
+        label = f"W3 review-thread evidence PR #{number}"
+        if record.get("head_sha") != queued.get("head_sha"):
+            errors.append(f"{label}: thread evidence is not bound to the current queued head SHA")
+        threads = record.get("threads", [])
+        if not isinstance(threads, list):
+            errors.append(f"{label}: threads must be an array")
+            continue
+        resolved = 0
+        unresolved = 0
+        local_ids: set[str] = set()
+        for thread in threads:
+            thread_id = thread.get("id")
+            if not isinstance(thread_id, str) or not thread_id:
+                errors.append(f"{label}: every thread must have a non-empty GraphQL node ID")
+            elif thread_id in local_ids or thread_id in all_thread_ids:
+                errors.append(f"{label}: duplicate review-thread ID {thread_id}")
+            else:
+                local_ids.add(thread_id)
+                all_thread_ids.add(thread_id)
+            state = thread.get("is_resolved")
+            if state is True:
+                resolved += 1
+            elif state is False:
+                unresolved += 1
+            else:
+                errors.append(f"{label}: every thread must record an explicit resolved boolean")
+            count = thread.get("comment_count")
+            if not isinstance(count, int) or isinstance(count, bool) or count < 1:
+                errors.append(f"{label}: every thread must have at least one comment")
+        if record.get("thread_count") != len(threads):
+            errors.append(f"{label}: thread_count summary is inconsistent")
+        if record.get("resolved_count") != resolved:
+            errors.append(f"{label}: resolved_count summary is inconsistent")
+        if record.get("unresolved_count") != unresolved:
+            errors.append(f"{label}: unresolved_count summary is inconsistent")
+        total_threads += len(threads)
+        resolved_threads += resolved
+        unresolved_threads += unresolved
+
+    if snapshot.get("total_threads") != total_threads:
+        errors.append("W3 review-thread total_threads summary is inconsistent")
+    if snapshot.get("resolved_threads") != resolved_threads:
+        errors.append("W3 review-thread resolved_threads summary is inconsistent")
+    if snapshot.get("unresolved_threads") != unresolved_threads:
+        errors.append("W3 review-thread unresolved_threads summary is inconsistent")
+    if resolved_threads + unresolved_threads != total_threads:
+        errors.append("W3 review-thread resolved and unresolved totals must equal total_threads")
+    return errors
+
+
 def validate_registry(root: Path = ROOT) -> list[str]:
     errors: list[str] = validate_auxiliary_registries(root)
     errors.extend(validate_w8_recovery_gates(root))
@@ -691,6 +789,7 @@ def validate_registry(root: Path = ROOT) -> list[str]:
     current_snapshots = [
         ("w3_pr_queue_snapshot", "app-java-v3.w3-pr-queue.json"),
         ("w3_pr_check_snapshot", "app-java-v3.w3-pr-checks.json"),
+        ("w3_review_thread_snapshot", "app-java-v3.w3-review-threads.json"),
         ("w5_backend_commerce_snapshot", "app-java-v3.w5-backend-commerce.json"),
         ("w6_client_delivery_snapshot", "clients.w6-current.json"),
         ("w7_operations_snapshot", "operations.w7-current.json"),
@@ -744,33 +843,123 @@ def validate_registry(root: Path = ROOT) -> list[str]:
     for number in range(806, 812):
         if w3_records.get(number, {}).get("merge_policy") != "tracking_only_do_not_merge":
             errors.append(f"W3 PR #{number} must remain a tracking-only, do-not-merge review shard")
-    stacked = w3_records.get(837, {})
-    stacked_proof = (w3.get("special_rules", {}).get("stacked_prs") or [{}])[0]
-    stacked_relation = stacked.get("base_relation")
-    stacked_ahead = stacked_proof.get("ahead_by")
-    if (
-        stacked_relation not in {"stacked_base_behind_candidate", "stacked_base_matches_candidate"}
-        or stacked.get("base_branch") != w3_records.get(787, {}).get("head_branch")
-        or stacked.get("base_sha") != stacked_proof.get("base_sha")
-        or stacked_proof.get("candidate_pr") != 787
-        or stacked_proof.get("candidate_head_sha") != w3_records.get(787, {}).get("head_sha")
-        or stacked_proof.get("comparison_status") not in {"ahead", "identical"}
-        or not isinstance(stacked_ahead, int)
-        or stacked_ahead < 0
-        or stacked_proof.get("behind_by") != 0
-        or not isinstance(stacked_proof.get("compare_url"), str)
-        or not stacked_proof.get("compare_url", "").endswith(
-            f"/compare/{stacked.get('base_sha')}...{w3_records.get(787, {}).get('head_sha')}"
+    stacked = w3_records.get(837)
+    if stacked is not None:
+        stacked_proof = (w3.get("special_rules", {}).get("stacked_prs") or [{}])[0]
+        stacked_relation = stacked.get("base_relation")
+        stacked_ahead = stacked_proof.get("ahead_by")
+        if (
+            stacked_relation not in {"stacked_base_behind_candidate", "stacked_base_matches_candidate"}
+            or stacked.get("base_branch") != w3_records.get(787, {}).get("head_branch")
+            or stacked.get("base_sha") != stacked_proof.get("base_sha")
+            or stacked_proof.get("candidate_pr") != 787
+            or stacked_proof.get("candidate_head_sha") != w3_records.get(787, {}).get("head_sha")
+            or stacked_proof.get("comparison_status") not in {"ahead", "identical"}
+            or not isinstance(stacked_ahead, int)
+            or stacked_ahead < 0
+            or stacked_proof.get("behind_by") != 0
+            or not isinstance(stacked_proof.get("compare_url"), str)
+            or not stacked_proof.get("compare_url", "").endswith(
+                f"/compare/{stacked.get('base_sha')}...{w3_records.get(787, {}).get('head_sha')}"
+            )
+            or (stacked_proof.get("comparison_status") == "ahead" and stacked_ahead <= 0)
+            or (stacked_proof.get("comparison_status") == "identical" and stacked_ahead != 0)
+            or (stacked_relation == "stacked_base_behind_candidate" and stacked_ahead <= 0)
+            or (stacked_relation == "stacked_base_matches_candidate" and stacked_ahead != 0)
+        ):
+            errors.append("W3 PR #837 must retain an exact Compare API proof against the current #787 head")
+    else:
+        disposition = next(
+            (
+                item for item in w3.get("dispositions", [])
+                if item.get("pr_number") == 837
+            ),
+            {},
         )
-        or (stacked_proof.get("comparison_status") == "ahead" and stacked_ahead <= 0)
-        or (stacked_proof.get("comparison_status") == "identical" and stacked_ahead != 0)
-        or (stacked_relation == "stacked_base_behind_candidate" and stacked_ahead <= 0)
-        or (stacked_relation == "stacked_base_matches_candidate" and stacked_ahead != 0)
-    ):
-        errors.append("W3 PR #837 must retain an exact Compare API proof against the current #787 head")
+        candidate_head = w3_records.get(787, {}).get("head_sha")
+        if (
+            disposition.get("state") != "closed"
+            or disposition.get("merged") is not True
+            or disposition.get("candidate_pr") != 787
+            or disposition.get("candidate_head_sha") != candidate_head
+            or disposition.get("merge_commit_sha") != candidate_head
+            or disposition.get("merge_commit_is_candidate_head") is not True
+        ):
+            errors.append("W3 PR #837 must either retain a live stack proof or a verified merged disposition into #787")
 
     w3_check_evidence = current_payloads.get("w3_pr_check_snapshot", {})
+    check_source = next(
+        (
+            item for item in w3_check_evidence.get("sources", [])
+            if item.get("repository") == "waelhe/app-java-v3"
+        ),
+        {},
+    )
+    if (
+        check_source.get("ref") != "main"
+        or check_source.get("commit_sha") != w3_source.get("commit_sha")
+        or w3_check_evidence.get("snapshot_date") != w3.get("snapshot_date")
+        or w3_check_evidence.get("open_pr_count") != w3.get("open_pr_count")
+    ):
+        errors.append("W3 current Check Run/review snapshot must match the current queue capture")
     errors.extend(validate_w3_check_evidence(w3_check_evidence, w3))
+
+    w3_review_threads = current_payloads.get("w3_review_thread_snapshot", {})
+    errors.extend(validate_w3_review_threads(w3_review_threads, w3))
+
+    # Preserve the 2026-11-29 exact-head capture as an immutable pair. It is
+    # validated against its archived queue and never promoted to current proof.
+    history_queue_path = (
+        root / "registry" / "peos" / "history"
+        / "app-java-v3.w3-pr-queue-2026-11-29.json"
+    )
+    history_checks_path = (
+        root / "registry" / "peos" / "history"
+        / "app-java-v3.w3-pr-checks-2026-11-29.json"
+    )
+    try:
+        historical_queue = read_json(history_queue_path)
+        historical_checks = read_json(history_checks_path)
+        historical_source = next(
+            (
+                item for item in historical_queue.get("sources", [])
+                if item.get("repository") == "waelhe/app-java-v3"
+            ),
+            {},
+        )
+        historical_check_source = next(
+            (
+                item for item in historical_checks.get("sources", [])
+                if item.get("repository") == "waelhe/app-java-v3"
+            ),
+            {},
+        )
+        if (
+            historical_queue.get("snapshot_date") != "2026-11-29"
+            or historical_checks.get("snapshot_date") != historical_queue.get("snapshot_date")
+            or historical_source.get("ref") != historical_check_source.get("ref")
+            or historical_source.get("commit_sha") != historical_check_source.get("commit_sha")
+            or historical_queue.get("open_pr_count") != historical_checks.get("open_pr_count")
+        ):
+            errors.append("W3 historical queue/check archive is not an exact same-capture pair")
+        if current_schema is not None:
+            for label, payload in (
+                ("historical W3 queue", historical_queue),
+                ("historical W3 checks", historical_checks),
+            ):
+                archived_errors = list(
+                    Draft202012Validator(
+                        current_schema, format_checker=FormatChecker()
+                    ).iter_errors(payload)
+                )
+                for item in archived_errors:
+                    errors.append(
+                        f"{label}: {'/'.join(map(str, item.absolute_path))}: {item.message}"
+                    )
+        errors.extend(validate_w3_base_comparisons(historical_queue))
+        errors.extend(validate_w3_check_evidence(historical_checks, historical_queue))
+    except ValueError as exc:
+        errors.append(f"missing/invalid historical W3 queue/check archive: {exc}")
 
     w5 = current_payloads.get("w5_backend_commerce_snapshot", {})
     w5_source = next(

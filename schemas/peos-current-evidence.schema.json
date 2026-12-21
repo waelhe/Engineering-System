@@ -21,7 +21,8 @@
         "w6_client_delivery_snapshot",
         "w7_operations_snapshot",
         "w3_pr_queue_snapshot",
-        "w3_pr_check_snapshot"
+        "w3_pr_check_snapshot",
+        "w3_review_thread_snapshot"
       ]
     },
     "snapshot_date": {
@@ -107,6 +108,10 @@
     "assessment": {
       "type": "string",
       "minLength": 20
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
     }
   },
   "additionalProperties": true,
@@ -663,6 +668,149 @@
                     }
                   },
                   "additionalProperties": true
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "w3_review_thread_snapshot"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "captured_at",
+          "open_pr_count",
+          "captured_pr_count",
+          "total_threads",
+          "resolved_threads",
+          "unresolved_threads"
+        ],
+        "properties": {
+          "captured_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "open_pr_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "captured_pr_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "total_threads": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "resolved_threads": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unresolved_threads": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "records": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "pr_number",
+                "head_sha",
+                "thread_count",
+                "resolved_count",
+                "unresolved_count",
+                "threads",
+                "assessment"
+              ],
+              "properties": {
+                "pr_number": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "head_sha": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                },
+                "thread_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "resolved_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "unresolved_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "threads": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "is_resolved",
+                      "path",
+                      "line",
+                      "outdated",
+                      "comment_count",
+                      "last_comment_at"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 5
+                      },
+                      "is_resolved": {
+                        "type": "boolean"
+                      },
+                      "path": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "line": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 1
+                      },
+                      "outdated": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "comment_count": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "last_comment_at": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "date-time"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
                 }
               },
               "additionalProperties": true
