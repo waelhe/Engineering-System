@@ -3,7 +3,7 @@ import json
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from tools.peos_validate import validate_registry, validate_w3_base_comparisons, validate_w3_check_evidence
+from tools.peos_validate import validate_registry, validate_w3_base_comparisons, validate_w3_check_evidence, validate_w3_review_threads
 
 
 def test_w0_inventory_is_consistent():
@@ -655,3 +655,53 @@ def test_w3_current_queue_records_pr837_as_merged_disposition_not_open_stack():
     assert disposition["merged"] is True
     assert disposition["candidate_pr"] == 787
     assert disposition["merge_commit_sha"] == records[787]["head_sha"]
+
+
+def test_w3_review_thread_snapshot_covers_all_current_heads_without_claiming_approval():
+    root = Path(__file__).resolve().parents[1]
+    queue = json.loads(
+        (root / "registry/peos/app-java-v3.w3-pr-queue.json").read_text(encoding="utf-8")
+    )
+    threads = json.loads(
+        (root / "registry/peos/app-java-v3.w3-review-threads.json").read_text(encoding="utf-8")
+    )
+    checks = json.loads(
+        (root / "registry/peos/app-java-v3.w3-pr-checks.json").read_text(encoding="utf-8")
+    )
+
+    assert threads["captured_pr_count"] == threads["open_pr_count"] == queue["open_pr_count"] == 31
+    assert threads["total_threads"] == 954
+    assert threads["resolved_threads"] == 484
+    assert threads["unresolved_threads"] == 470
+    assert validate_w3_review_threads(threads, queue) == []
+
+    records = {item["pr_number"]: item for item in threads["records"]}
+    checks_by_pr = {item["pr_number"]: item for item in checks["records"]}
+    # Closed discussion threads are not an approval signal.
+    assert records[787]["unresolved_count"] == 0
+    assert checks_by_pr[787]["check_summary"]["current_head_approval_count"] == 0
+
+    tracking_unresolved = sum(records[number]["unresolved_count"] for number in range(806, 812))
+    ordinary_unresolved = sum(records[number]["unresolved_count"] for number in (816, 833, 840, 861))
+    assert tracking_unresolved == 452
+    assert ordinary_unresolved == 18
+
+
+def test_w3_review_thread_snapshot_rejects_stale_heads_and_inconsistent_counts():
+    root = Path(__file__).resolve().parents[1]
+    queue = json.loads(
+        (root / "registry/peos/app-java-v3.w3-pr-queue.json").read_text(encoding="utf-8")
+    )
+    threads = json.loads(
+        (root / "registry/peos/app-java-v3.w3-review-threads.json").read_text(encoding="utf-8")
+    )
+
+    stale = json.loads(json.dumps(threads))
+    next(item for item in stale["records"] if item["pr_number"] == 875)["head_sha"] = "0" * 40
+    errors = validate_w3_review_threads(stale, queue)
+    assert any("not bound to the current queued head SHA" in error for error in errors)
+
+    stale = json.loads(json.dumps(threads))
+    next(item for item in stale["records"] if item["pr_number"] == 833)["unresolved_count"] += 1
+    errors = validate_w3_review_threads(stale, queue)
+    assert any("unresolved_count summary is inconsistent" in error for error in errors)

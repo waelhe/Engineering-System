@@ -80,7 +80,7 @@ Every main-targeting PR has a Compare API proof in the machine-readable registry
 
 This queue capture includes the current title, base/head branch and SHA, draft state, changed-file count, update timestamp, and Compare API proof. It does **not** capture current Check Runs, commit statuses, submitted reviews, review-thread resolution, CodeRabbit processed-file declarations or current merge authorization.
 
-The 2026-11-29 complete W3 queue/check snapshots and the 2026-12-10 supplemental observation remain immutable historical evidence. The 2026-12-21 exact-head capture below now binds Check Runs, commit statuses and reviews to all 31 live PR heads. Review-thread resolution is not included in this capture.
+The 2026-11-29 complete W3 queue/check snapshots and the 2026-12-10 supplemental observation remain immutable historical evidence. The 2026-12-21 exact-head capture binds Check Runs, commit statuses and review submissions to all 31 live PR heads. A separate review-thread capture now records resolved/unresolved state across all 31 heads.
 
 ## Source links
 
@@ -98,7 +98,7 @@ The complete exact-head check snapshot from 2026-11-29 remains unchanged at `reg
 
 ## Current exact-head checks and reviews
 
-Captured: `2026-12-21T09:17:11Z` (UTC). Source: `waelhe/app-java-v3/main@866af7f9c55715cc17d97fa887acdab7ebc9c220`.
+Captured: `2026-12-21T11:30:06Z` (UTC); PR #875 refreshed on its latest head. Source: `waelhe/app-java-v3/main@866af7f9c55715cc17d97fa887acdab7ebc9c220`.
 
 | Measure | Current capture |
 |---|---:|
@@ -110,7 +110,7 @@ Captured: `2026-12-21T09:17:11Z` (UTC). Source: `waelhe/app-java-v3/main@866af7f
 | Check Run conclusions: neutral | 22 |
 | Check Run conclusions: cancelled | 71 |
 | Latest commit status contexts | 31 |
-| Submitted review records | 688 |
+| Submitted review records | 694 |
 | Reviews on exact current PR heads | 6 |
 | Exact-head approvals | 4 |
 | Exact-head changes requested | 0 |
@@ -119,4 +119,22 @@ Captured: `2026-12-21T09:17:11Z` (UTC). Source: `waelhe/app-java-v3/main@866af7f
 
 The high historical Check Run volume includes repeated runs across earlier PR commits; only the records queried for each currently open PR's exact head are represented in this snapshot. No conclusion was collapsed into a boolean success. The 4 approvals are not sufficient to satisfy review-coverage policy: all 5 current-head CodeRabbit review records lack the required processed-file declaration. PR #787 has 178 exact commit Check Run records and no review submitted on its current head. PRs #862, #863, #866 and #872–#874 have no review submissions in the captured endpoint response.
 
-The 2026-11-29 check snapshot was moved unchanged to `registry/peos/history/app-java-v3.w3-pr-checks-2026-11-29.json`, paired with its archived queue. The current snapshot occupies `registry/peos/app-java-v3.w3-pr-checks.json` and is bound to the 2026-12-21 live queue. Review-thread resolution was not collected and remains a separate unknown.
+The 2026-11-29 check snapshot was moved unchanged to `registry/peos/history/app-java-v3.w3-pr-checks-2026-11-29.json`, paired with its archived queue. The current snapshot occupies `registry/peos/app-java-v3.w3-pr-checks.json` and is bound to the 2026-12-21 live queue. PR #875 was refreshed to head `07620cb8f2d4f18d4234604d56620710620b8ff1` after its update; earlier `900ecf9` review/check evidence is historical.
+
+
+## Current review-thread resolution inventory
+
+Captured: `2026-12-21T11:32:16Z` (UTC), after confirming each PR head/base/draft against the W3 queue. The read-only GraphQL capture covers all 31 currently open PR heads.
+
+| Measure | Current capture |
+|---|---:|
+| Open PRs covered | 31 / 31 |
+| Review threads | 954 |
+| Resolved threads | 484 |
+| Unresolved threads | 470 |
+| Unresolved threads on tracking-only #806–#811 | 452 |
+| Unresolved threads on ordinary work PRs | 18 |
+
+The 452 unresolved threads on #806–#811 belong to review shards explicitly classified `tracking_only_do_not_merge`; they must not be merged independently. The remaining unresolved threads are on PR #816 (3), #833 (8), #840 (4) and #861 (3). The other open PRs have no unresolved inline review threads in this capture. PR #787 has no unresolved inline threads, but the exact-head review record still has no current-head approval: resolved conversation threads are not approval evidence.
+
+Thread state is stored separately in `registry/peos/app-java-v3.w3-review-threads.json`, schema-validated and SHA-bound to the matching W3 queue. It does not authorize merge, prove independent review coverage, or replace Check Run/review-submission evidence.
