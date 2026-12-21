@@ -87,6 +87,33 @@ def load_policy(path: Path) -> dict[str, Any]:
     return policy
 
 
+def github_ref_pattern_matches(pattern: str, ref: str) -> bool:
+    """Match GitHub ruleset ref globs with pathname-aware '*' and segment '**'.
+
+    GitHub ref ruleset patterns do not let '*' cross '/' boundaries. A
+    standalone '**' segment can consume zero or more complete path segments.
+    """
+    pattern_parts = pattern.split("/")
+    ref_parts = ref.split("/")
+
+    def match(pattern_index: int, ref_index: int) -> bool:
+        if pattern_index == len(pattern_parts):
+            return ref_index == len(ref_parts)
+        part = pattern_parts[pattern_index]
+        if part == "**":
+            return any(
+                match(pattern_index + 1, candidate)
+                for candidate in range(ref_index, len(ref_parts) + 1)
+            )
+        return (
+            ref_index < len(ref_parts)
+            and fnmatch.fnmatchcase(ref_parts[ref_index], part)
+            and match(pattern_index + 1, ref_index + 1)
+        )
+
+    return match(0, 0)
+
+
 def targets_branch(ruleset: dict[str, Any], branch: str) -> bool:
     conditions = ruleset.get("conditions") or {}
     ref_name = conditions.get("ref_name") or {}
@@ -97,12 +124,11 @@ def targets_branch(ruleset: dict[str, Any], branch: str) -> bool:
     def matches(pattern: str) -> bool:
         if pattern in {"~DEFAULT_BRANCH", "~ALL"}:
             return True
-        return fnmatch.fnmatchcase(target, pattern)
+        return github_ref_pattern_matches(pattern, target)
 
     matched = any(isinstance(value, str) and matches(value) for value in includes)
     excluded = any(isinstance(value, str) and matches(value) for value in excludes)
     return matched and not excluded
-
 
 def audit_repository(
     repository_policy: dict[str, Any],

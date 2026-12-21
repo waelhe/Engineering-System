@@ -88,3 +88,16 @@ No automatic redeploy, restart, environment-variable edit, database reset, crede
 ## 7. Machine-readable evidence
 
 The point-in-time record is `registry/peos/operations.w8-railway-current.json`, schema-checked by `schemas/peos-w8-railway-current.schema.json` and validated by `python tools/peos_w8_railway_validate.py`. The 2026-12-01 post-deployment and pre-deployment reports remain unchanged as historical captures.
+
+
+## 8. W8 schema v3 evidence binding
+
+The W8 schema/validator v3 introduced on 2026-12-21 keeps this capture unchanged but strengthens future recovery claims:
+
+- A PostgreSQL probe carries an explicit scope (`not_attempted`, `pre_deployment_gate`, or `recovery_attempt`). A recovery-attempt probe is bound to the deployment ID, deployed commit SHA, and the same recovery-attempt identifier; its timestamp must not predate deployment creation.
+- HTTP outcomes are captured per path. A recovery claim requires an actual 200 from `/actuator/health/readiness`, bound to the same deployment SHA/ID and recovery attempt; a generic page/root 200 is insufficient.
+- The backend repository's current-main SHA and deployment-verification current-main SHA are checked for consistency, and both duplicate `current_main_is_deployed` flags must agree with the SHA values.
+- Failed-build retention is derived from the failed-build timestamp and the provider's seven-day log-retention window. An empty log query alone is not treated as proof that a failure is outside retention or as an explanation of the failure.
+- The service status-card schema permits SUCCESS as well as FAILED; failure-only fields are mandatory only for FAILED observations.
+
+These are validation-contract changes only. They do not perform a database connection, HTTP probe, restart, deployment, credential change, or billing operation.

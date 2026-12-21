@@ -446,3 +446,23 @@ def test_audit_repository_rejects_extra_effective_merge_methods(monkeypatch):
     result = audit.audit_repository(policy()["repositories"][0], "read-only-token")
     assert result["status"] == "policy_gap"
     assert "pull_request.merge_methods" in result["missing_rules"]
+
+
+def test_github_ref_patterns_keep_single_star_within_one_path_segment():
+    assert audit.github_ref_pattern_matches("refs/heads/*", "refs/heads/main")
+    assert not audit.github_ref_pattern_matches("refs/heads/*", "refs/heads/release/stable")
+    assert audit.github_ref_pattern_matches("refs/heads/release/*", "refs/heads/release/stable")
+    assert not audit.github_ref_pattern_matches("refs/heads/release/*", "refs/heads/release/stable/hotfix")
+
+
+def test_github_ref_double_star_matches_nested_segments_and_exclusions():
+    assert audit.github_ref_pattern_matches("refs/heads/release/**/*", "refs/heads/release/stable")
+    assert audit.github_ref_pattern_matches("refs/heads/release/**/*", "refs/heads/release/stable/hotfix")
+    ruleset = {
+        "conditions": {"ref_name": {
+            "include": ["refs/heads/release/**/*"],
+            "exclude": ["refs/heads/release/private/**/*"],
+        }}
+    }
+    assert audit.targets_branch(ruleset, "release/stable/hotfix")
+    assert not audit.targets_branch(ruleset, "release/private/stable/hotfix")

@@ -16,9 +16,9 @@
 | Deployed branch / SHA | `main` / `5969f00578961be291ef3ad6b7f90fb6aa275bdc` |
 | Deployment | `1a9b7d37-ae03-49df-a896-cca7330fe0b0` — `SUCCESS` |
 
-## 2. Current provider state
+## 2. Historical provider state captured on 2026-12-01
 
-The latest read-only Railway environment status reports:
+The read-only Railway environment status at the 2026-12-01 capture reported:
 
 - Service state: **Online**.
 - Active deployment: **one**, status **SUCCESS**.
@@ -30,6 +30,8 @@ The latest read-only Railway environment status reports:
 - Railway domain inventory: `app-java-v3-production.up.railway.app`, target port 8080.
 
 This is a material change from the earlier same-day pre-deployment snapshot, which correctly recorded the service as Offline with no active deployment and a latest deployment in REMOVED state. That earlier evidence is retained in `docs/peos/w8-railway-status-recheck-2026-12-01.md` and `registry/peos/operations.w8-railway-predeployment-2026-12-01.json`; it is not overwritten.
+
+**Historical-status boundary:** this section records what Railway reported on 2026-12-01; it is not the current provider state. The 2026-12-20 recapture in `docs/peos/w8-railway-live-observation-2026-12-20.md` supersedes it and reports Offline, no active deployments, and a deployment-view discrepancy.
 
 ## 3. Independent HTTP verification boundary
 
@@ -75,4 +77,4 @@ No billing upgrade, restart, redeploy, variable edit, database migration, creden
 
 ## 7. Machine-readable evidence
 
-The current observation is stored in `registry/peos/operations.w8-railway-current.json`, checked by `schemas/peos-w8-railway-current.schema.json` and `tools/peos_w8_railway_validate.py`. The validator distinguishes Railway deployment state from end-to-end recovery and rejects a recovery claim without a successful deployment, HTTP 200 and a live database probe.
+This document is the historical 2026-12-01 narrative record. The current machine-readable observation is a separate 2026-12-20 capture in `registry/peos/operations.w8-railway-current.json`, checked by schema v3 at `schemas/peos-w8-railway-current.schema.json` and `tools/peos_w8_railway_validate.py`. It requires PostgreSQL SELECT 1 and `/actuator/health/readiness` evidence to be bound to the exact deployed commit, deployment ID and recovery attempt. No 2026-12-01 post-deployment JSON snapshot is retained in the current W8 registry; the narrative above remains historical evidence and is not substituted for the 2026-12-20 machine capture.

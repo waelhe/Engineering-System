@@ -145,11 +145,15 @@ Out of this repository's write boundary; tracked under W8. The
 check contexts; it is historical evidence, not a fresh source-repository
 audit. The current read-only auditor treats a hidden `bypass_actors` field as
 `visibility_limited`, not `verified`, because the source App is not configured
-and the GET response cannot establish that no bypass actors exist. The latest
-Railway record is the 2026-12-01 post-deployment observation: Online with one
-running replica, but independent HTTP resolution failed and no live PostgreSQL
-connection/query was performed. The historical SQLSTATE 53000 remains
-un-retested. No production mutation is claimed or performed from here.
+and the GET response cannot establish that no bypass actors exist. The 2026-12-01 post-deployment observation (Online with one running
+replica) is historical only. The latest read-only Railway capture is
+2026-12-20: the service is Offline, with no active deployments or pending work;
+deployment-history and service-status surfaces disagree (newest-created
+deployment REMOVED, separate older status card FAILED at BUILD_IMAGE). The
+current backend main SHA is not proven deployed. No fresh external readiness
+HTTP 200 or PostgreSQL SELECT 1 has been recorded; SQLSTATE 53000 remains
+historical and must not be asserted as the present cause. No production
+mutation is claimed or performed from here.
 
 ---
 
