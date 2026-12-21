@@ -89,3 +89,8 @@ The 2026-11-29 complete W3 queue/check snapshots and the 2026-12-10 supplemental
 - [Compare old base `9b5e29af` to captured main](https://github.com/waelhe/app-java-v3/compare/9b5e29afd0a5a344a8ac04a51a51da32fe134d10...866af7f9c55715cc17d97fa887acdab7ebc9c220)
 
 **Assessment:** Current W3 queue and base ancestry are known for this capture. Merge readiness, review approvals and CI health remain unknown/not revalidated until exact-head evidence is captured; base ancestry alone does not authorize branch synchronization or merge.
+
+
+## Historical check-snapshot binding
+
+The complete exact-head check snapshot from 2026-11-29 remains unchanged at `registry/peos/app-java-v3.w3-pr-checks.json`. Its source baseline is preserved at `registry/peos/history/app-java-v3.w3-pr-queue-2026-11-29.json`. PEOS validation checks each historical Check Run, commit status and review against that exact historical queue and SHA, while validating the 2026-12-21 queue independently. This prevents a historical review from being represented as a current approval and avoids rejecting a valid archive merely because the open-PR inventory later changed.

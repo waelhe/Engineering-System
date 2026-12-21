@@ -583,24 +583,50 @@ def test_w3_base_comparison_validator_rejects_mismatched_comparison_url():
 
 
 
-def test_w3_exact_head_check_evidence_is_complete_and_matches_queue():
+def test_w3_exact_head_check_evidence_is_complete_against_its_historical_queue():
     root = Path(__file__).resolve().parents[1]
-    queue = json.loads(
+    live_queue = json.loads(
         (root / "registry/peos/app-java-v3.w3-pr-queue.json").read_text(encoding="utf-8")
+    )
+    archived_queue = json.loads(
+        (
+            root / "registry/peos/history/"
+            "app-java-v3.w3-pr-queue-2026-11-29.json"
+        ).read_text(encoding="utf-8")
     )
     evidence = json.loads(
         (root / "registry/peos/app-java-v3.w3-pr-checks.json").read_text(encoding="utf-8")
     )
-    assert validate_w3_check_evidence(evidence, queue) == []
+
+    assert evidence["snapshot_date"] == "2026-11-29"
+    assert archived_queue["snapshot_date"] == evidence["snapshot_date"]
+    assert archived_queue["sources"][0]["commit_sha"] == evidence["sources"][0]["commit_sha"]
+    assert validate_w3_check_evidence(evidence, archived_queue) == []
+    # Historical checks must not be presented as current evidence for the 2026-12-21 queue.
+    assert validate_w3_check_evidence(evidence, live_queue)
 
     stale = json.loads(json.dumps(evidence))
     stale_record = next(item for item in stale["records"] if item["pr_number"] == 820)
     stale_record["head_sha"] = "0" * 40
-    errors = validate_w3_check_evidence(stale, queue)
+    errors = validate_w3_check_evidence(stale, archived_queue)
     assert any("refs/state/draft do not match" in item for item in errors)
 
     stale = json.loads(json.dumps(evidence))
     status_record = next(item for item in stale["records"] if item["pr_number"] == 820)
     status_record["commit_statuses"][0]["queried_sha"] = "0" * 40
-    errors = validate_w3_check_evidence(stale, queue)
+    errors = validate_w3_check_evidence(stale, archived_queue)
     assert any("commit status" in item and "queried exact head_sha" in item for item in errors)
+
+
+def test_w3_current_queue_records_pr837_as_merged_disposition_not_open_stack():
+    root = Path(__file__).resolve().parents[1]
+    queue = json.loads(
+        (root / "registry/peos/app-java-v3.w3-pr-queue.json").read_text(encoding="utf-8")
+    )
+    records = {item["pr_number"]: item for item in queue["records"]}
+    disposition = next(item for item in queue["dispositions"] if item["pr_number"] == 837)
+    assert 837 not in records
+    assert disposition["state"] == "closed"
+    assert disposition["merged"] is True
+    assert disposition["candidate_pr"] == 787
+    assert disposition["merge_commit_sha"] == records[787]["head_sha"]
