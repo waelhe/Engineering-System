@@ -60,6 +60,7 @@ W0-W4 remain dated historical snapshots. W5-W7 are separately captured and SHA-b
 - License: Apache-2.0
 - The source is a Git submodule under upstream/egm. Local changes are kept under extensions/ and are assembled at package time; the upstream submodule is not modified.
 - The release notes state that native end-to-end verification of the exact release ZIPs remains open in upstream issue #60. The annotated tag is reported as unsigned/unverified. See upstream/egm.lock.json.
+- [Upstream EGM v0.2.0 candidate review — 2026-12-21](docs/peos/egm-upstream-release-review-2026-12-21.md) — v0.2.0 is newer but not adopted: exact tagged ZIP host verification remains open upstream in #60; current-main native probes are recorded separately from release-archive verification.
 
 ## Initialize
 
