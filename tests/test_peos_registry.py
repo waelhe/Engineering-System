@@ -3,7 +3,7 @@ import json
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from tools.peos_validate import validate_registry, validate_w3_base_comparisons, validate_w3_check_evidence
+from tools.peos_validate import (\n    validate_registry,\n    validate_risk_snapshot_alignment,\n    validate_w3_base_comparisons,\n    validate_w3_check_evidence,\n)
 
 
 def test_w0_inventory_is_consistent():
@@ -622,3 +622,38 @@ def test_project_baseline_uses_the_current_w2_backend_sha_and_records_real_mobil
     assert mobile["framework"] == "Expo SDK ~57.0.26"
     assert mobile["react_native_version"] == "0.86.3"
     assert "not a Kotlin/Gradle project" in mobile["architecture_alignment"]
+
+
+def test_w4_risk_evidence_remains_historical_when_w2_source_is_refreshed():
+    risk = {
+        "snapshot_date": "2026-11-17",
+        "source": {
+            "snapshot_date": "2026-11-17",
+            "commit_sha": "8b1d2a82bf5c870d88ffc7d5d05e36bb06175c26",
+            "evidence_sources": [
+                {
+                    "ref": "main",
+                    "commit_sha": "8b1d2a82bf5c870d88ffc7d5d05e36bb06175c26",
+                }
+            ],
+        },
+    }
+    w2 = {
+        "snapshot_date": "2026-12-21",
+        "source": {
+            "snapshot_date": "2026-12-21",
+            "commit_sha": "866af7f9c55715cc17d97fa887acdab7ebc9c220",
+        },
+    }
+    assert validate_risk_snapshot_alignment(risk, w2) == []
+
+    # Relabelling the historical W4 snapshot as if it were captured on the
+    # newer source SHA must fail unless its own main evidence changes too.
+    risk["source"]["commit_sha"] = "866af7f9c55715cc17d97fa887acdab7ebc9c220"
+    assert any("captured main evidence" in error for error in validate_risk_snapshot_alignment(risk, w2))
+
+    # A W4 snapshot newer than the W2 inventory is also inconsistent.
+    risk["source"]["commit_sha"] = "8b1d2a82bf5c870d88ffc7d5d05e36bb06175c26"
+    risk["snapshot_date"] = "2026-12-22"
+    risk["source"]["snapshot_date"] = "2026-12-22"
+    assert any("cannot post-date" in error for error in validate_risk_snapshot_alignment(risk, w2))

@@ -34,6 +34,8 @@ Exactly three tracked files changed:
 
 The other **84 references are unchanged**. This includes every module POM, every logical Modulith declaration and the other tracked interface/test files. Therefore the source comparison supports retaining the existing graph data rather than inventing a new topology.
 
+The W4 critical-risk register remains a separate historical capture from 2026-11-17 at `8b1d2a82...`; it has **not** been relabelled as evidence about the December source. The validator now checks that W4’s captured main SHA matches its own embedded source evidence and that the W4 capture does not post-date the W2 snapshot, rather than incorrectly forcing two different point-in-time snapshots to share one SHA. W4 therefore remains auditable as historical, while W2 can advance independently.
+
 The refreshed graph remains:
 
 | Measure | Current value |
