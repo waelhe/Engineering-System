@@ -1,47 +1,55 @@
 {
   "schema_version": 1,
   "kind": "project_baseline",
-  "snapshot_date": "2026-11-15",
+  "snapshot_date": "2026-12-21",
   "records": [
     {
       "repository": "waelhe/app-java-v3",
       "role": "platform_backend",
       "default_branch": "main",
-      "main_sha": "8b1d2a82bf5c870d88ffc7d5d05e36bb06175c26",
-      "pom_blob_sha": "0d53d259fd440a88e3517c34e7e6703420171439",
+      "main_sha": "866af7f9c55715cc17d97fa887acdab7ebc9c220",
+      "pom_blob_sha": "38d08f1c9873392adbe88a3fbd3b1836921b7730",
       "modules": 30,
       "language": "Java 25",
       "framework": "Spring Boot 4.1.2",
       "graphql": "Netflix DGS 12.1.0",
       "architecture": "Maven multi-module modular monolith; W2 records the many-to-many Maven/Modulith mapping",
-      "evidence_state": "verified_from_main_files_and_CI"
+      "evidence_state": "exact_main_sha_and_root_pom_verified; CI and integration workflows green; production operations tracked separately",
+      "spring_modulith": "2.1.2",
+      "main_commit_date": "2026-12-20T18:52:34Z",
+      "snapshot_date": "2026-12-21",
+      "latest_ci_run_id": 50665838482,
+      "latest_ci_conclusion": "success",
+      "latest_integration_run_id": 50665838974,
+      "latest_integration_conclusion": "success"
     },
     {
       "repository": "waelhe/marketplace-admin",
       "role": "admin_dashboard",
       "default_branch": "main",
-      "main_sha": "982ecf3667d2242cab941737cb6a0bceaee7ffcb",
+      "main_sha": "2bbab24e41ca1e7bbaeb8900219bb00d7069cdf5",
       "package_json_blob_sha": "0e7315da720b162d5ef931fa3b3bb2672477cce0",
       "dashboard_version": "3.23.39",
       "open_pr_count": 0,
-      "evidence_state": "metadata_and_package_read"
+      "evidence_state": "exact_main_sha_and_package_manifest_verified; no open PRs observed",
+      "main_commit_date": "2026-12-01T15:23:42Z",
+      "visibility": "public",
+      "snapshot_date": "2026-12-21"
     },
     {
       "repository": "waelhe/Engineering-System",
       "role": "engineering_knowledge_and_execution_system",
       "default_branch": "main",
-      "main_sha": "96866d47c2ea6f54c6f6afba3442459907c03b0d",
+      "main_sha": "51bdb60d9eda4042654a6ae68e851631d0b57a17",
       "foundation_pr": 1,
       "foundation_branch": "build/egm-engineering-system-v1",
-      "foundation_head_sha": "6c452ffec952641c50c63252fafe726607980200",
-      "foundation_pr_state": "open_not_merged",
-      "foundation_pr_ahead": 93,
-      "foundation_pr_behind": 0,
-      "foundation_tests_passed": 44,
-      "latest_coderabbit_state": "CHANGES_REQUESTED",
-      "latest_coderabbit_at": "2026-11-14T11:39:31Z",
+      "foundation_pr_state": "merged",
+      "foundation_tests_passed": 80,
       "production_ready": false,
-      "evidence_state": "verified_from_pr_and_readme"
+      "evidence_state": "PR #1 merged into main; merge receipt and CI referenced in README",
+      "foundation_merge_commit_sha": "f5bdacac8c9a16d8534f5159615a68010e0d9339",
+      "historical_coderabbit_state": "CHANGES_REQUESTED",
+      "historical_coderabbit_at": "2026-11-14T11:39:31Z"
     },
     {
       "repository": "waelhe/Engineering-System",
@@ -50,26 +58,51 @@
       "branch": "peos/w0-operating-model-2026-11-14",
       "head_sha": "27ff3dcef7f07b69c198359ecae478ea2054589e",
       "base_branch": "build/egm-engineering-system-v1",
-      "base_sha": "6c452ffec952641c50c63252fafe726607980200",
-      "pull_request_state": "open_draft_stacked_on_pr_1",
+      "pull_request_state": "merged",
       "allowed_to_merge": false,
-      "note": "Draft PR #2 remains stacked on open PR #1. This pre-W2 head snapshot does not authorize independent review or merge.",
+      "note": "PR #2 was originally stacked on PR #1 and has since been merged into main. The old stacked-head SHA remains historical and does not describe the current project head.",
       "latest_ci": {
-        "run_id": 43631873370,
-        "head_sha": "27ff3dcef7f07b69c198359ecae478ea2054589e",
+        "run_id": 46608926427,
+        "head_sha": "b613df03082b1b708d3ed644628690cb1e8350fd",
         "conclusion": "success",
-        "peos_inventory_validator": "success",
-        "pytest": "48 passed in 3.68s",
-        "openai_runtime_package": "success",
-        "claude_runtime_package": "success"
+        "python_tests": "CI success; detailed original count recorded in merge evidence",
+        "peos_inventory_validator": "success"
       },
-      "observation": "PR #2 head measured immediately before appending W2; subsequent W2 commit and CI are recorded in the PR body."
+      "observation": "The EGM foundation and PEOS operating-model extension were both merged into main on 2026-12-01; this record is historical merge provenance, not a current open PR.",
+      "merge_commit_sha": "b613df03082b1b708d3ed644628690cb1e8350fd",
+      "merged_into_branch": "main",
+      "original_base_branch": "build/egm-engineering-system-v1",
+      "original_stacked_head_sha": "27ff3dcef7f07b69c198359ecae478ea2054589e"
+    },
+    {
+      "repository": "waelhe/mobile-marketplace",
+      "role": "mobile_application",
+      "default_branch": "main",
+      "main_sha": "3e2357ac3f5ed00cfffc51b2909c60f9f214f1f4",
+      "main_commit_date": "2026-10-03T08:59:14Z",
+      "visibility": "private",
+      "package_json_blob_sha": "aa669968d16e5f16b27a10cc91cc9270ef453d1e",
+      "app_json_blob_sha": "1402f22b5499894af48a7c62fc15da64afeb741e",
+      "package_name": "mobile-marketplace",
+      "package_version": "1.0.0",
+      "framework": "Expo SDK ~57.0.26",
+      "react_native_version": "0.86.3",
+      "typescript_version": "~6.0.3",
+      "router": "expo-router/entry",
+      "open_pr_count": 0,
+      "architecture": "React Native + Expo Router + TypeScript; Android package is declared in app.json.",
+      "architecture_alignment": "The current repository is Expo/React Native, not a Kotlin/Gradle project. No Gradle build files were present in the captured main tree. Do not represent it as Kotlin/Compose without an owner-approved architecture decision and migration.",
+      "ruleset_access": "private-repository ruleset visibility remains plan-limited in the governance registry; no repository settings were changed.",
+      "evidence_state": "exact_main_sha_package_and_app_manifest_read; no open PRs observed; end-to-end product journey status not inferred"
     }
   ],
   "notes": [
-    "Engineering-System PR #1 is not part of Engineering-System main; PEOS additions are stacked on its head and must not be treated as adopted until both PRs are reviewed and merged in order.",
-    "The app-java-v3 journey register and W13 readiness files were authored on 2026-10-18; their states are not assumed current merely because the files remain in main.",
-    "The Admin repository is a Saleor Dashboard-derived admin surface; no assertion is made that all PAOS workflows are implemented.",
-    "W2 module-boundary inventory is pinned to app-java-v3 main 8b1d2a82bf5c870d88ffc7d5d05e36bb06175c26. Maven and logical Modulith module counts match numerically but their mapping is not one-to-one."
+    "The EGM foundation PR #1 and PEOS extension PR #2 were merged into main on 2026-12-01 (merge commits f5bdacac and b613df03). The old PR #1/#2 open/stacked states are historical only.",
+    "W2 source topology was rechecked against app-java-v3 main 866af7f9 on 2026-12-21. The 30 Maven/30 Modulith mapping is unchanged; domain ownership remains not adjudicated pending package/code and governing-decision review.",
+    "W3 capabilities and journeys remain candidate/historical records. Their source and verification states are not promoted merely because the backend main branch CI is green.",
+    "The Admin repository is a public Saleor Dashboard-derived admin surface at version 3.23.39; this source inventory does not assert that every PAOS journey is implemented.",
+    "The mobile repository is private and its captured main is Expo SDK 57 / React Native 0.86.3 / TypeScript 6.0.3. It is not a native Kotlin/Gradle codebase. Current client journey completion is not inferred from package metadata.",
+    "The backend's exact-main CI and integration workflows passed at 866af7f9. Three separate production endpoint probe checks failed; the operational evidence plane remains separate and W8 currently records Railway as Offline.",
+    "The upstream EGM submodule remains pinned at v0.1.1 commit dea7761de06ce5b51c177ebb9bba0469f24af5a4 per upstream/egm.lock.json. Upstream main movement does not automatically update the pinned release."
   ]
 }

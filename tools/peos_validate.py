@@ -30,6 +30,38 @@ def read_json(path: Path) -> Any:
         raise ValueError(f"{path}: invalid JSON: {exc}") from exc
 
 
+def validate_risk_snapshot_alignment(
+    risk_registry: dict[str, Any],
+    boundaries: dict[str, Any],
+) -> list[str]:
+    """Keep W4's point-in-time source pin independent from a later W2 refresh.
+
+    W4 is an audited risk snapshot, not a live materialized view of current main.
+    Its source SHA must be supported by its own captured main evidence, and its
+    capture date must not post-date the W2 inventory it is compared with.
+    """
+    errors: list[str] = []
+    risk_source = risk_registry.get("source", {})
+    risk_date = risk_registry.get("snapshot_date")
+    risk_source_date = risk_source.get("snapshot_date")
+    w2_date = boundaries.get("snapshot_date")
+    if risk_source_date != risk_date:
+        errors.append("W4 source capture date must match its risk snapshot date")
+    if (
+        isinstance(risk_date, str)
+        and isinstance(w2_date, str)
+        and risk_date > w2_date
+    ):
+        errors.append("W4 risk snapshot cannot post-date the W2 source inventory")
+    captured_main = [
+        item for item in risk_source.get("evidence_sources", [])
+        if isinstance(item, dict) and item.get("ref") == "main"
+    ]
+    if not any(item.get("commit_sha") == risk_source.get("commit_sha") for item in captured_main):
+        errors.append("W4 source SHA must be supported by its own captured main evidence")
+    return errors
+
+
 def validate_auxiliary_registries(root: Path = ROOT) -> list[str]:
     """Validate the source-review and repository-governance registries without network access."""
     errors: list[str] = []
@@ -434,8 +466,8 @@ def validate_registry(root: Path = ROOT) -> list[str]:
     maven_records = boundaries.get("maven_modules", [])
     if boundaries.get("source", {}).get("commit_sha") != loaded.get("modules", {}).get("source", {}).get("commit_sha"):
         errors.append("W2 boundary registry source SHA disagrees with Maven module inventory")
-    if boundaries.get("source", {}).get("commit_sha") != "8b1d2a82bf5c870d88ffc7d5d05e36bb06175c26":
-        errors.append("W2 boundaries must remain bound to the audited backend main SHA")
+    if boundaries.get("source", {}).get("snapshot_date") != boundaries.get("snapshot_date"):
+        errors.append("W2 source capture date must match its inventory snapshot date")
     maven_ids = [item.get("module_id") for item in maven_records]
     if len(maven_records) != 30 or len(maven_ids) != len(set(maven_ids)):
         errors.append("W2 must contain exactly 30 unique Maven reactor modules")
@@ -651,8 +683,7 @@ def validate_registry(root: Path = ROOT) -> list[str]:
         errors.append(f"W4 must carry exactly 7 audited critical-risk records, found {len(risk_records)}")
     if len(risk_ids) != len(set(risk_ids)):
         errors.append("W4 critical-risk IDs are not unique")
-    if risk_registry.get("source", {}).get("commit_sha") != boundaries.get("source", {}).get("commit_sha"):
-        errors.append("W4 critical-risk source SHA must match the pinned W2 backend source SHA")
+    errors.extend(validate_risk_snapshot_alignment(risk_registry, boundaries))
     for item in risk_records:
         pr = item.get("pull_request", {})
         checks = item.get("checks", {})
