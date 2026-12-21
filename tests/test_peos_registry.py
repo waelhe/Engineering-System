@@ -203,38 +203,39 @@ def test_w5_w6_w7_snapshots_are_schema_valid_and_keep_unknowns_explicit():
     for kind, relative_path in paths.items():
         payload = json.loads((root / relative_path).read_text(encoding="utf-8"))
         assert payload["kind"] == kind
-        expected_snapshot_date = "2026-11-29" if kind == "w3_pr_queue_snapshot" else "2026-11-21"
+        expected_snapshot_date = "2026-12-21" if kind == "w3_pr_queue_snapshot" else "2026-11-21"
         assert payload["snapshot_date"] == expected_snapshot_date
         assert not list(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(payload))
         payloads[kind] = payload
 
     w3 = payloads["w3_pr_queue_snapshot"]
     w3_by_number = {item["pr_number"]: item for item in w3["records"]}
-    assert len(w3_by_number) == 25
+    assert len(w3_by_number) == 31
+    assert w3["open_pr_count"] == 31
+    assert w3["sources"][0]["commit_sha"] == "866af7f9c55715cc17d97fa887acdab7ebc9c220"
     assert w3_by_number[787]["merge_policy"] == "single_full_commerce_candidate"
+    assert w3_by_number[787]["base_relation"] == "base_behind_current_main"
+    assert w3_by_number[787]["base_comparison"]["ahead_by"] == 2
+    assert w3_by_number[787]["base_comparison"]["behind_by"] == 0
     assert all(w3_by_number[number]["merge_policy"] == "tracking_only_do_not_merge" for number in range(806, 812))
-    assert w3_by_number[837]["base_relation"] == "stacked_base_behind_candidate"
+    assert all(w3_by_number[number]["base_relation"] == "base_behind_current_main" for number in range(806, 812))
     assert w3_by_number[840]["draft"] is True
-    assert 839 not in w3_by_number
-    assert w3["sources"][0]["commit_sha"] == "9b5e29afd0a5a344a8ac04a51a51da32fe134d10"
-    assert w3_by_number[787]["base_relation"] == "base_matches_current_main"
-    assert w3_by_number[787]["base_comparison"]["status"] == "identical"
-    assert all(w3_by_number[number]["base_relation"] == "base_matches_current_main" for number in range(806, 812))
-    assert w3_by_number[832]["base_relation"] == "base_matches_current_main"
-    assert w3_by_number[832]["base_sha"] == w3["sources"][0]["commit_sha"]
-    assert w3_by_number[832]["base_comparison"]["status"] == "identical"
-    assert w3_by_number[832]["base_comparison"]["ahead_by"] == 0
-    assert w3_by_number[832]["base_comparison"]["behind_by"] == 0
-    assert w3["special_rules"]["stacked_prs"][0]["ahead_by"] == 7
-    stack_proof = w3["special_rules"]["stacked_prs"][0]
-    assert stack_proof["behind_by"] == 0
-    assert stack_proof["compare_url"].endswith(f"/compare/{stack_proof['base_sha']}...{stack_proof['candidate_head_sha']}")
-    assert sum(item["base_branch"] == "main" for item in w3["records"]) == 24
-    assert sum(item["base_relation"] == "base_matches_current_main" for item in w3["records"]) == 24
-    assert sum(item["base_relation"] == "base_behind_current_main" for item in w3["records"]) == 0
+    assert 837 not in w3_by_number
+    assert w3["special_rules"]["stacked_prs"] == []
+    assert w3["dispositions"][0]["pr_number"] == 837
+    assert w3["dispositions"][0]["merged"] is True
+    assert w3["dispositions"][0]["merge_commit_is_candidate_head"] is True
+    assert w3_by_number[874]["merge_policy"] == "not_authorized_pending_adjudication"
+    assert w3_by_number[875]["category"] == "review_coverage"
+    assert sum(item["base_branch"] == "main" for item in w3["records"]) == 31
+    assert sum(item["base_relation"] == "base_matches_current_main" for item in w3["records"]) == 2
+    assert sum(item["base_relation"] == "base_behind_current_main" for item in w3["records"]) == 29
     assert sum(item["base_relation"] == "base_diverged_from_current_main" for item in w3["records"]) == 0
-    assert w3_by_number[850]["category"] == "unclassified"
-    assert w3_by_number[850]["merge_policy"] == "not_authorized_pending_adjudication"
+    assert w3["base_sha_distribution"] == {
+        "9b5e29afd0a5a344a8ac04a51a51da32fe134d10": 15,
+        "5969f00578961be291ef3ad6b7f90fb6aa275bdc": 14,
+        "866af7f9c55715cc17d97fa887acdab7ebc9c220": 2,
+    }
 
     w5 = {item["pr_number"]: item for item in payloads["w5_backend_commerce_snapshot"]["records"]}
     assert w5[787]["state"] == "open"
