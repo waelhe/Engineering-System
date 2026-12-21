@@ -48,7 +48,11 @@ def test_w2_module_boundary_inventory_preserves_maven_and_modulith_graphs():
     by_logical = {record["module_name"]: record for record in payload["records"]}
     by_maven = {record["module_id"]: record for record in payload["maven_modules"]}
 
-    assert payload["source"]["commit_sha"] == "8b1d2a82bf5c870d88ffc7d5d05e36bb06175c26"
+    assert payload["snapshot_date"] == "2026-12-21"
+    assert payload["source"]["commit_sha"] == "866af7f9c55715cc17d97fa887acdab7ebc9c220"
+    assert payload["source"]["file_blob_sha"] == "38d08f1c9873392adbe88a3fbd3b1836921b7730"
+    assert payload["verification"]["ci_head_sha"] == payload["source"]["commit_sha"]
+    assert payload["verification"]["ci_conclusion"] == "success"
     assert len(by_logical) == 30
     assert len(by_maven) == 30
     assert by_maven["marketplace-platform-infra"]["modulith_modules"] == ["shared"]
@@ -603,3 +607,18 @@ def test_w3_exact_head_check_evidence_is_complete_and_matches_queue():
     status_record["commit_statuses"][0]["queried_sha"] = "0" * 40
     errors = validate_w3_check_evidence(stale, queue)
     assert any("commit status" in item and "queried exact head_sha" in item for item in errors)
+
+
+def test_project_baseline_uses_the_current_w2_backend_sha_and_records_real_mobile_stack():
+    root = Path(__file__).resolve().parents[1]
+    projects = json.loads((root / "registry/peos/projects.json").read_text(encoding="utf-8"))
+    by_repository = {item["repository"]: item for item in projects["records"] if "repository" in item}
+    backend = by_repository["waelhe/app-java-v3"]
+    assert backend["main_sha"] == "866af7f9c55715cc17d97fa887acdab7ebc9c220"
+    assert backend["pom_blob_sha"] == "38d08f1c9873392adbe88a3fbd3b1836921b7730"
+
+    mobile = by_repository["waelhe/mobile-marketplace"]
+    assert mobile["visibility"] == "private"
+    assert mobile["framework"] == "Expo SDK ~57.0.26"
+    assert mobile["react_native_version"] == "0.86.3"
+    assert "not a Kotlin/Gradle project" in mobile["architecture_alignment"]

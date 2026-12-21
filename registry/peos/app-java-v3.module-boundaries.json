@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "kind": "module_boundaries_registry",
-  "snapshot_date": "2026-11-15",
+  "snapshot_date": "2026-12-21",
   "source": {
     "repository": "waelhe/app-java-v3",
     "ref": "main",
-    "commit_sha": "8b1d2a82bf5c870d88ffc7d5d05e36bb06175c26",
-    "snapshot_date": "2026-11-15",
+    "commit_sha": "866af7f9c55715cc17d97fa887acdab7ebc9c220",
+    "snapshot_date": "2026-12-21",
     "file_path": "pom.xml",
-    "file_blob_sha": "0d53d259fd440a88e3517c34e7e6703420171439",
+    "file_blob_sha": "38d08f1c9873392adbe88a3fbd3b1836921b7730",
     "java_version": 25,
     "spring_boot_version": "4.1.2",
     "spring_modulith_version": "2.1.2",
@@ -51,7 +51,7 @@
       },
       {
         "path": "SYSTEM.md",
-        "blob_sha": "5494939326a6ddaea1fb5f34adc68a89bac1d281",
+        "blob_sha": "d0a605a8e53dce20850dfd408163e7edf29a52ad",
         "role": "Current project system doc; drift observed"
       },
       {
@@ -61,7 +61,7 @@
       },
       {
         "path": "PROJECT_MAP.md",
-        "blob_sha": "97d40df6ceb9ced95d397cbac845889843cb5035",
+        "blob_sha": "370528a4be57b0e400a8d4b4b6899a31614953f6",
         "role": "Historical execution log"
       },
       {
@@ -149,7 +149,9 @@
         "blob_sha": "9cd20bb29af301d7963da32cd8697da8cea25f8f",
         "role": "discovery SPI"
       }
-    ]
+    ],
+    "previous_commit_sha": "8b1d2a82bf5c870d88ffc7d5d05e36bb06175c26",
+    "previous_snapshot_date": "2026-11-15"
   },
   "summary": {
     "maven_reactor_modules": 30,
@@ -1522,10 +1524,32 @@
     "test_path": "marketplace-app/src/test/java/com/marketplace/ModulithVerificationTest.java",
     "api": "ApplicationModules.of(MarketplaceApplication.class).verify()",
     "readiness_guard": "ModulithGuardReadinessTest",
-    "ci_run_id": 43621271125,
-    "ci_head_sha": "8b1d2a82bf5c870d88ffc7d5d05e36bb06175c26",
+    "ci_run_id": 50665838482,
+    "ci_head_sha": "866af7f9c55715cc17d97fa887acdab7ebc9c220",
     "ci_conclusion": "success",
-    "note": "Overall pinned-main CI passed. No separate human review or deployment certification is implied."
+    "note": "Exact-main-head CI, sharded unit/integration suites, the 0.70 coverage gate, GraphQL schema compatibility, OpenAPI compatibility, Android GraphQL contract compilation, and the composed visitor smoke scenario passed on this SHA. Container Scan, CodeQL and OpenRewrite Catalog also passed. Three separate public-production endpoint probe checks failed; those are operational evidence and are not represented as a code-build failure or as production readiness. No human review or deployed production state is implied.",
+    "integration_run_id": 50665838974,
+    "integration_conclusion": "success",
+    "supplementary_workflow_runs": [
+      {
+        "name": "Container Scan",
+        "run_id": 50665838545,
+        "head_sha": "866af7f9c55715cc17d97fa887acdab7ebc9c220",
+        "conclusion": "success"
+      },
+      {
+        "name": "CodeQL",
+        "run_id": 50665838485,
+        "head_sha": "866af7f9c55715cc17d97fa887acdab7ebc9c220",
+        "conclusion": "success"
+      },
+      {
+        "name": "OpenRewrite Catalog",
+        "run_id": 50665838516,
+        "head_sha": "866af7f9c55715cc17d97fa887acdab7ebc9c220",
+        "conclusion": "success"
+      }
+    ]
   },
   "anomalies": [
     {
@@ -1551,6 +1575,12 @@
       "severity": "mapping_model",
       "finding": "30 Maven artifacts and 30 logical Modulith packages are not one-to-one: shared is split across two artifacts; marketplace-app contains app/admin/config; marketplace-edge is a standalone app outside root Modulith verification.",
       "resolution": "Keep separate Maven and logical-module graphs with many-to-many mapping."
+    },
+    {
+      "id": "W2-SOURCE-REFRESH-2026-12-21",
+      "severity": "source_refresh",
+      "finding": "The previous W2 inventory was pinned to app-java-v3 main at 8b1d2a82 (2026-11-15). The current main is 866af7f9 (2026-12-20). Comparison of 87 tracked source references found three changed files: the root pom.xml, SYSTEM.md and PROJECT_MAP.md. All 30 module POM hashes, all 30 Modulith declaration hashes, and the remaining tracked source references are unchanged.",
+      "resolution": "Repointed the source and CI evidence to the current exact main SHA and refreshed the three changed blob hashes. Kept the measured Maven/Modulith topology, dependency allow-lists and non-adjudicated domain ownership unchanged; this is a source revalidation, not a redesign."
     }
   ]
 }

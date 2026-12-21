@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "kind": "module_registry",
-  "snapshot_date": "2026-11-15",
+  "snapshot_date": "2026-12-21",
   "source": {
     "repository": "waelhe/app-java-v3",
     "ref": "main",
-    "commit_sha": "8b1d2a82bf5c870d88ffc7d5d05e36bb06175c26",
+    "commit_sha": "866af7f9c55715cc17d97fa887acdab7ebc9c220",
     "file_path": "pom.xml",
-    "file_blob_sha": "0d53d259fd440a88e3517c34e7e6703420171439",
-    "snapshot_date": "2026-11-15"
+    "file_blob_sha": "38d08f1c9873392adbe88a3fbd3b1836921b7730",
+    "snapshot_date": "2026-12-21"
   },
   "records": [
     {
