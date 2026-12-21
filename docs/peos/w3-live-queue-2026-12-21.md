@@ -130,11 +130,11 @@ Captured: `2026-12-21T11:40:52Z` (UTC), after confirming each PR head/base/draft
 |---|---:|
 | Open PRs covered | 31 / 31 |
 | Review threads | 954 |
-| Resolved threads | 487 |
-| Unresolved threads | 467 |
+| Resolved threads | 490 |
+| Unresolved threads | 464 |
 | Unresolved threads on tracking-only #806–#811 | 452 |
-| Unresolved threads on ordinary work PRs | 15 |
+| Unresolved threads on ordinary work PRs | 12 |
 
-The 452 unresolved threads on #806–#811 belong to review shards explicitly classified `tracking_only_do_not_merge`; they must not be merged independently. The three outdated PR #816 threads covering the B4/G7 registration rule and two 2026-11-14 report corrections were verified against the current report, answered and resolved. The remaining unresolved threads are on PR #833 (8), #840 (4) and #861 (3). The other open PRs have no unresolved inline review threads in this capture. PR #787 has no unresolved inline threads, but the exact-head review record still has no current-head approval: resolved conversation threads are not approval evidence.
+The 452 unresolved threads on #806–#811 belong to review shards explicitly classified `tracking_only_do_not_merge`; they must not be merged independently. The three outdated PR #816 threads covering the B4/G7 registration rule and two 2026-11-14 report corrections were verified against the current report, answered and resolved. The three outdated PR #840 event-key findings were verified against current code, answered and resolved. One current PR #840 thread remains for the owner-gated email payload/idempotency decision in issue #857. The remaining unresolved threads are on PR #833 (8), #840 (1) and #861 (3). The other open PRs have no unresolved inline review threads in this capture. PR #787 has no unresolved inline threads, but the exact-head review record still has no current-head approval: resolved conversation threads are not approval evidence.
 
 Thread state is stored separately in `registry/peos/app-java-v3.w3-review-threads.json`, schema-validated and SHA-bound to the matching W3 queue. It does not authorize merge, prove independent review coverage, or replace Check Run/review-submission evidence.

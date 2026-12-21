@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "w3_review_thread_snapshot",
   "snapshot_date": "2026-12-21",
-  "captured_at": "2026-12-21T11:40:52Z",
+  "captured_at": "2026-12-21T11:49:53Z",
   "sources": [
     {
       "system": "github",
@@ -15,8 +15,8 @@
   "open_pr_count": 31,
   "captured_pr_count": 31,
   "total_threads": 954,
-  "resolved_threads": 487,
-  "unresolved_threads": 467,
+  "resolved_threads": 490,
+  "unresolved_threads": 464,
   "records": [
     {
       "id": "W3-THREADS-PR-787",
@@ -8296,8 +8296,8 @@
       "pr_number": 840,
       "head_sha": "ae9aa86f5d77347016c2d78a01ffee68a1856183",
       "thread_count": 22,
-      "resolved_count": 18,
-      "unresolved_count": 4,
+      "resolved_count": 21,
+      "unresolved_count": 1,
       "threads": [
         {
           "id": "PRRT_kwDOSDmQP8644ik2",
@@ -8409,7 +8409,7 @@
         },
         {
           "id": "PRRT_kwDOSDmQP869CAcj",
-          "is_resolved": false,
+          "is_resolved": true,
           "path": "marketplace-notifications/src/main/java/com/marketplace/notifications/NotificationService.java",
           "line": null,
           "outdated": true,
@@ -8427,7 +8427,7 @@
         },
         {
           "id": "PRRT_kwDOSDmQP869CmR2",
-          "is_resolved": false,
+          "is_resolved": true,
           "path": "marketplace-notifications/src/main/java/com/marketplace/notifications/NotificationService.java",
           "line": null,
           "outdated": true,
@@ -8436,7 +8436,7 @@
         },
         {
           "id": "PRRT_kwDOSDmQP869CmR3",
-          "is_resolved": false,
+          "is_resolved": true,
           "path": "marketplace-notifications/src/main/java/com/marketplace/notifications/NotificationService.java",
           "line": null,
           "outdated": true,
@@ -8498,7 +8498,7 @@
           "last_comment_at": "2026-12-01T14:25:58Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #840 at exact head ae9aa86f5d77347016c2d78a01ffee68a1856183; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state at exact PR #840 head ae9aa86f5d77347016c2d78a01ffee68a1856183. Three outdated event-occurrence-key findings were answered and resolved after verifying membershipId, commentId and reactionId in the current event/listener/delivery path. The only remaining current thread is the owner-gated EmailNotificationService payload/idempotency decision tracked in issue #857."
     },
     {
       "id": "W3-THREADS-PR-841",
@@ -8942,5 +8942,5 @@
     "Thread state is separate from review submissions and Check Runs; resolved does not mean approved.",
     "No review thread is changed by this capture."
   ],
-  "assessment": "Complete read-only review-thread inventory for all 31 current W3 queue heads. 954 threads: 487 resolved and 467 unresolved; 452 unresolved threads belong to tracking-only review shards #806-#811 and must not be merged independently. The remaining 15 unresolved threads are on #833 (8), #840 (4), and #861 (3). Thread resolution is not approval or merge authorization."
+  "assessment": "Complete read-only review-thread inventory for all 31 current W3 queue heads. 954 threads: 490 resolved and 464 unresolved. 452 unresolved threads belong to tracking-only shards #806–#811; the remaining 12 are on ordinary work PRs #833 (8), #840 (1, owner-gated #857), and #861 (3). Thread closure is not merge approval."
 }
