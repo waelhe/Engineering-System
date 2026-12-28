@@ -224,7 +224,10 @@ def test_w5_w6_w7_snapshots_are_schema_valid_and_keep_unknowns_explicit():
     assert w3["special_rules"]["stacked_prs"] == []
     assert w3["dispositions"][0]["pr_number"] == 837
     assert w3["dispositions"][0]["merged"] is True
-    assert w3["dispositions"][0]["merge_commit_is_candidate_head"] is True
+    assert w3["dispositions"][0]["merge_commit_is_candidate_head"] is False
+    assert w3["dispositions"][0]["candidate_comparison"]["status"] == "ahead"
+    assert w3["dispositions"][0]["candidate_comparison"]["ahead_by"] == 6
+    assert w3["dispositions"][0]["candidate_comparison"]["behind_by"] == 0
     assert w3_by_number[879]["merge_policy"] == "not_authorized_pending_adjudication"
     assert w3_by_number[880]["category"] == "adversarial_governance_review"
     assert sum(item["base_branch"] == "main" for item in w3["records"]) == 26
