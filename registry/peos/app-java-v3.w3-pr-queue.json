@@ -47,9 +47,18 @@
       "base_branch": "integration/saleor-full-commerce-20261021",
       "merge_commit_sha": "bd606d8f88732ab9f215708c824d56d72679be6b",
       "candidate_pr": 787,
-      "candidate_head_sha": "bd606d8f88732ab9f215708c824d56d72679be6b",
-      "merge_commit_is_candidate_head": true,
-      "assessment": "Former documentation stack merged into #787 integration candidate."
+      "candidate_head_sha": "c4c475663d10b860bc0aab1e4ac9a6026e90f7e0",
+      "merge_commit_is_candidate_head": false,
+      "assessment": "PR #837's merge commit is an ancestor of the current #787 integration branch head. GitHub Compare API confirms 6 candidate commits after that merge and no divergence; this is a verified historical stack disposition, not a claim of identical current head.",
+      "candidate_comparison": {
+        "base_sha": "bd606d8f88732ab9f215708c824d56d72679be6b",
+        "current_candidate_head_sha": "c4c475663d10b860bc0aab1e4ac9a6026e90f7e0",
+        "status": "ahead",
+        "ahead_by": 6,
+        "behind_by": 0,
+        "merge_base_sha": "bd606d8f88732ab9f215708c824d56d72679be6b",
+        "compare_url": "https://github.com/waelhe/app-java-v3/compare/bd606d8f88732ab9f215708c824d56d72679be6b...c4c475663d10b860bc0aab1e4ac9a6026e90f7e0"
+      }
     },
     {
       "pr_number": 860,
