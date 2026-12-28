@@ -182,3 +182,5 @@ No separate database, Kafka, OpenSearch, vector database or always-on service in
 ## License and attribution
 
 Local system files are licensed under Apache-2.0. The upstream EGM submodule and its license notices are retained separately. See LICENSE and NOTICE.
+
+- [W3 live queue, exact-head checks and review threads — 2026-12-28](docs/peos/w3-live-queue-2026-12-28.md) — 26 PRs, 781 Check Runs, 652 review submissions, 932 review threads. Two exact-head approvals and no CodeRabbit processed-file declarations; 13 checks remain queued/in progress.
