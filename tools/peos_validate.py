@@ -877,15 +877,29 @@ def validate_registry(root: Path = ROOT) -> list[str]:
             {},
         )
         candidate_head = w3_records.get(787, {}).get("head_sha")
+        candidate_proof = disposition.get("candidate_comparison", {})
+        merge_commit = disposition.get("merge_commit_sha")
         if (
             disposition.get("state") != "closed"
             or disposition.get("merged") is not True
             or disposition.get("candidate_pr") != 787
             or disposition.get("candidate_head_sha") != candidate_head
-            or disposition.get("merge_commit_sha") != candidate_head
-            or disposition.get("merge_commit_is_candidate_head") is not True
+            or not isinstance(merge_commit, str)
+            or not SHA_RE.fullmatch(merge_commit)
+            or candidate_proof.get("base_sha") != merge_commit
+            or candidate_proof.get("current_candidate_head_sha") != candidate_head
+            or candidate_proof.get("status") != "ahead"
+            or not isinstance(candidate_proof.get("ahead_by"), int)
+            or candidate_proof.get("ahead_by", 0) <= 0
+            or candidate_proof.get("behind_by") != 0
+            or candidate_proof.get("merge_base_sha") != merge_commit
+            or not isinstance(candidate_proof.get("compare_url"), str)
+            or not candidate_proof.get("compare_url", "").endswith(
+                f"/compare/{merge_commit}...{candidate_head}"
+            )
+            or disposition.get("merge_commit_is_candidate_head") is not False
         ):
-            errors.append("W3 PR #837 must either retain a live stack proof or a verified merged disposition into #787")
+            errors.append("W3 PR #837 must have a verified Compare API ancestry proof from its merge commit to the current #787 head")
 
     w3_check_evidence = current_payloads.get("w3_pr_check_snapshot", {})
     check_source = next(
