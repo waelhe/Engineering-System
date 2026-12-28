@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
   "kind": "w3_review_thread_snapshot",
-  "snapshot_date": "2026-12-21",
-  "captured_at": "2026-12-21T11:49:53Z",
+  "snapshot_date": "2026-12-28",
+  "captured_at": "2026-12-28T11:48:41Z",
   "sources": [
     {
       "system": "github",
       "repository": "waelhe/app-java-v3",
       "ref": "main",
-      "commit_sha": "866af7f9c55715cc17d97fa887acdab7ebc9c220",
-      "capture_method": "Read-only GraphQL reviewThreads for all open PRs. Before collection, each PR head/base/draft was matched to the W3 queue. Thread state is not review approval."
+      "commit_sha": "7a37aa95253899e46808d7d8081db016c90d070a",
+      "capture_method": "Read-only GraphQL reviewThreads inventory for every current open PR. Each PR head was checked against the 2026-12-28 W3 queue before collecting threads. Resolution state is not approval."
     }
   ],
-  "open_pr_count": 31,
-  "captured_pr_count": 31,
-  "total_threads": 954,
-  "resolved_threads": 490,
-  "unresolved_threads": 464,
+  "open_pr_count": 26,
+  "captured_pr_count": 26,
+  "total_threads": 932,
+  "resolved_threads": 471,
+  "unresolved_threads": 461,
   "records": [
     {
       "id": "W3-THREADS-PR-787",
       "pr_number": 787,
-      "head_sha": "bd606d8f88732ab9f215708c824d56d72679be6b",
+      "head_sha": "c4c475663d10b860bc0aab1e4ac9a6026e90f7e0",
       "thread_count": 5,
       "resolved_count": 5,
       "unresolved_count": 0,
@@ -72,12 +72,12 @@
           "last_comment_at": "2026-11-10T13:18:53Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #787 at exact head bd606d8f88732ab9f215708c824d56d72679be6b; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #787 at exact head c4c475663d10b860bc0aab1e4ac9a6026e90f7e0; resolved threads are not approval evidence."
     },
     {
       "id": "W3-THREADS-PR-806",
       "pr_number": 806,
-      "head_sha": "5b44bc87d022e46177cb23998313596ccd9f00a9",
+      "head_sha": "a3e207130ad254508ae495aaa0f793078a628b08",
       "thread_count": 216,
       "resolved_count": 70,
       "unresolved_count": 146,
@@ -2021,13 +2021,13 @@
           "id": "PRRT_kwDOSDmQP866iYz6",
           "is_resolved": false,
           "path": "Dockerfile",
-          "line": 231,
+          "line": 234,
           "outdated": false,
           "comment_count": 1,
           "last_comment_at": "2026-11-22T09:36:08Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #806 at exact head 5b44bc87d022e46177cb23998313596ccd9f00a9; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #806 at exact head a3e207130ad254508ae495aaa0f793078a628b08; resolved threads are not approval evidence."
     },
     {
       "id": "W3-THREADS-PR-807",
@@ -2497,7 +2497,7 @@
           "last_comment_at": "2026-11-22T19:46:16Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #807 at exact head a38839a9be4c6f98c6a8dbe970357ba419a4e858; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #807 at exact head a38839a9be4c6f98c6a8dbe970357ba419a4e858; resolved threads are not approval evidence."
     },
     {
       "id": "W3-THREADS-PR-808",
@@ -4155,7 +4155,7 @@
           "last_comment_at": "2026-11-23T12:36:35Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #808 at exact head 071288174661b6e3b5a9d0d5bbcd91a62c454591; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #808 at exact head 071288174661b6e3b5a9d0d5bbcd91a62c454591; resolved threads are not approval evidence."
     },
     {
       "id": "W3-THREADS-PR-809",
@@ -4535,7 +4535,7 @@
           "last_comment_at": "2026-11-23T06:32:51Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #809 at exact head aa5c8ad38aec1d92172c0824e6487a54a94468fb; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #809 at exact head aa5c8ad38aec1d92172c0824e6487a54a94468fb; not an approval."
     },
     {
       "id": "W3-THREADS-PR-810",
@@ -5698,7 +5698,7 @@
           "last_comment_at": "2026-11-23T10:25:48Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #810 at exact head de0c7668d5c17f8621154ec218d8d0626c58e611; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #810 at exact head de0c7668d5c17f8621154ec218d8d0626c58e611; not an approval."
     },
     {
       "id": "W3-THREADS-PR-811",
@@ -6303,12 +6303,12 @@
           "last_comment_at": "2026-11-09T14:43:28Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #811 at exact head 2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #811 at exact head 2e2bd5e9c11c287be8bb028a3200a9dc13cfe05f; not an approval."
     },
     {
       "id": "W3-THREADS-PR-816",
       "pr_number": 816,
-      "head_sha": "9da02b88d2c81a6695f22b70b553ab30e8f1a448",
+      "head_sha": "75c111e82524525a659f76010cc87b8e37f4377e",
       "thread_count": 25,
       "resolved_count": 25,
       "unresolved_count": 0,
@@ -6517,8 +6517,8 @@
           "path": "docs/governance/adversarial-behavioral-review-2026-11-10.md",
           "line": null,
           "outdated": true,
-          "comment_count": 1,
-          "last_comment_at": "2026-11-29T07:48:22Z"
+          "comment_count": 2,
+          "last_comment_at": "2026-12-21T11:38:30Z"
         },
         {
           "id": "PRRT_kwDOSDmQP869MHL2",
@@ -6526,8 +6526,8 @@
           "path": "docs/governance/adversarial-behavioral-review-2026-11-14-open-prs.md",
           "line": null,
           "outdated": true,
-          "comment_count": 1,
-          "last_comment_at": "2026-11-29T07:48:22Z"
+          "comment_count": 2,
+          "last_comment_at": "2026-12-21T11:38:34Z"
         },
         {
           "id": "PRRT_kwDOSDmQP869MHL7",
@@ -6535,16 +6535,16 @@
           "path": "docs/governance/adversarial-behavioral-review-2026-11-14-open-prs.md",
           "line": null,
           "outdated": true,
-          "comment_count": 1,
-          "last_comment_at": "2026-11-29T07:48:22Z"
+          "comment_count": 2,
+          "last_comment_at": "2026-12-21T11:38:39Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #816 at exact head 9da02b88d2c81a6695f22b70b553ab30e8f1a448; all 25 inline threads are now resolved. Thread resolution is not an approval."
+      "assessment": "Read-only review-thread state for PR #816 at exact head 75c111e82524525a659f76010cc87b8e37f4377e; not an approval."
     },
     {
       "id": "W3-THREADS-PR-819",
       "pr_number": 819,
-      "head_sha": "cb5332c4ea2ed3ff03275225645c97a3d7b32d76",
+      "head_sha": "dae974ba806b2272f23c0e68e1f7e5b97472b77f",
       "thread_count": 1,
       "resolved_count": 1,
       "unresolved_count": 0,
@@ -6559,22 +6559,22 @@
           "last_comment_at": "2026-11-11T12:12:58Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #819 at exact head cb5332c4ea2ed3ff03275225645c97a3d7b32d76; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #819 at exact head dae974ba806b2272f23c0e68e1f7e5b97472b77f; not approval evidence."
     },
     {
       "id": "W3-THREADS-PR-820",
       "pr_number": 820,
-      "head_sha": "3ea8f2118b342ecc49935658b3391d4c0a28443f",
+      "head_sha": "91ce96d5035cc979f1f1eb0ad3fb0c739231af8f",
       "thread_count": 0,
       "resolved_count": 0,
       "unresolved_count": 0,
       "threads": [],
-      "assessment": "Read-only review-thread status for PR #820 at exact head 3ea8f2118b342ecc49935658b3391d4c0a28443f; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #820 at exact head 91ce96d5035cc979f1f1eb0ad3fb0c739231af8f; not approval evidence."
     },
     {
       "id": "W3-THREADS-PR-821",
       "pr_number": 821,
-      "head_sha": "191b235357a549ae96b79e23b2fa7b486d380ca7",
+      "head_sha": "388d21c1b6806105e73c3dbb6b24e6833be51fc1",
       "thread_count": 6,
       "resolved_count": 6,
       "unresolved_count": 0,
@@ -6634,12 +6634,12 @@
           "last_comment_at": "2026-11-14T20:00:02Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #821 at exact head 191b235357a549ae96b79e23b2fa7b486d380ca7; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #821 at exact head 388d21c1b6806105e73c3dbb6b24e6833be51fc1; not approval evidence."
     },
     {
       "id": "W3-THREADS-PR-822",
       "pr_number": 822,
-      "head_sha": "828d701ee6f23939adcabc86fcd6497cdb48e705",
+      "head_sha": "95536b941d5c079a047a2e306c0bab3e88b18cae",
       "thread_count": 5,
       "resolved_count": 5,
       "unresolved_count": 0,
@@ -6648,7 +6648,7 @@
           "id": "PRRT_kwDOSDmQP862OsSL",
           "is_resolved": true,
           "path": "marketplace-app/src/main/resources/application-prod.yml",
-          "line": 250,
+          "line": 265,
           "outdated": false,
           "comment_count": 3,
           "last_comment_at": "2026-11-11T15:26:48Z"
@@ -6690,12 +6690,12 @@
           "last_comment_at": "2026-11-13T15:13:52Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #822 at exact head 828d701ee6f23939adcabc86fcd6497cdb48e705; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #822 at exact head 95536b941d5c079a047a2e306c0bab3e88b18cae; not approval evidence."
     },
     {
       "id": "W3-THREADS-PR-823",
       "pr_number": 823,
-      "head_sha": "103724f15f5049b01389c1e606933a42f0509eee",
+      "head_sha": "3030a3e3fa64960079aad6b5cfff707b03ef9321",
       "thread_count": 1,
       "resolved_count": 1,
       "unresolved_count": 0,
@@ -6710,12 +6710,12 @@
           "last_comment_at": "2026-11-12T12:37:39Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #823 at exact head 103724f15f5049b01389c1e606933a42f0509eee; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #823 at exact head 3030a3e3fa64960079aad6b5cfff707b03ef9321; not approval evidence."
     },
     {
       "id": "W3-THREADS-PR-826",
       "pr_number": 826,
-      "head_sha": "5a23329f5e237d04bcc648820302d804f8b73297",
+      "head_sha": "3986f1c38c08e062434501037b1ca4545934c777",
       "thread_count": 44,
       "resolved_count": 44,
       "unresolved_count": 0,
@@ -7117,12 +7117,12 @@
           "last_comment_at": "2026-11-16T11:01:36Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #826 at exact head 5a23329f5e237d04bcc648820302d804f8b73297; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #826 at exact head 3986f1c38c08e062434501037b1ca4545934c777; not approval evidence."
     },
     {
       "id": "W3-THREADS-PR-827",
       "pr_number": 827,
-      "head_sha": "ae03cf0267b04080c1add14f9e4667024f66ef28",
+      "head_sha": "36b430d729f4c9fb38a8e44448a1380d974934b9",
       "thread_count": 3,
       "resolved_count": 3,
       "unresolved_count": 0,
@@ -7155,12 +7155,12 @@
           "last_comment_at": "2026-11-14T13:58:47Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #827 at exact head ae03cf0267b04080c1add14f9e4667024f66ef28; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #827 at exact head 36b430d729f4c9fb38a8e44448a1380d974934b9; not approval evidence."
     },
     {
       "id": "W3-THREADS-PR-828",
       "pr_number": 828,
-      "head_sha": "4e6be15376d4dc7467ae6b397287ccd4ffe3c969",
+      "head_sha": "4245c66a050ecba2b694aea1f09d445b40de8d91",
       "thread_count": 27,
       "resolved_count": 27,
       "unresolved_count": 0,
@@ -7409,22 +7409,22 @@
           "last_comment_at": "2026-11-20T17:11:53Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #828 at exact head 4e6be15376d4dc7467ae6b397287ccd4ffe3c969; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #828 at exact head 4245c66a050ecba2b694aea1f09d445b40de8d91; not approval evidence."
     },
     {
       "id": "W3-THREADS-PR-831",
       "pr_number": 831,
-      "head_sha": "029b77e9d364012646a9717c44e1289ebee34110",
+      "head_sha": "673d9601c21cc521fe77d69ecee54574e46ab83b",
       "thread_count": 0,
       "resolved_count": 0,
       "unresolved_count": 0,
       "threads": [],
-      "assessment": "Read-only review-thread status for PR #831 at exact head 029b77e9d364012646a9717c44e1289ebee34110; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #831 at exact head 673d9601c21cc521fe77d69ecee54574e46ab83b; not approval evidence."
     },
     {
       "id": "W3-THREADS-PR-832",
       "pr_number": 832,
-      "head_sha": "8efac0582648f8c3bec8f9a4d6c1a03e5a981295",
+      "head_sha": "0d05c516a8499cc5a831c824cc5cbc0f54f389b8",
       "thread_count": 12,
       "resolved_count": 12,
       "unresolved_count": 0,
@@ -7538,12 +7538,12 @@
           "last_comment_at": "2026-11-21T09:53:08Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #832 at exact head 8efac0582648f8c3bec8f9a4d6c1a03e5a981295; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #832 at exact head 0d05c516a8499cc5a831c824cc5cbc0f54f389b8; not approval evidence."
     },
     {
       "id": "W3-THREADS-PR-833",
       "pr_number": 833,
-      "head_sha": "b79810cad27d6fe6666fe49d8907f6bef0c64d76",
+      "head_sha": "604ad2c6daabc276ea77894fe287a87d95b8cf7e",
       "thread_count": 69,
       "resolved_count": 61,
       "unresolved_count": 8,
@@ -7642,8 +7642,8 @@
           "id": "PRRT_kwDOSDmQP869FhUu",
           "is_resolved": true,
           "path": ".ci/check-openapi-compat.sh",
-          "line": 111,
-          "outdated": false,
+          "line": null,
+          "outdated": true,
           "comment_count": 2,
           "last_comment_at": "2026-11-30T05:41:37Z"
         },
@@ -8011,8 +8011,8 @@
           "id": "PRRT_kwDOSDmQP86-Iijn",
           "is_resolved": true,
           "path": ".ci/check-openapi-compat.sh",
-          "line": 111,
-          "outdated": false,
+          "line": null,
+          "outdated": true,
           "comment_count": 2,
           "last_comment_at": "2026-12-01T15:44:18Z"
         },
@@ -8170,12 +8170,12 @@
           "last_comment_at": "2026-12-01T18:32:09Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #833 at exact head b79810cad27d6fe6666fe49d8907f6bef0c64d76; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #833 at exact head 604ad2c6daabc276ea77894fe287a87d95b8cf7e; not approval evidence."
     },
     {
       "id": "W3-THREADS-PR-834",
       "pr_number": 834,
-      "head_sha": "9662f4bcecd5b26cc9cbafdc15cb69f9b5a5297d",
+      "head_sha": "0397ce8e3d1e9c22a22fc0ae67a4a790d3ac7ad9",
       "thread_count": 12,
       "resolved_count": 12,
       "unresolved_count": 0,
@@ -8289,12 +8289,12 @@
           "last_comment_at": "2026-11-14T17:47:20Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #834 at exact head 9662f4bcecd5b26cc9cbafdc15cb69f9b5a5297d; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #834 at exact head 0397ce8e3d1e9c22a22fc0ae67a4a790d3ac7ad9; not approval evidence."
     },
     {
       "id": "W3-THREADS-PR-840",
       "pr_number": 840,
-      "head_sha": "ae9aa86f5d77347016c2d78a01ffee68a1856183",
+      "head_sha": "a699238ef62ecb6e1595173976b1420f1fc4347a",
       "thread_count": 22,
       "resolved_count": 21,
       "unresolved_count": 1,
@@ -8413,8 +8413,8 @@
           "path": "marketplace-notifications/src/main/java/com/marketplace/notifications/NotificationService.java",
           "line": null,
           "outdated": true,
-          "comment_count": 1,
-          "last_comment_at": "2026-11-28T08:49:10Z"
+          "comment_count": 2,
+          "last_comment_at": "2026-12-21T11:48:49Z"
         },
         {
           "id": "PRRT_kwDOSDmQP869CAcl",
@@ -8431,8 +8431,8 @@
           "path": "marketplace-notifications/src/main/java/com/marketplace/notifications/NotificationService.java",
           "line": null,
           "outdated": true,
-          "comment_count": 1,
-          "last_comment_at": "2026-11-28T10:05:03Z"
+          "comment_count": 3,
+          "last_comment_at": "2026-12-21T11:50:16Z"
         },
         {
           "id": "PRRT_kwDOSDmQP869CmR3",
@@ -8440,8 +8440,8 @@
           "path": "marketplace-notifications/src/main/java/com/marketplace/notifications/NotificationService.java",
           "line": null,
           "outdated": true,
-          "comment_count": 1,
-          "last_comment_at": "2026-11-28T10:05:03Z"
+          "comment_count": 2,
+          "last_comment_at": "2026-12-21T11:48:58Z"
         },
         {
           "id": "PRRT_kwDOSDmQP869GMpl",
@@ -8498,12 +8498,12 @@
           "last_comment_at": "2026-12-01T14:25:58Z"
         }
       ],
-      "assessment": "Read-only review-thread state at exact PR #840 head ae9aa86f5d77347016c2d78a01ffee68a1856183. Three outdated event-occurrence-key findings were answered and resolved after verifying membershipId, commentId and reactionId in the current event/listener/delivery path. The only remaining current thread is the owner-gated EmailNotificationService payload/idempotency decision tracked in issue #857."
+      "assessment": "Read-only review-thread state for PR #840 at exact head a699238ef62ecb6e1595173976b1420f1fc4347a; not approval evidence."
     },
     {
       "id": "W3-THREADS-PR-841",
       "pr_number": 841,
-      "head_sha": "e9175bd5f53139566fb99866a81156971b85e9e0",
+      "head_sha": "f303654daff68f24d4fe1f31322978e3cecb30dc",
       "thread_count": 6,
       "resolved_count": 6,
       "unresolved_count": 0,
@@ -8563,215 +8563,42 @@
           "last_comment_at": "2026-11-19T11:13:31Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #841 at exact head e9175bd5f53139566fb99866a81156971b85e9e0; resolved is not an approval and unresolved does not by itself authorize a merge."
-    },
-    {
-      "id": "W3-THREADS-PR-860",
-      "pr_number": 860,
-      "head_sha": "7b743b4803d06fa38a19017e148ec3ae379bb3e4",
-      "thread_count": 18,
-      "resolved_count": 18,
-      "unresolved_count": 0,
-      "threads": [
-        {
-          "id": "PRRT_kwDOSDmQP86-gBVm",
-          "is_resolved": true,
-          "path": "docs/payments/origin-state-matrix.md",
-          "line": null,
-          "outdated": true,
-          "comment_count": 3,
-          "last_comment_at": "2026-12-02T08:47:10Z"
-        },
-        {
-          "id": "PRRT_kwDOSDmQP86-gBVq",
-          "is_resolved": true,
-          "path": "marketplace-app/src/test/java/com/marketplace/orders/OrderJourneyIntegrationTest.java",
-          "line": null,
-          "outdated": true,
-          "comment_count": 1,
-          "last_comment_at": "2026-12-02T08:32:10Z"
-        },
-        {
-          "id": "PRRT_kwDOSDmQP86-i0LH",
-          "is_resolved": true,
-          "path": "marketplace-orders/src/main/java/com/marketplace/orders/OrdersService.java",
-          "line": null,
-          "outdated": true,
-          "comment_count": 3,
-          "last_comment_at": "2026-12-02T10:18:38Z"
-        },
-        {
-          "id": "PRRT_kwDOSDmQP86-kvQ1",
-          "is_resolved": true,
-          "path": "marketplace-orders/src/main/java/com/marketplace/orders/OrdersService.java",
-          "line": null,
-          "outdated": true,
-          "comment_count": 2,
-          "last_comment_at": "2026-12-02T11:29:48Z"
-        },
-        {
-          "id": "PRRT_kwDOSDmQP86-uzLz",
-          "is_resolved": true,
-          "path": "marketplace-orders/src/main/java/com/marketplace/orders/OrdersService.java",
-          "line": 792,
-          "outdated": false,
-          "comment_count": 3,
-          "last_comment_at": "2026-12-02T17:36:23Z"
-        },
-        {
-          "id": "PRRT_kwDOSDmQP86_DE1f",
-          "is_resolved": true,
-          "path": "marketplace-orders/src/test/java/com/marketplace/orders/OrdersDeliveryPortTest.java",
-          "line": null,
-          "outdated": true,
-          "comment_count": 2,
-          "last_comment_at": "2026-12-03T08:41:03Z"
-        },
-        {
-          "id": "PRRT_kwDOSDmQP87AKDT2",
-          "is_resolved": true,
-          "path": "marketplace-orders/src/test/java/com/marketplace/orders/OrdersDeliveryPortTest.java",
-          "line": null,
-          "outdated": true,
-          "comment_count": 3,
-          "last_comment_at": "2026-12-05T18:41:14Z"
-        },
-        {
-          "id": "PRRT_kwDOSDmQP87AWJFb",
-          "is_resolved": true,
-          "path": "marketplace-orders/src/test/java/com/marketplace/orders/OrdersDeliveryPortTest.java",
-          "line": 301,
-          "outdated": false,
-          "comment_count": 2,
-          "last_comment_at": "2026-12-06T17:01:12Z"
-        },
-        {
-          "id": "PRRT_kwDOSDmQP87AleeX",
-          "is_resolved": true,
-          "path": "marketplace-orders/src/main/java/com/marketplace/orders/OrdersService.java",
-          "line": 540,
-          "outdated": false,
-          "comment_count": 3,
-          "last_comment_at": "2026-12-07T11:12:45Z"
-        },
-        {
-          "id": "PRRT_kwDOSDmQP87BNjYh",
-          "is_resolved": true,
-          "path": "marketplace-payments/src/main/java/com/marketplace/payments/PaymentsService.java",
-          "line": 890,
-          "outdated": false,
-          "comment_count": 3,
-          "last_comment_at": "2026-12-08T17:37:18Z"
-        },
-        {
-          "id": "PRRT_kwDOSDmQP87BVwmG",
-          "is_resolved": true,
-          "path": "marketplace-payments/src/main/java/com/marketplace/payments/PaymentsService.java",
-          "line": 1419,
-          "outdated": false,
-          "comment_count": 3,
-          "last_comment_at": "2026-12-08T19:56:13Z"
-        },
-        {
-          "id": "PRRT_kwDOSDmQP87CTipc",
-          "is_resolved": true,
-          "path": "marketplace-payments/src/main/java/com/marketplace/payments/PaymentsService.java",
-          "line": 1419,
-          "outdated": false,
-          "comment_count": 3,
-          "last_comment_at": "2026-12-10T12:31:24Z"
-        },
-        {
-          "id": "PRRT_kwDOSDmQP87CTips",
-          "is_resolved": true,
-          "path": "marketplace-payments/src/main/java/com/marketplace/payments/spi/PaymentIntentLookupAdapter.java",
-          "line": 160,
-          "outdated": false,
-          "comment_count": 3,
-          "last_comment_at": "2026-12-10T12:46:49Z"
-        },
-        {
-          "id": "PRRT_kwDOSDmQP87CWZ3Q",
-          "is_resolved": true,
-          "path": "marketplace-payments/src/main/java/com/marketplace/payments/PaymentsService.java",
-          "line": null,
-          "outdated": true,
-          "comment_count": 3,
-          "last_comment_at": "2026-12-10T15:29:47Z"
-        },
-        {
-          "id": "PRRT_kwDOSDmQP87CWZ3e",
-          "is_resolved": true,
-          "path": "marketplace-payments/src/main/java/com/marketplace/payments/PaymentsService.java",
-          "line": null,
-          "outdated": true,
-          "comment_count": 3,
-          "last_comment_at": "2026-12-10T15:32:38Z"
-        },
-        {
-          "id": "PRRT_kwDOSDmQP87DCec5",
-          "is_resolved": true,
-          "path": "marketplace-orders/src/main/java/com/marketplace/orders/OrdersService.java",
-          "line": null,
-          "outdated": true,
-          "comment_count": 3,
-          "last_comment_at": "2026-12-11T19:33:31Z"
-        },
-        {
-          "id": "PRRT_kwDOSDmQP87DCedF",
-          "is_resolved": true,
-          "path": "marketplace-payments/src/main/java/com/marketplace/payments/PaymentsService.java",
-          "line": 1419,
-          "outdated": false,
-          "comment_count": 3,
-          "last_comment_at": "2026-12-12T10:03:17Z"
-        },
-        {
-          "id": "PRRT_kwDOSDmQP87DCedL",
-          "is_resolved": true,
-          "path": "marketplace-payments/src/main/java/com/marketplace/payments/spi/PaymentIntentLookupAdapter.java",
-          "line": 136,
-          "outdated": false,
-          "comment_count": 3,
-          "last_comment_at": "2026-12-12T10:03:12Z"
-        }
-      ],
-      "assessment": "Read-only review-thread status for PR #860 at exact head 7b743b4803d06fa38a19017e148ec3ae379bb3e4; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #841 at exact head f303654daff68f24d4fe1f31322978e3cecb30dc; not approval evidence."
     },
     {
       "id": "W3-THREADS-PR-861",
       "pr_number": 861,
-      "head_sha": "c0be3579cbfb87851570f47552b8ae0bc3ae72a9",
+      "head_sha": "77358e64f6c3c668d6c15f71955063ca70aa4487",
       "thread_count": 6,
-      "resolved_count": 3,
-      "unresolved_count": 3,
+      "resolved_count": 6,
+      "unresolved_count": 0,
       "threads": [
         {
           "id": "PRRT_kwDOSDmQP86-qx_n",
-          "is_resolved": false,
+          "is_resolved": true,
           "path": "marketplace-app/src/main/resources/application.yml",
           "line": null,
           "outdated": true,
-          "comment_count": 3,
-          "last_comment_at": "2026-12-02T15:18:35Z"
+          "comment_count": 5,
+          "last_comment_at": "2026-12-28T10:42:39Z"
         },
         {
           "id": "PRRT_kwDOSDmQP86-qx_t",
-          "is_resolved": false,
+          "is_resolved": true,
           "path": "marketplace-catalog/src/main/java/com/marketplace/catalog/AdClickController.java",
           "line": null,
           "outdated": true,
-          "comment_count": 3,
-          "last_comment_at": "2026-12-02T15:18:02Z"
+          "comment_count": 5,
+          "last_comment_at": "2026-12-28T10:42:58Z"
         },
         {
           "id": "PRRT_kwDOSDmQP86-qx_y",
-          "is_resolved": false,
+          "is_resolved": true,
           "path": "marketplace-identity/src/main/java/com/marketplace/identity/AuthController.java",
           "line": null,
           "outdated": true,
-          "comment_count": 3,
-          "last_comment_at": "2026-12-02T15:17:48Z"
+          "comment_count": 5,
+          "last_comment_at": "2026-12-28T10:42:30Z"
         },
         {
           "id": "PRRT_kwDOSDmQP86-qx_6",
@@ -8801,146 +8628,71 @@
           "last_comment_at": "2026-12-02T15:16:14Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #861 at exact head c0be3579cbfb87851570f47552b8ae0bc3ae72a9; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #861 at exact head 77358e64f6c3c668d6c15f71955063ca70aa4487; not approval evidence."
     },
     {
       "id": "W3-THREADS-PR-862",
       "pr_number": 862,
-      "head_sha": "dceff6d6e44d5140d98b20240d3104b7f63027fc",
-      "thread_count": 0,
-      "resolved_count": 0,
-      "unresolved_count": 0,
-      "threads": [],
-      "assessment": "Read-only review-thread status for PR #862 at exact head dceff6d6e44d5140d98b20240d3104b7f63027fc; resolved is not an approval and unresolved does not by itself authorize a merge."
-    },
-    {
-      "id": "W3-THREADS-PR-863",
-      "pr_number": 863,
-      "head_sha": "5fa0fefebf6e7264c50be5de2517e5fba096fffd",
-      "thread_count": 0,
-      "resolved_count": 0,
-      "unresolved_count": 0,
-      "threads": [],
-      "assessment": "Read-only review-thread status for PR #863 at exact head 5fa0fefebf6e7264c50be5de2517e5fba096fffd; resolved is not an approval and unresolved does not by itself authorize a merge."
-    },
-    {
-      "id": "W3-THREADS-PR-866",
-      "pr_number": 866,
-      "head_sha": "422e5cf3b8eaedb9b1c23d56570b11c01c946dbf",
-      "thread_count": 0,
-      "resolved_count": 0,
-      "unresolved_count": 0,
-      "threads": [],
-      "assessment": "Read-only review-thread status for PR #866 at exact head 422e5cf3b8eaedb9b1c23d56570b11c01c946dbf; resolved is not an approval and unresolved does not by itself authorize a merge."
-    },
-    {
-      "id": "W3-THREADS-PR-867",
-      "pr_number": 867,
-      "head_sha": "1d22b61250d785ce40f77fc8fa2b3132fc9208ba",
-      "thread_count": 0,
-      "resolved_count": 0,
-      "unresolved_count": 0,
-      "threads": [],
-      "assessment": "Read-only review-thread status for PR #867 at exact head 1d22b61250d785ce40f77fc8fa2b3132fc9208ba; resolved is not an approval and unresolved does not by itself authorize a merge."
-    },
-    {
-      "id": "W3-THREADS-PR-872",
-      "pr_number": 872,
-      "head_sha": "7a32b2f6023d25e0a75f46409ac5746cdf74db80",
-      "thread_count": 0,
-      "resolved_count": 0,
-      "unresolved_count": 0,
-      "threads": [],
-      "assessment": "Read-only review-thread status for PR #872 at exact head 7a32b2f6023d25e0a75f46409ac5746cdf74db80; resolved is not an approval and unresolved does not by itself authorize a merge."
-    },
-    {
-      "id": "W3-THREADS-PR-874",
-      "pr_number": 874,
-      "head_sha": "9c1116abd125ac95af7c10829ba8d7b316ed6454",
-      "thread_count": 0,
-      "resolved_count": 0,
-      "unresolved_count": 0,
-      "threads": [],
-      "assessment": "Read-only review-thread status for PR #874 at exact head 9c1116abd125ac95af7c10829ba8d7b316ed6454; resolved is not an approval and unresolved does not by itself authorize a merge."
-    },
-    {
-      "id": "W3-THREADS-PR-875",
-      "pr_number": 875,
-      "head_sha": "07620cb8f2d4f18d4234604d56620710620b8ff1",
-      "thread_count": 7,
-      "resolved_count": 7,
+      "head_sha": "c3ab2ad6aaea24d2807656a7b5800dbd558b5325",
+      "thread_count": 3,
+      "resolved_count": 3,
       "unresolved_count": 0,
       "threads": [
         {
-          "id": "PRRT_kwDOSDmQP87Gvfvc",
+          "id": "PRRT_kwDOSDmQP87Jg5ho",
           "is_resolved": true,
-          "path": ".ci/check_coderabbit_review_coverage.py",
-          "line": null,
-          "outdated": true,
-          "comment_count": 1,
-          "last_comment_at": "2026-12-20T19:58:16Z"
-        },
-        {
-          "id": "PRRT_kwDOSDmQP87Gvfvf",
-          "is_resolved": true,
-          "path": ".ci/check_coderabbit_review_coverage.py",
-          "line": null,
-          "outdated": true,
-          "comment_count": 1,
-          "last_comment_at": "2026-12-20T19:58:16Z"
-        },
-        {
-          "id": "PRRT_kwDOSDmQP87G3vRt",
-          "is_resolved": true,
-          "path": ".ci/check_coderabbit_review_coverage.py",
+          "path": "marketplace-booking/src/main/java/com/marketplace/booking/BookingService.java",
           "line": null,
           "outdated": true,
           "comment_count": 3,
-          "last_comment_at": "2026-12-21T07:44:58Z"
+          "last_comment_at": "2026-12-28T08:59:04Z"
         },
         {
-          "id": "PRRT_kwDOSDmQP87G3vRx",
+          "id": "PRRT_kwDOSDmQP87Jg5hs",
           "is_resolved": true,
-          "path": ".ci/check_coderabbit_review_coverage.py",
-          "line": 480,
-          "outdated": true,
-          "comment_count": 2,
-          "last_comment_at": "2026-12-21T07:44:00Z"
-        },
-        {
-          "id": "PRRT_kwDOSDmQP87G6XEk",
-          "is_resolved": true,
-          "path": ".ci/check_coderabbit_review_coverage.py",
+          "path": "marketplace-booking/src/test/java/com/marketplace/booking/BookingServiceTest.java",
           "line": null,
           "outdated": true,
           "comment_count": 2,
-          "last_comment_at": "2026-12-21T10:45:40Z"
+          "last_comment_at": "2026-12-28T08:58:22Z"
         },
         {
-          "id": "PRRT_kwDOSDmQP87G8PI_",
+          "id": "PRRT_kwDOSDmQP87JiQLk",
           "is_resolved": true,
-          "path": ".ci/check_coderabbit_review_coverage.py",
-          "line": 649,
-          "outdated": false,
-          "comment_count": 3,
-          "last_comment_at": "2026-12-21T11:03:01Z"
-        },
-        {
-          "id": "PRRT_kwDOSDmQP87G8PJE",
-          "is_resolved": true,
-          "path": ".ci/check_coderabbit_review_coverage.py",
-          "line": 655,
-          "outdated": false,
+          "path": "marketplace-booking/src/main/java/com/marketplace/booking/BookingController.java",
+          "line": null,
+          "outdated": true,
           "comment_count": 2,
-          "last_comment_at": "2026-12-21T11:01:49Z"
+          "last_comment_at": "2026-12-28T10:01:28Z"
         }
       ],
-      "assessment": "Read-only review-thread status for PR #875 at exact head 07620cb8f2d4f18d4234604d56620710620b8ff1; resolved is not an approval and unresolved does not by itself authorize a merge."
+      "assessment": "Read-only review-thread state for PR #862 at exact head c3ab2ad6aaea24d2807656a7b5800dbd558b5325; not approval evidence."
+    },
+    {
+      "id": "W3-THREADS-PR-879",
+      "pr_number": 879,
+      "head_sha": "798ec6196ddca6f7f2796c465374169cc2ded39f",
+      "thread_count": 0,
+      "resolved_count": 0,
+      "unresolved_count": 0,
+      "threads": [],
+      "assessment": "Read-only review-thread state for PR #879 at exact head 798ec6196ddca6f7f2796c465374169cc2ded39f; not approval evidence."
+    },
+    {
+      "id": "W3-THREADS-PR-880",
+      "pr_number": 880,
+      "head_sha": "8e4906a94f8cdcfbd43918c45e03a121b4aecbfc",
+      "thread_count": 0,
+      "resolved_count": 0,
+      "unresolved_count": 0,
+      "threads": [],
+      "assessment": "Read-only review-thread state for PR #880 at exact head 8e4906a94f8cdcfbd43918c45e03a121b4aecbfc; not approval evidence."
     }
   ],
   "anomalies": [
-    "Thread state is separate from review submissions and Check Runs; resolved does not mean approved.",
-    "No review thread is changed by this capture."
+    "All 26 open PRs have one thread record matching their current queue head.",
+    "Resolved conversation threads are not treated as review approval.",
+    "The tracking-only commerce shards remain never-merge even if all threads become resolved."
   ],
-  "assessment": "Complete read-only review-thread inventory for all 31 current W3 queue heads. 954 threads: 490 resolved and 464 unresolved. 452 unresolved threads belong to tracking-only shards #806–#811; the remaining 12 are on ordinary work PRs #833 (8), #840 (1, owner-gated #857), and #861 (3). Thread closure is not merge approval."
+  "assessment": "Exact-head review-thread inventory captured on 2026-12-28 across all 26 open PRs; thread resolution is separate from approval and merge authorization."
 }
