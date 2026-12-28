@@ -679,7 +679,12 @@ def test_w3_current_queue_records_pr837_as_merged_disposition_not_open_stack():
     assert disposition["state"] == "closed"
     assert disposition["merged"] is True
     assert disposition["candidate_pr"] == 787
-    assert disposition["merge_commit_sha"] == records[787]["head_sha"]
+    assert disposition["merge_commit_sha"] != records[787]["head_sha"]
+    assert disposition["candidate_head_sha"] == records[787]["head_sha"]
+    assert disposition["candidate_comparison"]["status"] == "ahead"
+    assert disposition["candidate_comparison"]["ahead_by"] == 6
+    assert disposition["candidate_comparison"]["behind_by"] == 0
+    assert disposition["candidate_comparison"]["merge_base_sha"] == disposition["merge_commit_sha"]
 
 
 def test_w3_review_thread_snapshot_covers_all_current_heads_without_claiming_approval():
